@@ -1,0 +1,254 @@
+
+import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import React from 'react';
+import AppColors from '../../../Constant/AppColors';
+import AppImage from '../../../Constant/AppImage';
+import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
+
+
+const Account = ({navigation}) => {
+    return (
+      <View style={styles.container}>
+        <CustomeHeaderBack backgroundColor={AppColors.Blue} title={'My Account'}
+        titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
+        rightBtn={
+          <TouchableOpacity
+        style={{}}
+          onPress={()=>{
+            navigation.goBack()
+          }}
+          >
+          <Image
+          source={AppImage.edit}
+          style={{height:15,width:17,marginRight:10}}
+          />
+           
+          </TouchableOpacity>
+        }
+        />
+        <View style={styles.blueView}>
+          <View>
+          <Image
+                source={AppImage.Person}
+                style={{ height: 186, width: 186, borderRadius:50 }}
+              />
+          </View>
+          <View style={{marginTop:15}} >
+          <Text style={{fontWeight:500,fontSize:24,color:AppColors.white}}>Shaikh Ameruddin</Text>
+          </View>
+        </View>
+      <View style={styles.whiteView}>
+        <View style={{marginTop:20,marginLeft:15}}>
+        <TouchableOpacity 
+          onPress={() => { navigation.navigate('PersonalDetails')}} 
+          style={styles.imageContainer}
+        >
+          <Image
+            source={AppImage.PersonalDetails}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Personal Details</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        <TouchableOpacity onPress={()=>navigation.navigate('ResidentUAE')} style={styles.imageContainer}>
+          <Image
+            source={AppImage.Fleet}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Document</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+          
+        </TouchableOpacity>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        {/* <TouchableOpacity onpress={()=>navigation.navigate('AdditionalDriverDetails')} 
+        style={styles.imageContainer}> */}
+          <TouchableOpacity 
+          onPress={() => navigation.navigate('AddDriver')} 
+          style={styles.imageContainer}
+        >
+          <Image
+            source={AppImage.Driver}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Additional driver</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+       </TouchableOpacity>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        <View style={styles.imageContainer}>
+          <Image
+            source={AppImage.Bookings}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Booking</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </View>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        <View style={styles.imageContainer}>
+          <Image
+            source={AppImage.Fleet}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Invoices</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </View>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        <TouchableOpacity 
+          onPress={() => navigation.navigate('BillingAddress')} 
+          style={styles.imageContainer}
+        >
+          <Image
+            source={AppImage.billing}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Billing Address</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <TouchableOpacity 
+          onPress={() => navigation.navigate('Password')} 
+          style={styles.imageContainer}
+        >
+          <Image
+            source={AppImage.password}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Passwords</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </TouchableOpacity>
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+
+        <View style={styles.imageContainer}>
+          <Image
+            source={AppImage.loyality}
+            style={styles.image}
+            resizeMode="contain"
+          />
+          <View style={styles.textWrapper}>
+            <Text style={styles.text}>Autostrad Loyalty</Text>
+          </View>
+          <Image
+            source={AppImage.caret}
+            style={styles.caretImage}
+            resizeMode="contain"
+          />
+        </View>
+        </View>
+</View>
+</View>
+  );
+};
+
+export default Account;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: AppColors.Blue,
+  },
+  blueView: {
+    backgroundColor: AppColors.Blue,
+    // height: '40%',
+    width: '100%',
+    // justifyContent: 'center',
+    alignItems: 'center',
+    
+  },
+  whiteView: {
+     height: '65%',
+    width: '100%',
+    borderTopEndRadius: 40,
+    borderTopStartRadius: 40,
+    backgroundColor: AppColors.white,
+   alignItems:'center',
+   marginTop:20
+    
+
+  },
+  imageContainer: {
+    // width: '100%',
+    //  flexDirection: 'row',
+    //  alignItems: 'center',
+    //  padding:15,
+    
+    //  marginLeft: 15
+    width: '100%',
+        flexDirection: 'row',
+        alignItems: 'center',
+        padding:10,
+        // top:20,
+        marginLeft:10
+  },
+  image: {
+    width: 26, 
+    height: 23,
+  },
+  textWrapper: {
+    marginLeft: 15,
+    flex: 1, 
+  },
+  text: {
+    fontWeight: '500',
+    fontSize: 15,
+    color: AppColors.Tab,
+  },
+  caretImage: {
+    width: 6,
+    height: 10,
+    paddingLeft: 70
+  },
+});

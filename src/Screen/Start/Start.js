@@ -1,0 +1,169 @@
+
+import React from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import AppColors from '../../Constant/AppColors';
+import AppImage from '../../Constant/AppImage';
+
+const Ready = ({ navigation }) => {
+  return (
+    <View style={styles.container}>
+      <View style={styles.topSection}>
+        <Image
+          source={AppImage.autostradlogo}
+          style={styles.logo}
+        />
+        <Image
+          source={AppImage.Start}
+          style={styles.startImage}
+        />
+      </View>
+      <View style={styles.bottomSection}>
+        <View style={styles.textContainer}>
+          <Text style={styles.title}>Get Started Now</Text>
+          <Text style={styles.description}>
+            Sign up now and unlock exclusive deals and
+             discounts. Join our loyalty program for extra perks and rewards.
+          </Text>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.signUpButton}>
+              <View style={styles.signUpButtonContent}>
+                <Text style={styles.signUpButtonText}>Sign Up</Text>
+              </View>     
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.loginButton} onPress={() => navigation.navigate('Login')}>
+              <View style={styles.loginButtonContent}>
+                <Text style={styles.loginButtonText}>Log In</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity style={{flexDirection:'row',margin:5,marginLeft:15}} onPress={() => navigation.navigate('Home')}>
+              <Text style={styles.skip}>Skip</Text>
+             
+             
+              <Image
+              source={AppImage.skip}
+              style={styles.skipImage} 
+              />
+              
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  topSection: {
+    // backgroundColor: AppColors.white,
+    width: '100%',
+    height: '65%',
+    alignItems: 'center',
+    justifyContent:'center'
+  },
+  logo: {
+    // width: '80%',
+    // resizeMode: 'center',
+    width:200,
+    height:37,
+    resizeMode:'center',
+    marginBottom:170
+  },
+  startImage: {
+    width: 320,
+    height: 183,
+    resizeMode: 'contain',
+    
+  },
+  bottomSection: {
+    backgroundColor: AppColors.shineblue,
+    width: '100%',
+    height: '35%',
+    justifyContent: 'center',
+    
+  },
+  textContainer: {
+    width: '100%',
+    height: '70%',
+    paddingHorizontal: 10,
+    margin:10
+  },
+  title: {
+    color: AppColors.white,
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  description: {
+    color: AppColors.white,
+    marginTop: 8,
+    fontWeight: '500',
+    fontSize: 14,
+    lineHeight: 22, 
+    
+  
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    position:'absolute',
+    bottom:10,
+    marginLeft:10
+
+    // justifyContent:'center'
+  },
+  signUpButton: {
+    //  flex: 1,
+    marginRight: 5,
+  },
+  loginButton: {
+    // flex: 1,
+    marginLeft: 5,
+  },
+  signUpButtonContent: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 30,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: AppColors.white,
+    backgroundColor: AppColors.blue,
+    width:141,
+    
+  },
+  loginButtonContent: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 30,
+    paddingHorizontal: 20,
+    borderRadius: 20,
+    backgroundColor: AppColors.lightblue,
+    width:141
+  },
+  signUpButtonText: {
+    color: AppColors.white,
+    fontSize: 12,
+    fontWeight:'600'
+  },
+  loginButtonText: {
+    color: AppColors.white,
+    fontSize: 12,
+     fontWeight:'600'
+  },
+  skip:{
+    color:AppColors.white,
+   fontSize:12,
+   fontWeight:'600'
+  },
+  skipImage:{
+    // height:4,
+    // width:8
+    top:5,
+    marginLeft:8
+
+  }
+});
+
+export default Ready;
