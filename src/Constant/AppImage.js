@@ -50,5 +50,9 @@ export default AppImages={
     femaleinactive:require('../assest/Images/femaleinactive.png'),
     acc:require('../assest/Images/acc.png'),
     sign:require('../assest/Images/sign.png'),
-    frame:require('../assest/Images/frame.png')
+    frame:require('../assest/Images/frame.png'),
+    homemessage:require('../assest/Images/homemessage.png'),
+  calender:require('../assest/Images/calender.png'),
+ location:require('../assest/Images/locn.png')
+
 }
