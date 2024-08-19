@@ -1,26 +1,45 @@
-import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Switch ,Image} from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  Switch,
+  Image,
+  SafeAreaView,
+  ScrollView,
+} from 'react-native';
 import AppImage from '../../../Constant/AppImage';
 import AppFonts from '../../../Constant/AppFonts';
 import AppColors from '../../../Constant/AppColors';
 import App from '../../../../App';
+import { useNavigation } from '@react-navigation/native';
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
   const [selectedTab, setSelectedTab] = useState('Daily Rental'); // State for selected tab
   const [isYesSelected, setIsYesSelected] = useState(true); // Default state to "Yes"
   const toggleSwitch = () => setIsAbove21(previousState => !previousState);
-
+const navigation =useNavigation()
   const renderTabContent = () => {
     if (selectedTab === 'Daily Rental') {
       return (
-        <View>
+        <View style={{flex: 1}}>
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
-            <View style={{flexDirection:"row",alignItems:"center",marginTop:10,}}>
-            <Image source={AppImage.location} style={{width:15,height:15,resizeMode:"contain",}}/>
-        
-            <Text style={styles.label}>Pick-Up Location</Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: 10,
+              }}>
+              <Image
+                source={AppImage.location}
+                style={{width: 15, height: 15, resizeMode: 'contain'}}
+              />
+
+              <Text style={styles.label}>Pick-Up Location</Text>
             </View>
 
             <Text style={styles.input}> Aurangabad </Text>
@@ -28,119 +47,316 @@ const CarBookingScreen = () => {
           <Text style={styles.subheader}>Deliver to me?</Text>
 
           <View style={styles.inputContainer}>
-            <View style={{flexDirection:"row",alignItems:"center",marginTop:10,}}>
-            <Image source={AppImage.location} style={{width:15,height:15,resizeMode:"contain",}}/>
-        
-            <Text style={styles.label}>Drop-off Location</Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: 10,
+              }}>
+              <Image
+                source={AppImage.location}
+                style={{width: 15, height: 15, resizeMode: 'contain'}}
+              />
+
+              <Text style={styles.label}>Drop-off Location</Text>
             </View>
 
             <Text style={styles.input}> Aurangabad </Text>
           </View>
-          <Text style={styles.subheader}>Deliver to me?</Text>
+          <Text style={styles.subheader}>Collect from me?</Text>
 
           <View style={styles.dateTimeContainer}>
             <View style={styles.dateTimeInputContainer}>
-            <View style={{flexDirection:"row",alignItems:"center",marginTop:10,}}>
-            <Image source={AppImage.calender} style={{width:15,height:15,resizeMode:"contain",}}/>
-        
-            <Text style={styles.label}>Pick-up Date / Time</Text>
-            </View>
-            <Text style={styles.input}>26 Jul 2024,
-            10:30 AM </Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  marginTop: 10,
+                }}>
+                <Image
+                  source={AppImage.calender}
+                  style={{width: 15, height: 15, resizeMode: 'contain'}}
+                />
+
+                <Text style={styles.label}>Pick-up Date / Time</Text>
+              </View>
+              <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
             </View>
             <View style={styles.dateTimeInputContainer}>
-              <View style={{flexDirection:"row",alignItems:"center",marginTop:10,}}>
-            <Image source={AppImage.calender} style={{width:15,height:15,resizeMode:"contain",}}/>
-        
-            <Text style={styles.label}>Return Date </Text>
-            </View>
-            <Text style={styles.input}>26 Jul 2024,
-            10:30 AM </Text>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  marginTop: 10,
+                }}>
+                <Image
+                  source={AppImage.calender}
+                  style={{width: 15, height: 15, resizeMode: 'contain'}}
+                />
+
+                <Text style={styles.label}>Return Date </Text>
+              </View>
+              <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
             </View>
           </View>
-          <Text style={[styles.subheader,{marginTop:10}]}>Coupon Code</Text>
+          <Text style={[styles.subheader, ]}>Coupon Code</Text>
 
           <View style={styles.inputContainer}>
-           
-            <TextInput style={styles.input} placeholder="Enter Your Coupon code"  placeholderTextColor={AppColors.Blue}/>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter Your Coupon code"
+              placeholderTextColor={AppColors.Blue}
+            />
           </View>
+
+          <View style={styles.containerr}>
+            <Text
+              style={{
+                color: AppColors.Blue,
+                fontFamily: AppFonts.RubikBold,
+                fontSize: 10,
+              }}>
+              Age is above 21?
+            </Text>
+            <View style={styles.toggleContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  isYesSelected && styles.activeButton,
+                ]}
+                onPress={() => setIsYesSelected(true)}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    isYesSelected && styles.activeText,
+                  ]}>
+                  Yes
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  !isYesSelected && styles.activeButton,
+                ]}
+                onPress={() => setIsYesSelected(false)}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    !isYesSelected && styles.activeText,
+                  ]}>
+                  No
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Find My Car</Text>
+          </TouchableOpacity>
         </View>
       );
     } else if (selectedTab === 'Monthly Subscription') {
       return (
-        <View>
-          {/* Content specific to Monthly Subscription tab */}
-          <View style={styles.inputContainer}>
-            <Text style={styles.label}>Subscription Location</Text>
-            <TextInput style={styles.input} placeholder="Aurangabad" />
+        <View style={{flex: 1}}>
+        {/* Content specific to Daily Rental tab */}
+        <View style={styles.inputContainer}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: 10,
+            }}>
+            <Image
+              source={AppImage.location}
+              style={{width: 15, height: 15, resizeMode: 'contain'}}
+            />
+
+            <Text style={styles.label}>Pick-Up Location</Text>
           </View>
 
-          <View style={styles.dateTimeContainer}>
-            <View style={styles.dateTimeInputContainer}>
-              <Text style={styles.label}>Start Date</Text>
-              <TextInput style={styles.input} placeholder="01 Aug 2024, 10:30 AM" />
+          <Text style={styles.input}> Aurangabad </Text>
+        </View>
+        <Text style={styles.subheader}>Deliver to me?</Text>
+
+        <View style={styles.inputContainer}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: 10,
+            }}>
+            <Image
+              source={AppImage.location}
+              style={{width: 15, height: 15, resizeMode: 'contain'}}
+            />
+
+            <Text style={styles.label}>Drop-off Location</Text>
+          </View>
+
+          <Text style={styles.input}> Aurangabad </Text>
+        </View>
+        <Text style={styles.subheader}>Collect from  me?</Text>
+
+        <View >
+          <View style={styles.dateTimeInputContainer}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: 10,
+              }}>
+              <Image
+                source={AppImage.calender}
+                style={{width: 15, height: 15, resizeMode: 'contain'}}
+              />
+
+              <Text style={styles.label}>Pick-up Date / Time</Text>
             </View>
-            <View style={styles.dateTimeInputContainer}>
-              <Text style={styles.label}>End Date</Text>
-              <TextInput style={styles.input} placeholder="01 Sep 2024, 10:30 AM" />
+            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+          </View>
+          <View style={[styles.dateTimeInputContainer,{marginTop:10}]}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: 10,
+              }}>
+              <Image
+                source={AppImage.clock}
+                style={{width: 15, height: 15, resizeMode: 'contain'}}
+              />
+
+              <Text style={styles.label}>Duration</Text>
             </View>
+            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+          </View>
+          
+          <View style={[styles.dateTimeInputContainer,{marginTop:10}]}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: 10,
+              }}>
+              <Image
+                source={AppImage.calender}
+                style={{width: 15, height: 15, resizeMode: 'contain'}}
+              />
+
+              <Text style={styles.label}>Return Date </Text>
+            </View>
+            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
           </View>
         </View>
+        <Text style={[styles.subheader, {marginTop: 10}]}>Coupon Code</Text>
+
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter Your Coupon code"
+            placeholderTextColor={AppColors.Blue}
+          />
+        </View>
+
+        <View style={styles.containerr}>
+          <Text
+            style={{
+              color: AppColors.Blue,
+              fontFamily: AppFonts.RubikBold,
+              fontSize: 10,
+            }}>
+            Age is above 21?
+          </Text>
+          <View style={styles.toggleContainer}>
+            <TouchableOpacity
+              style={[
+                styles.toggleButton,
+                isYesSelected && styles.activeButton,
+              ]}
+              onPress={() => setIsYesSelected(true)}>
+              <Text
+                style={[
+                  styles.toggleText,
+                  isYesSelected && styles.activeText,
+                ]}>
+                Yes
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[
+                styles.toggleButton,
+                !isYesSelected && styles.activeButton,
+              ]}
+              onPress={() => setIsYesSelected(false)}>
+              <Text
+                style={[
+                  styles.toggleText,
+                  !isYesSelected && styles.activeText,
+                ]}>
+                No
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <TouchableOpacity style={styles.button}>
+          <Text style={styles.buttonText}>Find My Car</Text>
+        </TouchableOpacity>
+      </View>
       );
     }
   };
 
   return (
-    <View style={styles.container}>
-     <View style={styles.headerContainer}>
-      <Image source ={AppImage.Burger} style={styles.icon} />
-      <Image source ={AppImage.autostradlogo} style={styles.iconn} />
-      <Image source ={AppImage.homemessage} style={styles.iconm} />
-    </View>
-      <Text style={styles.headerText}>Book your dream car now!</Text>
-
-      <View style={styles.tabContainert}>
-        <TouchableOpacity
-          style={[styles.tabButton, selectedTab === 'Daily Rental' && styles.activeTab]}
-          onPress={() => setSelectedTab('Daily Rental')}
-        >
-          <Text style={[styles.tabText, selectedTab === 'Daily Rental' && styles.activeTabText]}>
-            Daily Rental
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity
-          style={[styles.tabButton, selectedTab === 'Monthly Subscription' && styles.activeTab]}
-          onPress={() => setSelectedTab('Monthly Subscription')}
-        >
-          <Text style={[styles.tabText, selectedTab === 'Monthly Subscription' && styles.activeTabText]}>
-            Monthly Subscription
-          </Text>
-        </TouchableOpacity>
-      </View>
-
-      {renderTabContent()}
-
-      <View style={styles.switchContainer}>
-        <Text style={styles.label}>Age is above 21?</Text>
-        <View style={styles.switchGroup}>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.headerContainer}>
+        <TouchableOpacity onPress={() => navigation.openDrawer()}>
           
-          <Text style={styles.switchLabel}>Yes</Text>
-          <Switch
-            trackColor={{ false: '#767577', true: '#81b0ff' }}
-            thumbColor={isAbove21 ? '#f5dd4b' : '#f4f3f4'}
-            ios_backgroundColor="#3e3e3e"
-            onValueChange={toggleSwitch}
-            value={isAbove21}
-          />
-          <Text style={styles.switchLabel}>No</Text>
-        </View>
-      </View>
-  
+          <Image source={AppImage.Burger} style={styles.icon} />
+        </TouchableOpacity>
 
-      <TouchableOpacity style={styles.button}>
-        <Text style={styles.buttonText}>Find My Car</Text>
-      </TouchableOpacity>
-    </View>
+        <Image source={AppImage.autostradlogo} style={styles.iconn} />
+        <Image source={AppImage.homemessage} style={styles.iconm} />
+      </View>
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <Text style={styles.headerText}>Book your dream car now!</Text>
+
+        <View style={styles.tabContainert}>
+          <TouchableOpacity
+            style={[
+              styles.tabButton,
+              selectedTab === 'Daily Rental' && styles.activeTab,
+            ]}
+            onPress={() => setSelectedTab('Daily Rental')}>
+            <Text
+              style={[
+                styles.tabText,
+                selectedTab === 'Daily Rental' && styles.activeTabText,
+              ]}>
+              Daily Rental
+            </Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={[
+              styles.tabButton,
+              selectedTab === 'Monthly Subscription' && styles.activeTab,
+            ]}
+            onPress={() => setSelectedTab('Monthly Subscription')}>
+            <Text
+              style={[
+                styles.tabText,
+                selectedTab === 'Monthly Subscription' && styles.activeTabText,
+              ]}>
+              Monthly Subscription
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {renderTabContent()}
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
@@ -148,7 +364,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#ffffff',
-    padding: 20
+    paddingHorizontal: 20,
+    paddingTop: 20,
   },
   headerContainer: {
     flexDirection: 'row',
@@ -167,82 +384,81 @@ const styles = StyleSheet.create({
     height: 24,
     resizeMode: 'contain',
   },
- 
+
   headerText: {
     fontSize: 14,
-  fontFamily:AppFonts.RubikBold,
+    fontFamily: AppFonts.RubikBold,
     textAlign: 'center',
     marginVertical: 5,
-    color:AppColors.Blue
+    color: AppColors.Blue,
   },
   tabContainer: {
     flexDirection: 'row',
-  
+
     marginBottom: 16,
-    backgroundColor:AppColors.Blue,
-    borderRadius:50,
-    height:40,
-    alignItems:"center"
+    backgroundColor: AppColors.Blue,
+    borderRadius: 50,
+    height: 40,
+    alignItems: 'center',
   },
   tabContainert: {
     flexDirection: 'row',
-  
+
     marginBottom: 16,
-    backgroundColor:AppColors.Blue,
-    borderRadius:50,
-    height:40,
-    alignItems:"center"
-    
+    backgroundColor: AppColors.Blue,
+    borderRadius: 50,
+    height: 40,
+    alignItems: 'center',
   },
   tabButtont: {
     flex: 1,
-  margin:10,
-    
+    margin: 10,
+
     alignItems: 'center',
     borderRadius: 25,
     marginHorizontal: 5,
-    justifyContent:"center"
-
+    justifyContent: 'center',
   },
   tabButton: {
     flex: 1,
-  margin:10,
-    
+    margin: 10,
+
     alignItems: 'center',
     borderRadius: 25,
     marginHorizontal: 5,
-    justifyContent:"center"
-
+    justifyContent: 'center',
   },
   activeTab: {
-    backgroundColor: AppColors.white,height:30
+    backgroundColor: AppColors.white,
+    height: 30,
   },
   tabText: {
     color: AppColors.white,
-    fontSize:12,
-    fontFamily:AppFonts.RubikMedium
+    fontSize: 12,
+    fontFamily: AppFonts.RubikMedium,
   },
   activeTabText: {
-    color: AppColors.Blue
+    color: AppColors.Blue,
   },
   inputContainer: {
-    marginBottom: 16,
+    marginBottom: 5,
     borderColor: AppColors.blue,
     borderWidth: 1,
     borderRadius: 12,
-    paddingHorizontal:20
+    paddingHorizontal: 20,
   },
   label: {
     fontSize: 10,
     color: AppColors.Blue,
-    fontFamily:AppFonts.RubikRegular,paddingLeft:3
+    fontFamily: AppFonts.RubikRegular,
+    paddingLeft: 3,
   },
   input: {
-   color:AppColors.Blue,
-   
-    fontSize:12,
-    fontFamily:AppFonts.RubikSemiBold,
-    paddingVertical:10
+    color: AppColors.Blue,
+
+    fontSize: 12,
+    fontFamily: AppFonts.RubikSemiBold,
+    paddingVertical: 10,
   },
   dateTimeContainer: {
     flexDirection: 'row',
@@ -254,7 +470,7 @@ const styles = StyleSheet.create({
     borderColor: AppColors.blue,
     borderWidth: 1,
     borderRadius: 12,
-    paddingHorizontal:20
+    paddingHorizontal: 20,
   },
   switchContainer: {
     flexDirection: 'row',
@@ -271,25 +487,75 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   button: {
-    backgroundColor: '#0000FF',
+    backgroundColor: AppColors.lightblue,
     paddingVertical: 10,
     borderRadius: 25,
     alignItems: 'center',
+    alignSelf: 'center',
+    paddingHorizontal: 50,
+    marginTop: 20,
+    marginBottom: 20,
   },
   buttonText: {
     color: '#fff',
-    fontSize: 16,
+    fontSize: 12,
+    fontFamily: AppFonts.RubikMedium,
   },
-  iconn:{
-    width:200,height:50,resizeMode:"contain"
+  iconn: {
+    width: 200,
+    height: 50,
+    resizeMode: 'contain',
   },
-  subheader:{
-fontSize:14,
-fontFamily:AppFonts.RubikSemiBold,
-color:AppColors.Blue,
-alignSelf:"center",
-marginBottom:10
-  }
+  subheader: {
+    fontSize: 14,
+    fontFamily: AppFonts.RubikSemiBold,
+    color: AppColors.Blue,
+    alignSelf: 'center',
+    marginBottom: 5,
+  },
+
+  containerr: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop:5
+  },
+  toggleContainer: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderColor: '#003366', // Border color to match active state
+    borderRadius: 25,
+    overflow: 'hidden',
+    width: 200, // Adjust width as needed
+    backgroundColor: '#003366',
+    padding: 3,
+    height: 30,
+    // Background color for the entire toggle
+  },
+  toggleButton: {
+    flex: 1,
+    paddingVertical: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#003366', // Default background color (same as container)
+  },
+  activeButton: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    // Active button background color
+  },
+  toggleText: {
+    fontSize: 10,
+    color: '#fff', // Default text color (white)
+    fontFamily: AppFonts.RubikBold,
+  },
+  activeText: {
+    color: AppColors.Blue,
+    fontSize: 10,
+    fontFamily: AppFonts.RubikBold,
+  },
 });
 
 export default CarBookingScreen;

@@ -53,6 +53,7 @@ export default AppImages={
     frame:require('../assest/Images/frame.png'),
     homemessage:require('../assest/Images/homemessage.png'),
   calender:require('../assest/Images/calender.png'),
- location:require('../assest/Images/locn.png')
+ location:require('../assest/Images/locn.png'),
+ clock:require('../assest/Images/clock.png')
 
 }
