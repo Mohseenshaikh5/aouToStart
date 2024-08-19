@@ -21,7 +21,7 @@ const AppColors={
    Iebony:'#373B3E',
    Tab:"#212529",
    Delivey_to_me:'#1F366C',
-   self:"#212529",
+  //  self:"#212529",
   coupon:"#BCDCF2",
   line:'#425979',
   Line:'#E7E7E9',

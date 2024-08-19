@@ -10,7 +10,7 @@ const Account = ({navigation}) => {
     return (
       <View style={styles.container}>
         <CustomeHeaderBack backgroundColor={AppColors.Blue} title={'My Account'}
-        titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
+        titleColor={AppColors.FullWhite} titlestyle={{fontWeight:600,fontSize:16}}
         rightBtn={
           <TouchableOpacity
         style={{}}
@@ -20,7 +20,7 @@ const Account = ({navigation}) => {
           >
           <Image
           source={AppImage.edit}
-          style={{height:15,width:17,marginRight:10}}
+          style={{height:15,width:17,resizeMode:'contain',marginRight:10}}
           />
            
           </TouchableOpacity>
@@ -57,7 +57,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
         </TouchableOpacity>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         <TouchableOpacity onPress={()=>navigation.navigate('ResidentUAE')} style={styles.imageContainer}>
           <Image
@@ -75,7 +75,7 @@ const Account = ({navigation}) => {
           />
           
         </TouchableOpacity>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         {/* <TouchableOpacity onpress={()=>navigation.navigate('AdditionalDriverDetails')} 
         style={styles.imageContainer}> */}
@@ -89,7 +89,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
           <View style={styles.textWrapper}>
-            <Text style={styles.text}>Additional driver</Text>
+            <Text style={styles.text}>Additional Driver</Text>
           </View>
           <Image
             source={AppImage.caret}
@@ -97,7 +97,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
        </TouchableOpacity>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         <View style={styles.imageContainer}>
           <Image
@@ -106,7 +106,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
           <View style={styles.textWrapper}>
-            <Text style={styles.text}>Booking</Text>
+            <Text style={styles.text}>Bookings</Text>
           </View>
           <Image
             source={AppImage.caret}
@@ -114,7 +114,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
         </View>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         <View style={styles.imageContainer}>
           <Image
@@ -131,7 +131,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
         </View>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         <TouchableOpacity 
           onPress={() => navigation.navigate('BillingAddress')} 
@@ -151,7 +151,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
         </TouchableOpacity>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
         <TouchableOpacity 
           onPress={() => navigation.navigate('Password')} 
           style={styles.imageContainer}
@@ -170,7 +170,7 @@ const Account = ({navigation}) => {
             resizeMode="contain"
           />
         </TouchableOpacity>
-        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.line,alignSelf:'center',marginRight:20}} />
+        <View style={{ height: 0.48, width:244, backgroundColor: AppColors.Line,alignSelf:'center',marginRight:20}} />
 
         <View style={styles.imageContainer}>
           <Image
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         padding:10,
-        // top:20,
+        
         marginLeft:10
   },
   image: {
@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   },
   text: {
     fontWeight: '500',
-    fontSize: 15,
+    fontSize: 14,
     color: AppColors.Tab,
   },
   caretImage: {

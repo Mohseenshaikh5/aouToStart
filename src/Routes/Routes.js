@@ -28,11 +28,18 @@ import Scanner from '../Screen/MyAccount/Document/ResidentUAE/Scanner';
 import UAEDrivingLicense from '../Screen/MyAccount/AdditionalDeriver/UAEDrivingLicense';
 import ScannerRetake from '../Screen/MyAccount/Document/ResidentUAE/ScannerRetake';
 import ImportScreen from '../Screen/MyAccount/Document/ResidentUAE/ImportScreen';
+import EmiratesID from '../Screen/MyAccount/Document/EmiratesID/EmiratesID';
+import Screen1 from '../Screen/MyAccount/Document/OtherNational/Screen1';
+import Screen2 from '../Screen/MyAccount/Document/OtherNational/Screen2';
+import Screen3 from '../Screen/MyAccount/Document/OtherNational/Screen3';
+import EmiratesIDRetake from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDRetake';
+import EmiratesIDImport from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDImport';
+import EmiratesIDScanner from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDScanner';
 const Routes = () => {
   const Stack=createNativeStackNavigator()
   return (
     <NavigationContainer>
-      {/* <Stack.Navigator headerMode={'none'} initialRouteName='PersonalDetails'> */}
+      {/* <Stack.Navigator headerMode={'none'} initialRouteName='EmiratesID'> */}
       {/* <Stack.Navigator headerMode={'none'} initialRouteName='UAEDrivingLicense'> */}
       <Stack.Navigator headerMode={'none'} initialRouteName='Splash'>
         <Stack.Screen 
@@ -162,7 +169,44 @@ const Routes = () => {
         component={ImportScreen}
         options={{headerShown:false}}
         />
+         <Stack.Screen 
+        name='EmiratesID' 
+        component={EmiratesID}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='EmiratesIDScanner' 
+        component={EmiratesIDScanner}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='EmiratesIDRetake' 
+        component={EmiratesIDRetake}
+        options={{headerShown:false}}
+        />
+         <Stack.Screen 
+        name='EmiratesIDImport' 
+        component={EmiratesIDImport}
+        options={{headerShown:false}}
+        />
+         <Stack.Screen 
+        name='Screen1' 
+        component={Screen1}
+        options={{headerShown:false}}
+        />
+         <Stack.Screen 
+        name='Screen2' 
+        component={Screen2}
+        options={{headerShown:false}}
+        />
+         <Stack.Screen 
+        name='Screen3' 
+        component={Screen3}
+        options={{headerShown:false}}
+        />
+        
       </Stack.Navigator>
+
       </NavigationContainer>
       
     

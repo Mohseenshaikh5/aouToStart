@@ -65,7 +65,7 @@ const AdditionalDriverDetails = ({navigation}) => {
         </TouchableOpacity>
         <View style={{height:0.8,width:'70%',backgroundColor:AppColors.Line,marginLeft:55}}>
         </View>
-        <View style={styles.imageContainer}>
+        <TouchableOpacity onPress={()=>navigation.navigate('ResidentUAE')} style={styles.imageContainer}>
           <Image
             source={AppImage.plus}
             style={styles.image}
@@ -79,7 +79,7 @@ const AdditionalDriverDetails = ({navigation}) => {
             style={styles.caretImage}
             resizeMode="contain"
           />
-        </View>
+        </TouchableOpacity>
         <View style={{height:0.8,width:'70%',backgroundColor:AppColors.Line,marginLeft:55}}>
         </View>
     </View>

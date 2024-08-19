@@ -56,7 +56,7 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Emirates ID',
                 id:3,
-                nav:''
+                nav:'EmiratesID'
             }
         ]
 
