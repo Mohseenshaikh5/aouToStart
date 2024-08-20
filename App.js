@@ -22,6 +22,7 @@ const App = () => {
       {/* <CustomHeader/> */}
       {/* <SliderInfo/> */}
       <Routes/> 
+      {/* <GMap/> */}
       {/* <Billing/> */}
       {/* <Login/> */}
       {/* <DailyMonthly/> */}

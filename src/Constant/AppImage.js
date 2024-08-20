@@ -1,3 +1,6 @@
+import { search } from 'react-native-country-picker-modal/lib/CountryService';
+import { SearchBar } from 'react-native-screens';
+
 export default AppImages={
     autostradlogo:require('../assest/Images/autostradlogo.png'),
     NavCar:require('../assest/Images/NavCar.png'),
@@ -23,7 +26,7 @@ export default AppImages={
     Driver:require('../assest/Images/Driver.png'),
     Person:require('../assest/Images/Person.png'),
     billing:require('../assest/Images/billing.png'),
-     House:require('../assest/Images/House.png'),
+    House:require('../assest/Images/House.png'),
     car:require('../assest/Images/car.png'),
     account:require('../assest/Images/account.png'),
     FAQ:require('../assest/Images/FAQ.png'),
@@ -50,5 +53,13 @@ export default AppImages={
     femaleinactive:require('../assest/Images/femaleinactive.png'),
     acc:require('../assest/Images/acc.png'),
     sign:require('../assest/Images/sign.png'),
-    frame:require('../assest/Images/frame.png')
+    frame:require('../assest/Images/frame.png'),
+    searchbar:require('../assest/Images/searchbar.png'),
+    leftarrow:require('../assest/Images/leftarrow.png'),
+    Basemap:require('../assest/Images/Basemap.png'),
+    call:require('../assest/Images/call.png'),
+    maplocation:require('../assest/Images/maplocation.png'),
+    emailicon:require('../assest/Images/emailicon.png'),
+    fullframe:require('../assest/Images/fullframe.png'),
+    fullframeicon:require('../assest/Images/fullframeicon.png')
 }

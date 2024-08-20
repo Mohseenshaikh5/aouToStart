@@ -20,7 +20,6 @@ import Home from '../Screen/Dashboard/HOME/Home';
 import BillingAddress from '../Screen/MyAccount/Billing/BillingAddress';
 import Password from '../Screen/MyAccount/Password/Password';
 import ResetPassword from '../Screen/MyAccount/Password/ResetPassword';
-// import GCCNational from '../Screen/MyAccount/AdditionalDeriver/GCCNational';
 import AddDriver from '../Screen/MyAccount/AdditionalDeriver/AddDriver';
 import AdditionalDriverDetails from '../Screen/MyAccount/AdditionalDeriver/AdditionalDriverDetails';
 import ResidentUAE from '../Screen/MyAccount/Document/ResidentUAE/ResidentUAE';
@@ -29,22 +28,40 @@ import UAEDrivingLicense from '../Screen/MyAccount/AdditionalDeriver/UAEDrivingL
 import ScannerRetake from '../Screen/MyAccount/Document/ResidentUAE/ScannerRetake';
 import ImportScreen from '../Screen/MyAccount/Document/ResidentUAE/ImportScreen';
 import EmiratesID from '../Screen/MyAccount/Document/EmiratesID/EmiratesID';
-import Screen1 from '../Screen/MyAccount/Document/OtherNational/Screen1';
-import Screen2 from '../Screen/MyAccount/Document/OtherNational/Screen2';
-import Screen3 from '../Screen/MyAccount/Document/OtherNational/Screen3';
 import EmiratesIDRetake from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDRetake';
 import EmiratesIDImport from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDImport';
 import EmiratesIDScanner from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDScanner';
+import HomeCountryDrivingLicense from '../Screen/MyAccount/Document/HomeCountryDrivingLicense/HomeCountryDrivingLicense';
+import HomeScanner from '../Screen/MyAccount/Document/HomeCountryDrivingLicense/HomeScanner';
+import HomeRetake from '../Screen/MyAccount/Document/HomeCountryDrivingLicense/HomeRetake';
+import HomeImport from '../Screen/MyAccount/Document/HomeCountryDrivingLicense/HomeImport';
+import TranslationOfDL from '../Screen/MyAccount/Document/OtherNational/TranslationOfDL';
+import TranslationScanner from '../Screen/MyAccount/Document/OtherNational/TranslationScanner';
+import TranslationRetake from '../Screen/MyAccount/Document/OtherNational/TranslationRetake';
+import TranslationImport from '../Screen/MyAccount/Document/OtherNational/TranslationImport';
+import GMap from '../Screen/GMap/GMap';
+import Location from '../Screen/Dashboard/Location/Location';
+import LocationDetailsScreen from '../Screen/Dashboard/Location/LocationDetailsScreen';
+import TouristVisa from '../Screen/MyAccount/Document/OtherNational/TouristVisa';
+import TouristVisaScanner from '../Screen/MyAccount/Document/OtherNational/TouristVisaScanner';
+import TouristVisaRetake from '../Screen/MyAccount/Document/OtherNational/TouristVisaRetake';
+import TouristVisaImport from '../Screen/MyAccount/Document/OtherNational/TouristVisaImport';
 const Routes = () => {
   const Stack=createNativeStackNavigator()
   return (
     <NavigationContainer>
-      {/* <Stack.Navigator headerMode={'none'} initialRouteName='EmiratesID'> */}
-      {/* <Stack.Navigator headerMode={'none'} initialRouteName='UAEDrivingLicense'> */}
       <Stack.Navigator headerMode={'none'} initialRouteName='Splash'>
+      {/* <Stack.Navigator headerMode={'none'} initialRouteName='UAEDrivingLicense'> */}
+      {/* <Stack.Navigator headerMode={'none'} initialRouteName='GMap'> */}
         <Stack.Screen 
         name='Splash' 
         component={Splash} 
+        options={{headerShown:false}}
+
+        />
+        <Stack.Screen 
+        name='GMap' 
+        component={GMap} 
         options={{headerShown:false}}
 
         />
@@ -129,16 +146,26 @@ const Routes = () => {
         options={{headerShown:false}}
         />
         
-        {/* <Stack.Screen 
-        name='GCCNational' 
-        component={GCCNational}
+        <Stack.Screen 
+        name='HomeCountryDrivingLicense' 
+        component={HomeCountryDrivingLicense}
         options={{headerShown:false}}
-        /> */}
-        {/* <Stack.Screen 
-        name='OtherNational' 
-        component={OtherNational}
+        />
+        <Stack.Screen 
+        name='HomeScanner' 
+        component={HomeScanner}
         options={{headerShown:false}}
-        /> */}
+        />
+        <Stack.Screen 
+        name='HomeRetake' 
+        component={HomeRetake}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='HomeImport' 
+        component={HomeImport}
+        options={{headerShown:false}}
+        />
          <Stack.Screen 
         name='AddDriver' 
         component={AddDriver}
@@ -189,22 +216,56 @@ const Routes = () => {
         component={EmiratesIDImport}
         options={{headerShown:false}}
         />
-         <Stack.Screen 
-        name='Screen1' 
-        component={Screen1}
+        <Stack.Screen 
+        name='TranslationOfDL' 
+        component={TranslationOfDL}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='TranslationScanner' 
+        component={TranslationScanner}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='TranslationRetake' 
+        component={TranslationRetake}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='TranslationImport' 
+        component={TranslationImport}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='Location' 
+        component={Location}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='LocationDetailsScreen' 
+        component={LocationDetailsScreen}
         options={{headerShown:false}}
         />
          <Stack.Screen 
-        name='Screen2' 
-        component={Screen2}
+        name='TouristVisa' 
+        component={TouristVisa}
         options={{headerShown:false}}
         />
-         <Stack.Screen 
-        name='Screen3' 
-        component={Screen3}
+        <Stack.Screen 
+        name='TouristVisaScanner' 
+        component={TouristVisaScanner}
         options={{headerShown:false}}
         />
-        
+        <Stack.Screen 
+        name='TouristVisaRetake' 
+        component={TouristVisaRetake}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='TouristVisaImport' 
+        component={TouristVisaImport}
+        options={{headerShown:false}}
+        />
       </Stack.Navigator>
 
       </NavigationContainer>

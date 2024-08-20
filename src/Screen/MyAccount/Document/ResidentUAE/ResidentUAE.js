@@ -44,9 +44,9 @@ import AppColors from '../../../../Constant/AppColors'
     const ResidentUAE= ({navigation}) => {
         const ResidentUAE=[
             {
-                title:'Home country Driving License',
+                title:'Home Country Driving License',
                 id:1,
-                nav:''
+                nav:'HomeCountryDrivingLicense'
             },
             {
                 title:'UAE Driving License',
@@ -99,15 +99,15 @@ import AppColors from '../../../../Constant/AppColors'
                 nav:''
             },
             {
-                title:'Translation of DL',
+                title:'Translation Of DL',
                 id:2,
-                nav:''
+                nav:'TranslationOfDL'
 
             },
             {
                 title:'Tourist Visa',
                 id:3,
-                nav:''
+                nav:'TouristVisa'
 
             },
 
@@ -172,7 +172,7 @@ import AppColors from '../../../../Constant/AppColors'
                 />
                 </View>
               </View>
-              <View style={{height:0.48,width:244,backgroundColor:AppColors.line,marginRight:30,     marginLeft:55}}>
+              <View style={{height:0.48,width:244,backgroundColor:AppColors.Line,marginRight:30,     marginLeft:55}}>
             
             </View>
               </View>
