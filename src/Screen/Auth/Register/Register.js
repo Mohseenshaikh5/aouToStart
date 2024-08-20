@@ -1,7 +1,9 @@
-import { Image, StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { Image, StyleSheet, Text, View, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import React, { useState } from 'react';
 import AppColors from '../../../Constant/AppColors';
 import AppImage from '../../../Constant/AppImage';
+import AppFonts from '../../../Constant/AppFonts';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Register = ({navigation}) => {
   // const [password, setPassword] = useState('');
@@ -12,15 +14,21 @@ const Register = ({navigation}) => {
   // };
   
   return (
-    <View style={{ flex: 1,backgroundColor: AppColors.shineblue}}>
+   
+    <SafeAreaView style={{ flex: 1,backgroundColor: AppColors.white,}}>
+     <ScrollView>
       {/* <View style={styles.container}> */}
         <View style={styles.logoContainer}>
+      
+      <View style={{backgroundColor:AppColors.Blue,paddingTop:40,paddingBottom:20
+      }}>
           <Image source={AppImage.Logo} style={styles.logo} />
           <View style={styles.welcomeContainer}>
             <Text style={styles.welcomeText}>
               Welcome to <Text style={styles.brandText}>autostrad</Text>
             </Text>
             <Text style={styles.subtitle}>continue with your credentials</Text>
+          </View>
           </View>
         {/* </View> */}
 
@@ -30,7 +38,7 @@ const Register = ({navigation}) => {
             <TextInput
               style={styles.input}
               placeholder="Email"
-              placeholderTextColor={AppColors.gray}
+              placeholderTextColor={AppColors.Blue}
             />
           </View>
           <View style={{margin:5}}>
@@ -38,7 +46,7 @@ const Register = ({navigation}) => {
             <TextInput
               style={styles.input}
               placeholder="Email"
-              placeholderTextColor={AppColors.gray}
+              placeholderTextColor={AppColors.Blue}
             />
           </View>
           <View style={{margin:5}}>
@@ -46,7 +54,7 @@ const Register = ({navigation}) => {
             <TextInput
               style={styles.input}
               placeholder="Email"
-              placeholderTextColor={AppColors.gray}
+              placeholderTextColor={AppColors.Blue}
             />
           </View>
           <View style={{margin:5}}>
@@ -55,7 +63,7 @@ const Register = ({navigation}) => {
               <TextInput
                 style={styles.passwordInput}
                 placeholder="Enter your password"
-                placeholderTextColor={AppColors.gray}
+                placeholderTextColor={AppColors.Blue}
                 // onChangeText={setPassword}
                 // value={password}
                 secureTextEntry={true}
@@ -132,7 +140,7 @@ const Register = ({navigation}) => {
               <TextInput
                 style={styles.passwordInput}
                 placeholder="Enter your password"
-                placeholderTextColor={AppColors.gray}
+                placeholderTextColor={AppColors.Blue}
                 // onChangeText={setPassword}
                 // value={password}
                 secureTextEntry={true}
@@ -147,11 +155,16 @@ const Register = ({navigation}) => {
         {/* </View> */}
         <TouchableOpacity style={ styles.SignUpContainer}> 
          {/* onPress={() => navigation.navigate('MyDrawer')}>  */}
-          <Text style={styles.signupText}>Don't have an account? <Text style={styles.signup}>Sign In</Text></Text>
+          <Text style={styles.signupText}>Already have an account?  <Text style={styles.signup}>Sign In</Text></Text>
        </TouchableOpacity>
+    
       </View>
+     
+
     </View>
-   </View>
+    </ScrollView>
+   </SafeAreaView>
+   
   );
 };
 
@@ -164,13 +177,16 @@ const styles = StyleSheet.create({
   // },
   logoContainer: {
     flex: 1,
-    alignItems: 'center',
-     marginTop: 60,
+   
+     
+    
   
   },
   logo: {
     height: 100,
     width: 74,
+    resizeMode:"contain",
+    alignSelf:"center"
   },
   welcomeContainer: {
     marginTop: 15,
@@ -179,30 +195,34 @@ const styles = StyleSheet.create({
   welcomeText: {
     color: AppColors.FullWhite,
     fontSize: 24,
-    fontWeight: '500',
+    fontFamily:AppFonts.RubikSemiBold
   },
   brandText: {
     color: AppColors.white,
     fontSize: 24,
-    fontWeight: '600',
+   fontFamily:AppFonts.RubikBold,
+  
   },
   subtitle: {
     color: AppColors.white,
     justifyContent: 'center',
+    fontFamily:AppFonts.RubikMedium
+
   },
   formContainer: {
-     height: '59%',
-    width: '90%',
+   
     backgroundColor: AppColors.white,
-    borderRadius: 10,
+   
     padding: 15,
-    margin: 10,
-    alignSelf: 'center',
+    marginTop:20,flexGrow:1,
+   justifyContent:"center",
+   marginHorizontal:15
+   
   },
   
   label: {
     color: AppColors.Blue,
-     fontWeight: '500',
+  fontFamily:AppFonts.RubikMedium,
      fontSize: 10,
     marginBottom: 5,
     
@@ -213,11 +233,11 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.white,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: AppColors.grey,
+    borderColor: AppColors.Blue,
     height: 35,
     paddingHorizontal: 10,
     fontSize: 12,
-    fontWeight: '400',
+   fontFamily:AppFonts.RubikRegular
   },
   passwordContainer: {
     position: 'relative',
@@ -227,32 +247,33 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.white,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: AppColors.grey,
+    borderColor: AppColors.Blue,
     height: 35,
     paddingHorizontal: 10,
     paddingRight: 40,  
     fontSize: 12,
-    fontWeight: '400',
+    fontFamily:AppFonts.RubikRegular
   },
   
   
   loginButton: {
-    width: '50%',
+   
     alignSelf: 'center',
-    marginTop:5
+    marginTop:10
   },
   loginButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: 30,
+    height: 35,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
-    width: 162,
+    backgroundColor: AppColors.lightblue,
+   
   },
   loginButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 12,
-    fontWeight: '600',
+   fontFamily:AppFonts.RubikMedium,
+   paddingHorizontal:50
   },
   continueWithContainer: {
     alignItems: 'center',
@@ -260,7 +281,7 @@ const styles = StyleSheet.create({
   },
   continueWithText: {
     color: AppColors.black,
-    fontWeight: '400',
+    fontFamily:AppFonts.RubikRegular,
     fontSize: 10,
   },
   SignUpContainer:{
@@ -270,13 +291,14 @@ const styles = StyleSheet.create({
  
   signupText:{
     color:AppColors.black,
-    fontWeight:'500',
+    fontFamily:AppFonts.RubikRegular,
     fontSize:12
+
 
   },
   signup:{
     color:AppColors.faintblue,
-    fontWeight:'500',
+    fontFamily:AppFonts.RubikRegular,
     fontSize:12
   }
 });

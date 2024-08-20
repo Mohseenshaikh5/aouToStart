@@ -61,5 +61,10 @@ export default AppImages={
     maplocation:require('../assest/Images/maplocation.png'),
     emailicon:require('../assest/Images/emailicon.png'),
     fullframe:require('../assest/Images/fullframe.png'),
-    fullframeicon:require('../assest/Images/fullframeicon.png')
+    fullframeicon:require('../assest/Images/fullframeicon.png'),
+    homemessage:require('../assest/Images/homemessage.png'),
+  calender:require('../assest/Images/calender.png'),
+//  location:require('../assest/Images/locn.png'),
+ clock:require('../assest/Images/clock.png')
+
 }

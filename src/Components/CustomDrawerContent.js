@@ -28,7 +28,7 @@ const CustomScreen=[{
 },
 {
   title:'OUR LOCATION',
-  image: AppImage.location,
+  image: AppImage.ourlocation,
   nav: 'Location'
 },
 {
