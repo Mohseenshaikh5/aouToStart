@@ -34,11 +34,11 @@ const navigation =useNavigation()
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-              <Image
-                source={AppImage.location}
-                style={{width: 15, height: 15, resizeMode: 'contain'}}
-              />
-
+               <Image
+              source={AppImage.locationn}
+              style={{width: 9, height: 12,}}
+              resizeMode="contain"
+            />
               <Text style={styles.label}>Pick-Up Location</Text>
             </View>
 
@@ -53,11 +53,11 @@ const navigation =useNavigation()
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-              <Image
-                source={AppImage.location}
-                style={{width: 15, height: 15, resizeMode: 'contain'}}
-              />
-
+             <Image
+              source={AppImage.locationn}
+              style={{width: 9, height: 12,}}
+              resizeMode="contain"
+            />
               <Text style={styles.label}>Drop-off Location</Text>
             </View>
 
@@ -73,14 +73,16 @@ const navigation =useNavigation()
                   alignItems: 'center',
                   marginTop: 10,
                 }}>
-                <Image
-                  source={AppImage.calender}
-                  style={{width: 15, height: 15, resizeMode: 'contain'}}
-                />
+               <Image
+                source={AppImage.calender}
+                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+              />
 
                 <Text style={styles.label}>Pick-up Date / Time</Text>
               </View>
-              <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+              <Text style={styles.input}>26 Jul 2024,  </Text>
+              <Text style={[styles.input,{marginTop:-20}]}>10:30 AM </Text>
+
             </View>
             <View style={styles.dateTimeInputContainer}>
               <View
@@ -90,13 +92,15 @@ const navigation =useNavigation()
                   marginTop: 10,
                 }}>
                 <Image
-                  source={AppImage.calender}
-                  style={{width: 15, height: 15, resizeMode: 'contain'}}
-                />
+                source={AppImage.calender}
+                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+              />
 
                 <Text style={styles.label}>Return Date </Text>
               </View>
-              <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+              <Text style={styles.input}>26 Jul 2024, </Text>
+              <Text style={[styles.input,{marginTop:-20}]}>10:30 AM </Text>
+
             </View>
           </View>
           <Text style={[styles.subheader, ]}>Coupon Code</Text>
@@ -168,8 +172,9 @@ const navigation =useNavigation()
               marginTop: 10,
             }}>
             <Image
-              source={AppImage.location}
-              style={{width: 15, height: 15, resizeMode: 'contain'}}
+              source={AppImage.locationn}
+              style={{width: 9, height: 12,}}
+              resizeMode="contain"
             />
 
             <Text style={styles.label}>Pick-Up Location</Text>
@@ -186,11 +191,11 @@ const navigation =useNavigation()
               alignItems: 'center',
               marginTop: 10,
             }}>
-            <Image
-              source={AppImage.location}
-              style={{width: 15, height: 15, resizeMode: 'contain'}}
+          <Image
+              source={AppImage.locationn}
+              style={{width: 9, height: 12,}}
+              resizeMode="contain"
             />
-
             <Text style={styles.label}>Drop-off Location</Text>
           </View>
 
@@ -199,7 +204,7 @@ const navigation =useNavigation()
         <Text style={styles.subheader}>Collect from  me?</Text>
 
         <View >
-          <View style={styles.dateTimeInputContainer}>
+          <View style={styles.dateTimeInputContainerr}>
             <View
               style={{
                 flexDirection: 'row',
@@ -208,14 +213,14 @@ const navigation =useNavigation()
               }}>
               <Image
                 source={AppImage.calender}
-                style={{width: 15, height: 15, resizeMode: 'contain'}}
+                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
               />
 
               <Text style={styles.label}>Pick-up Date / Time</Text>
             </View>
             <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
           </View>
-          <View style={[styles.dateTimeInputContainer,{marginTop:10}]}>
+          <View style={[styles.dateTimeInputContainerr,{marginTop:10}]}>
             <View
               style={{
                 flexDirection: 'row',
@@ -224,24 +229,26 @@ const navigation =useNavigation()
               }}>
               <Image
                 source={AppImage.clock}
-                style={{width: 15, height: 15, resizeMode: 'contain'}}
+                style={{width: 12, height: 12, resizeMode: 'contain'}}
               />
 
               <Text style={styles.label}>Duration</Text>
             </View>
-            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+            <Text style={styles.input}>26 Jul 2024,
+               10:30 AM </Text>
+            
           </View>
           
-          <View style={[styles.dateTimeInputContainer,{marginTop:10}]}>
+          <View style={[styles.dateTimeInputContainerr,{marginTop:10,}]}>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-              <Image
+             <Image
                 source={AppImage.calender}
-                style={{width: 15, height: 15, resizeMode: 'contain'}}
+                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
               />
 
               <Text style={styles.label}>Return Date </Text>
@@ -438,7 +445,9 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikMedium,
   },
   activeTabText: {
-    color: AppColors.Blue,
+    color: AppColors.Tab,
+    fontSize: 12,
+    fontFamily: AppFonts.RubikMedium,
   },
   inputContainer: {
     marginBottom: 5,
@@ -454,7 +463,7 @@ const styles = StyleSheet.create({
     paddingLeft: 3,
   },
   input: {
-    color: AppColors.Blue,
+    color: AppColors.Tab,
 
     fontSize: 12,
     fontFamily: AppFonts.RubikSemiBold,
@@ -467,6 +476,14 @@ const styles = StyleSheet.create({
   dateTimeInputContainer: {
     flex: 1,
     marginRight: 8,
+    borderColor: AppColors.blue,
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 20,
+  },
+  dateTimeInputContainerr: {
+    flex: 1,
+    
     borderColor: AppColors.blue,
     borderWidth: 1,
     borderRadius: 12,
@@ -507,9 +524,9 @@ const styles = StyleSheet.create({
     resizeMode: 'contain',
   },
   subheader: {
-    fontSize: 14,
+    fontSize: 12,
     fontFamily: AppFonts.RubikSemiBold,
-    color: AppColors.Blue,
+    color: AppColors.Tab,
     alignSelf: 'center',
     marginBottom: 5,
   },
