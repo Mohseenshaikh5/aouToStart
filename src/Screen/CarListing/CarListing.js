@@ -52,10 +52,10 @@ const App = () => {
           </View>
           <Text style={styles.carPrice}>{car.price}</Text>
       
-          <TouchableOpacity style={styles.more}>
+          <TouchableOpacity style={styles.more} onPress={()=> navigation.navigate("CarDetails")} >
             <Text style={styles.moreText}>More Details</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.enquireButton} onPress={()=> navigation.navigate("CarDetails")}>
+          <TouchableOpacity style={styles.enquireButton} onPress={()=> navigation.navigate("QuotationRequest")}>
             <Text style={styles.enquireText}>Enquire Now</Text>
             <Image source={AppImage.threerightarrow} style={{width:24,height:12,resizeMode:"contain",marginLeft:20}}></Image>
             <Image source={AppImage.rightarrowwhiteback} style={{width:30,height:20,resizeMode:"contain",marginLeft:20}}></Image>

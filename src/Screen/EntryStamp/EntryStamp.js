@@ -39,29 +39,19 @@ const navigation =useNavigation()
         <View style={{flex: 1}}>
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
-          <Text style={styles.headerText}>Passport</Text>
+          <Text style={styles.headerText}>Entry Stamp</Text>
             <View>
             
              
-              <Text style={styles.label}>Front</Text>
+              <Text style={styles.label}>Entry Stamp</Text>
             </View>
 
           
 
-          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("Passportimport")}>
+          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("EntryStampimport")}>
             <Text style={styles.buttonText}>Scan Now </Text>
           </TouchableOpacity>
-          <View>
-            
-             
-              <Text style={styles.label}>Back</Text>
-            </View>
-
-            
-
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Scan Now</Text>
-          </TouchableOpacity>
+          
           </View>
          
          

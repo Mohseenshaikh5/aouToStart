@@ -1,32 +1,51 @@
-import React, {useState} from 'react';
-import {
-  View,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-  Switch,
-  Image,
-  SafeAreaView,
-  ScrollView,
-} from 'react-native';
-import AppImage from '../../Constant/AppImage';
-import AppFonts from '../../Constant/AppFonts';
-import AppColors from '../../Constant/AppColors';
-import { useNavigation } from '@react-navigation/native';
+import React, { useState, useEffect } from 'react'
+import { Image, Text, View, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native'
+import DocumentScanner from 'react-native-document-scanner-plugin'
+import AppFonts from '../../Constant/AppFonts'
+import AppColors from '../../Constant/AppColors'
+import AppImage from '../../Constant/AppImage'
 
-const EntryStampimport = () => {
-  const [isAbove21, setIsAbove21] = useState(true);
-  const [selectedTab, setSelectedTab] = useState('Daily Rental'); // State for selected tab
-  const [isYesSelected, setIsYesSelected] = useState(true); // Default state to "Yes"
-  const toggleSwitch = () => setIsAbove21(previousState => !previousState);
-const navigation =useNavigation()
+export default ({navigation}) => {
+  const [scannedImage, setScannedImage] = useState(null);
+  const [imageName, setImageName] = useState('');
+  const [isScanning, setIsScanning] = useState(true); // State to track scanning status
+
+  const scanDocument = async () => {
+    try {
+      // Start the document scanner
+      const { scannedImages } = await DocumentScanner.scanDocument()
+  
+      // Get back an array with scanned image file paths
+      if (scannedImages.length > 0) {
+        // Set the image src
+        setScannedImage(scannedImages[0]);
+        
+        // Extract image name from the file path
+        const filePath = scannedImages[0];
+        const name = filePath.substring(filePath.lastIndexOf('/') + 1);
+        setImageName(name);
+      }
+    } catch (error) {
+      console.error('Error scanning document:', error);
+    } finally {
+      setIsScanning(false); // Set scanning to false after scan is complete
+    }
+  }
+
+  useEffect(() => {
+    // Call scanDocument on load
+    scanDocument()
+  }, []);
+
+  // Conditional rendering based on scanning status
+  if (isScanning) {
+    return null;  // Return null to render nothing until scanning is done
+  }
 
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
-          
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 
@@ -34,54 +53,39 @@ const navigation =useNavigation()
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
       <ScrollView showsVerticalScrollIndicator={false}>
-      
-
         <View style={{flex: 1}}>
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
-          <Text style={styles.headerText}>Passport</Text>
-            
+            <Text style={styles.headerText}>EntryStamp</Text>
 
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Scan Now </Text>
-          </TouchableOpacity>
-         
-
-          <View style={{flexDirection:"row",alignItems:"center"}}  >
-          <View style={{flex:1}}>
-            
-             
-            <Text style={styles.label}>Issue Date</Text>
             <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>24/08/2022</Text>
-          </TouchableOpacity>
-          </View>
-          <View style={{flex:1,marginLeft:10}}>
-  
-             
-            <Text style={styles.label}>Expiry Date</Text>
-            <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>24/08/2022</Text>
-          </TouchableOpacity>
-          </View>
-          
-          </View>
+              <Text style={styles.buttonText}> {imageName}</Text>
+            </TouchableOpacity>
 
-        
-          <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:"#FFCE8B"}]}>
-            <Text style={styles.buttonText}>Continue</Text>
-          </TouchableOpacity>
+            <View style={{flexDirection:"row",alignItems:"center"}}  >
+              <View style={{flex:1}}>
+                <Text style={styles.label}>Issue Date</Text>
+                <TouchableOpacity style={styles.button}>
+                  <Text style={styles.buttonText}>24/08/2022</Text>
+                </TouchableOpacity>
+              </View>
+              <View style={{flex:1,marginLeft:10}}>
+                <Text style={styles.label}>Expiry Date</Text>
+                <TouchableOpacity style={styles.button}>
+                  <Text style={styles.buttonText}>24/08/2022</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+
+            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:"#FFCE8B"}]}>
+              <Text style={styles.buttonText}>Continue</Text>
+            </TouchableOpacity>
           </View>
-         
-         
-
-         
-
         </View>
       </ScrollView>
     </SafeAreaView>
-  );
-};
+  )
+}
 
 const styles = StyleSheet.create({
   container: {
@@ -294,19 +298,3 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikBold,
   },
 });
-
-export default   EntryStampimport;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
