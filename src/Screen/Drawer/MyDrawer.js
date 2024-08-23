@@ -17,13 +17,15 @@ import SHARE from '../Dashboard/SHARE/SHARE';
 import RateUs from '../Dashboard/RateUs/RateUs';
 import Booking from '../Dashboard/Booking/Booking';
 import CustomDrawerContent from '../../Components/CustomDrawerContent';
+import Bot from '../Bottamtab/Bot';
 
 const MyDrawer = ({ navigation }) => {
   const Drawer = createDrawerNavigator();
   return (
     <View style={{ flex: 1 }}>
       <Drawer.Navigator drawerContent={props => <CustomDrawerContent {...props} />}>
-     
+      <Drawer.Screen name="BottomTab" component={Bot} options={{headerShown:false}}/>
+
         <Drawer.Screen name="Home" component={Home} options={{headerShown:false}}/>
         <Drawer.Screen name="BookCar" component={BookCar}/>
         <Drawer.Screen name="Account" component={Account} options={{headerShown:false}}/>
@@ -35,6 +37,7 @@ const MyDrawer = ({ navigation }) => {
         <Drawer.Screen name="Notification" component={Notification}/>
         <Drawer.Screen name="Offers" component={Offers}/>
         <Drawer.Screen name="RateUs" component={RateUs}/>
+
       </Drawer.Navigator>
     </View>
   );

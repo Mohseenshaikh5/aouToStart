@@ -1,6 +1,6 @@
 import { ActivityIndicator, Alert, Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
-import { Camera, useCameraDevice } from 'react-native-vision-camera';
+// import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import AppColors from '../../../../Constant/AppColors';
 import AppImage from '../../../../Constant/AppImage';
 
@@ -33,13 +33,13 @@ const takePicture=async()=>{
 }
   return (
     <View style={{flex:1,justifyContent:'center',alignItems:'center'}}>
-      <Camera
+      {/* <Camera
       ref={camera}
       photo={true}
       style={StyleSheet.absoluteFill}
       device={devices}
       isActive={true}
-    />
+    /> */}
     <Image source={AppImage.frame} style={{height:'100%',width:'100%',resizeMode:'cover',position:'absolute'}}/>
 
     

@@ -86,7 +86,7 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Passport',
                 id:2,
-                nav:''
+                nav:'Passport'
             },
             {
                 title:'Entry Stamp',
