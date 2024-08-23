@@ -28,7 +28,7 @@ const CustomScreen=[{
 },
 {
   title:'OUR LOCATION',
-  image: AppImage.ourlocation,
+  image: AppImage.location,
   nav: 'Location'
 },
 {
@@ -71,7 +71,7 @@ const CustomScreen=[{
 
   return (
     <ScrollView
-    style={{backgroundColor:AppColors.Blue}}> 
+    style={{backgroundColor:AppColors.shineblue}}> 
       <View style={styles.container}>
         <View style={{justifyContent:'center',alignItems:'center'}}>
         <View style={styles.header}>

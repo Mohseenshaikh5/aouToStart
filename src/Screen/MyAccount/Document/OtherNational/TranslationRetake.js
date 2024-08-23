@@ -44,7 +44,7 @@ const takePicture=async()=>{
     /> */}
     <Image source={{uri:"file://"+MainItem?.path}}
       style={{height:'100%',width:'100%',resizeMode:'cover',position:'absolute'}}/>
-    <Image source={AppImage.frame} style={{height:'100%',width:'100%',resizeMode:'cover',position:'absolute'}}/>
+    <Image source={AppImage.Retakeframe} style={{height:'100%',width:'100%',resizeMode:'cover',position:'absolute'}}/>
 
     
 

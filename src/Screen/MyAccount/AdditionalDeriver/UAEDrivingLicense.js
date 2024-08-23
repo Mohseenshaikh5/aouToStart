@@ -15,7 +15,7 @@ const UAEDrivingLicense = ({navigation}) => {
     >
     <Image
     source={AppImage.Language}
-    style={{height:15,width:17,marginRight:10,tintColor:AppColors.Blue}}
+    style={{height:15,width:17,marginRight:10,tintColor:AppColors.shineblue}}
     />
      
     </TouchableOpacity>

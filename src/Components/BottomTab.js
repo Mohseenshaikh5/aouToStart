@@ -7,7 +7,8 @@ const BottomTab = () => {
   const Screen=[{
     title:'Location',
     image: AppImage.ourlocation,
-    selected:false
+    selected:false,
+    nav:'Location'
   },
   {
     title:'Our Fleet',
@@ -39,7 +40,7 @@ const BottomTab = () => {
       renderItem={({item})=>{
         return(
          <View style={{width:'20%',height:60,backgroundColor:'white',alignItems:'center',justifyContent:'center'}}>
-          <View style={{width:item?.selected?'85%':'100%',height:60,backgroundColor:item?.selected?AppColors?.Blue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}>
+          <View style={{width:item?.selected?'85%':'100%',height:60,backgroundColor:item?.selected?AppColors?.shineblue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}>
           {/* <View style={{width:'85%',height:60,backgroundColor:item?.selected?AppColors?.Blue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}> */}
          <Image
        source={item?.image}

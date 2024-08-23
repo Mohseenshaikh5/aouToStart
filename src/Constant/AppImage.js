@@ -65,6 +65,9 @@ export default AppImages={
     homemessage:require('../assest/Images/homemessage.png'),
   calender:require('../assest/Images/calender.png'),
 //  location:require('../assest/Images/locn.png'),
- clock:require('../assest/Images/clock.png')
+ clock:require('../assest/Images/clock.png'),
+ Retakeframe:require('../assest/Images/Retakeframe.png'),
+ FullRetakeframe:require('../assest/Images/FullRetakeframe.png'),
+ upcarret:require('../assest/Images/upcarret.png')
 
 }

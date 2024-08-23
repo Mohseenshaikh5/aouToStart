@@ -1,90 +1,90 @@
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppColors from '../../../Constant/AppColors'
+import BottomTab from '../../../Components/BottomTab'
+import BackButton from '../../../Components/BackButton'
 
 const BillingAddress = ({navigation}) => {
   return (
     <View style={styles.container}>
-      <CustomeHeaderBack 
-        backgroundColor={AppColors.white}
-        title={''}
-        titleColor={AppColors.white}
-      />
-      <View style={styles.outerContainer}>
+            <BackButton navigation={navigation} />
+            <ScrollView>
+            <View style={[styles.outerContainer,{paddingBottom:100}]}>
+      {/* <View style={styles.outerContainer}> */}
         <View style={styles.innerContainer}>
           <View style={styles.heading}>
-            <Text style={styles.headingtext}>Billing Adress</Text>
+            <Text style={styles.headingtext}></Text>
           </View>
 
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>House Number/Building Number*</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='House Number/Building Number'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Street Name/Area</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='Street Name/Area'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='Country'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='State'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Town/City</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='Town/City'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Zip/Postal code</Text>
             </View>
-            <View style={{ width: 340, backgroundColor: AppColors.white, borderRadius: 20 }}>
+            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='Zip/Postal code'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -96,6 +96,8 @@ const BillingAddress = ({navigation}) => {
           </TouchableOpacity>
 </View>
 </View>
+</ScrollView>
+<BottomTab/>
 </View>
 
 
@@ -110,16 +112,17 @@ const styles = StyleSheet.create({
         flex: 1,
       },
       outerContainer: {
-        backgroundColor: 'white',
-        justifyContent: 'center',
+        backgroundColor: AppColors.offwhite,
+        // justifyContent: 'center',
          alignItems: 'center',
       },
        innerContainer: {
-        height: '84%',
+        // height: '84%',
         width: '91%',
-        backgroundColor: AppColors.Blue,
+        backgroundColor: AppColors.shineblue,
         borderRadius: 20,
-        alignItems: 'center'
+        alignItems: 'center',
+        marginTop:10
       },
       input: {
         height: 35,
@@ -138,7 +141,7 @@ const styles = StyleSheet.create({
       loginButton: {
         width: '50%',
         alignSelf: 'center',
-        top:25
+        marginVertical:25
       },
       loginButtonContent: {
         justifyContent: 'center',

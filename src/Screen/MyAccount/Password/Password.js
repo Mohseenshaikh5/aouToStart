@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import AppColors from '../../../Constant/AppColors'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppImage from '../../../Constant/AppImage'
+import BackButton from '../../../Components/BackButton'
 
 const Password = ({navigation}) => {
   const [password, setPassword] = useState('');
@@ -13,11 +14,8 @@ const Password = ({navigation}) => {
   };
   return (
     <View style={styles.container}>
-      <CustomeHeaderBack 
-        backgroundColor={AppColors.white}
-        title={''}
-        titleColor={AppColors.white}
-      />
+            <BackButton navigation={navigation} />
+
       <View style={styles.outerContainer}>
         <View style={styles.innerContainer}>
           <View style={styles.heading}>
@@ -61,7 +59,7 @@ export default Password
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.offwhite,
   },
   outerContainer: {
     flex: 1,
@@ -70,7 +68,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '91%',
-    backgroundColor: AppColors.Blue,
+    backgroundColor: AppColors.shineblue,
     borderRadius: 13,
     alignItems: 'center',
     paddingVertical: 20,
@@ -78,7 +76,7 @@ const styles = StyleSheet.create({
   inputField: {
     width: '100%',
     paddingHorizontal: 20,
-    marginTop: 12,
+    // marginTop: 12,
   },
   headingText: {
     fontSize: 16,
@@ -86,13 +84,13 @@ const styles = StyleSheet.create({
     color: AppColors.white,
   },
   heading: {
-    marginBottom: 20,
+    // marginBottom: 20,
   },
   passwordContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
-    marginTop: 10,
+    // marginTop: 10,
   },
   passwordInput: {
     flex: 1,

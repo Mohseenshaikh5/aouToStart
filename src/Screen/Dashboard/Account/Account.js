@@ -1,5 +1,5 @@
 
-import { StyleSheet, Text, View, Image, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, Image, TouchableOpacity, ScrollView } from 'react-native';
 import React from 'react';
 import AppColors from '../../../Constant/AppColors';
 import AppImage from '../../../Constant/AppImage';
@@ -9,7 +9,7 @@ import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
 const Account = ({navigation}) => {
     return (
       <View style={styles.container}>
-        <CustomeHeaderBack backgroundColor={AppColors.Blue} title={'My Account'}
+        <CustomeHeaderBack backgroundColor={AppColors.shineblue} title={'My Account'}
         titleColor={AppColors.FullWhite} titlestyle={{fontWeight:600,fontSize:16}}
         rightBtn={
           <TouchableOpacity
@@ -38,6 +38,7 @@ const Account = ({navigation}) => {
           </View>
         </View>
       <View style={styles.whiteView}>
+        <ScrollView style={{width:'100%'}}>
         <View style={{marginTop:20,marginLeft:15}}>
         <TouchableOpacity 
           onPress={() => { navigation.navigate('PersonalDetails')}} 
@@ -188,6 +189,7 @@ const Account = ({navigation}) => {
           />
         </View>
         </View>
+        </ScrollView>
 </View>
 </View>
   );
@@ -198,10 +200,10 @@ export default Account;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.Blue,
+    backgroundColor: AppColors.shineblue,
   },
   blueView: {
-    backgroundColor: AppColors.Blue,
+    backgroundColor: AppColors.shineblue,
     // height: '40%',
     width: '100%',
     // justifyContent: 'center',

@@ -62,11 +62,12 @@ const AddDriver = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor:AppColors.offwhite
   },
   blueView: {
     height: 139,
     width: 300,
-    backgroundColor: AppColors.Blue,
+    backgroundColor: AppColors.shineblue,
     // justifyContent: 'center',
     //  alignSelf:'flex-end'
     borderRadius:20,

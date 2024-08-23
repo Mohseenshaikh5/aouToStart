@@ -35,7 +35,7 @@ const Ready = ({ navigation }) => {
                 <Text style={styles.loginButtonText}>Log In</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity style={{flexDirection:'row',margin:5,marginLeft:15}} onPress={() => navigation.navigate('Home')}>
+            <TouchableOpacity style={{flexDirection:'row',margin:5,marginLeft:15}} onPress={() => navigation.navigate('MyDrawer')}>
               <Text style={styles.skip}>Skip</Text>
              
              
@@ -55,6 +55,7 @@ const Ready = ({ navigation }) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor:AppColors.white
   },
   topSection: {
     // backgroundColor: AppColors.white,
@@ -129,7 +130,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: AppColors.white,
-    backgroundColor: AppColors.blue,
+    
     width:141,
     
   },
@@ -139,7 +140,7 @@ const styles = StyleSheet.create({
     height: 30,
     paddingHorizontal: 20,
     borderRadius: 20,
-    backgroundColor: AppColors.lightblue,
+    backgroundColor: AppColors.faintblue,
     width:141
   },
   signUpButtonText: {

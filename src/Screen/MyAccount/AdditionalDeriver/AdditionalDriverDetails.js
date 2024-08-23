@@ -5,7 +5,7 @@ import BottomTab from '../../../Components/BottomTab'
 import AppColors from '../../../Constant/AppColors'
 const AdditionalDriverDetails = ({navigation}) => {
   return (
-     <View style={{flex:1}}>
+     <View style={{flex:1,backgroundColor:AppColors.offwhite}}>
        <CustomeHeaderBack backgroundColor={AppColors.white} title={''}
   titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
   rightBtn={
@@ -14,7 +14,7 @@ const AdditionalDriverDetails = ({navigation}) => {
     >
     <Image
     source={AppImage.Language}
-    style={{height:15,width:17,marginRight:10,tintColor:AppColors.Blue}}
+    style={{height:15,width:17,marginRight:10,tintColor:AppColors.shineblue}}
     />
      
     </TouchableOpacity>

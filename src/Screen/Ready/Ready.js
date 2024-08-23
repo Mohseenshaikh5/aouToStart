@@ -36,10 +36,10 @@ height:'65%',
       
       <View style={{height:10,width:10,borderRadius:5,backgroundColor:AppColors.white,hitemarginHorizontal: 5,}}></View>
       <View style={{height:10,width:10,borderRadius:5,backgroundColor:AppColors.white,marginHorizontal: 5,}}></View>
-      <View style={{height:10,width:36,borderRadius:5,backgroundColor:AppColors.white,marginHorizontal:5,backgroundColor:AppColors.lightblue}}></View>
+      <View style={{height:10,width:36,borderRadius:5,backgroundColor:AppColors.white,marginHorizontal:5,backgroundColor:AppColors.faintblue}}></View>
     </View>
     <TouchableOpacity style={{ width:'50%'}}onPress={() => navigation.navigate('Start')}>
-      <View style={{justifyContent: 'center',alignItems:'center',height: 30,paddingHorizontal: 20, borderRadius:20,width:'50%',backgroundColor:AppColors.lightblue,width:162}}>
+      <View style={{justifyContent: 'center',alignItems:'center',height: 30,paddingHorizontal: 20, borderRadius:20,width:'50%',backgroundColor:AppColors.faintblue,width:162}}>
       <Text style={{color: AppColors.white,fontSize:16}}>Continue</Text>
       </View>
     </TouchableOpacity>

@@ -1,17 +1,30 @@
 
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import React from 'react'
-import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
+// import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
+import BottomTab from '../../../Components/BottomTab'
+import AppImage from '../../../Constant/AppImage'
+import BackButton from '../../../Components/BackButton'
 import AppColors from '../../../Constant/AppColors'
 
 const ResetPassword = ({ navigation }) => {
   return (
+   
+
     <View style={styles.container}>
-      <CustomeHeaderBack 
+      {/* <CustomeHeaderBack 
         backgroundColor={AppColors.white}
-        title={''}
+        title={' '}
         titleColor={AppColors.white}
-      />
+      /> */}
+      {/* <BackButton/> */}
+      <BackButton navigation={navigation} />
+      {/* <TouchableOpacity style={{width:'100%',height:40,marginLeft:10,backgroundColor:AppColors.offwhite}}onPress={()=>{navigation.goBack()}}>
+        <Image
+          source={AppImage.leftarrow}
+          style={styles.arrow}
+        />
+        </TouchableOpacity> */}
       <View style={styles.outerContainer}>
         <View style={styles.innerContainer}>
           <View style={styles.heading}>
@@ -69,8 +82,26 @@ const ResetPassword = ({ navigation }) => {
               </View>
             </TouchableOpacity>
           </View>
+          {/* <View style={{flexDirection:'row',top:10}}>
+            <TouchableOpacity style={[styles.loginButton]} 
+            // onPress={() => navigation.navigate('Billing')}
+            > 
+              <View style={styles.loginButtonContent}>
+                <Text style={[styles.loginButtonText,{color:AppColors.black}]}>Save Change</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity style={[styles.loginButton]} 
+            // onPress={() => 
+            //   navigation.navigate('Billing')}
+              > 
+              <View style={[styles.loginButtonContent,{backgroundColor:'white'}]}>
+                <Text style={[styles.loginButtonText,{color:AppColors.Iebony}]}>Cancle</Text>
+              </View>
+            </TouchableOpacity>
+            </View> */}
         </View>
       </View>
+      <BottomTab/>
     </View>
   )
 }
@@ -80,22 +111,24 @@ export default ResetPassword
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+   
   },
   outerContainer: {
     flex: 1,
-    backgroundColor: AppColors.white,
+    backgroundColor:AppColors.offwhite,
     alignItems: 'center',
     paddingTop: 10,
   },
   innerContainer: {
     width: '91%',
-    backgroundColor: AppColors.Blue,
+    backgroundColor: AppColors.shineblue,
     borderRadius: 20,
     alignItems: 'center',
     paddingVertical: 20,
+    // marginTop:5
   },
   heading: {
-    marginTop: 20,
+    
   },
   headingText: {
     fontSize: 16,
@@ -103,7 +136,7 @@ const styles = StyleSheet.create({
     color: AppColors.white,
   },
   inputGroup: {
-    marginTop: 10,
+    //  marginTop: 10,
     width: '100%',
     paddingHorizontal: 10,
   },
@@ -153,4 +186,10 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontWeight: '600',
   },
+  // arrow: {
+  //   width: 17,
+  //   height: 15,
+  //   //  marginRight: 17, 
+  //   marginTop:20
+  // },
 })

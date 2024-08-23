@@ -4,7 +4,7 @@ import React from 'react';
 import { useNavigation } from '@react-navigation/native'; // Import useNavigation hook
 import AppImage from '../../../Constant/AppImage';
 import AppColors from '../../../Constant/AppColors';
-import MapView from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import BottomTab from '../../../Components/BottomTab';
 
 const Location = ({navigation}) => {
@@ -62,12 +62,24 @@ const Gmap=[
             <MapView
        style={{height:'100%',width:'100%'}}
     initialRegion={{
-      latitude: 37.78825,
-      longitude: -122.4324,
-      latitudeDelta: 0.0922,
+      latitude: 25.249167,
+      longitude:  55.352095,
+      latitudeDelta: 0.00100,
       longitudeDelta: 0.0421,
     }}
-  />
+  >
+     <Marker
+      key={1}
+      coordinate={{
+        latitude: 25.249167,
+        longitude:  55.352095,
+        latitudeDelta: 0.00100,
+        longitudeDelta: 0.0421,
+      }}
+      title={"Autostrad Rent A Car"}
+      description={'Autostrad Rent A Car, Dubai International Airport - Terminal 1 Arrival'}
+    />
+  </MapView>
             </View>
             
             <View style={styles.textContainer}>
@@ -124,6 +136,7 @@ const styles = StyleSheet.create({
   Container: {
     flex: 1,
     marginTop: 10,
+    backgroundColor:AppColors.offwhite
     // padding: 10,
   },
   row: {
@@ -157,7 +170,7 @@ const styles = StyleSheet.create({
   },
   heading: {
     fontWeight: '600',
-    fontSize: 14,
+    fontSize: 16,
     color: AppColors.Tab,
   },
   Basemap: {
@@ -169,22 +182,22 @@ const styles = StyleSheet.create({
   },
   text: {
     fontWeight: '600',
-    fontSize: 12,
+    fontSize: 14,
     color: AppColors.Tab,
   },
   daytext: {
     fontWeight: '500',
-    fontSize: 12,
+    fontSize: 14,
     color: AppColors.Tab,
   },
   span: {
     fontWeight: '600',
-    fontSize: 12,
+    fontSize: 14,
     color: AppColors.Tab,
   },
   mapContainer: {
     width: 335,
-    height: 280,
+    // height: 280,
     backgroundColor: AppColors.FullWhite,
     alignSelf: 'center',
     borderWidth: 1,

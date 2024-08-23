@@ -46,6 +46,7 @@ import TouristVisa from '../Screen/MyAccount/Document/OtherNational/TouristVisa'
 import TouristVisaScanner from '../Screen/MyAccount/Document/OtherNational/TouristVisaScanner';
 import TouristVisaRetake from '../Screen/MyAccount/Document/OtherNational/TouristVisaRetake';
 import TouristVisaImport from '../Screen/MyAccount/Document/OtherNational/TouristVisaImport';
+import EditPersonalDetails from '../Screen/Dashboard/PersonalDetails/EditPersonalDetails';
 const Routes = () => {
   const Stack=createNativeStackNavigator()
   return (
@@ -264,6 +265,11 @@ const Routes = () => {
         <Stack.Screen 
         name='TouristVisaImport' 
         component={TouristVisaImport}
+        options={{headerShown:false}}
+        />
+        <Stack.Screen 
+        name='EditPersonalDetails' 
+        component={EditPersonalDetails}
         options={{headerShown:false}}
         />
       </Stack.Navigator>
