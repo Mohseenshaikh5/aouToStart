@@ -30,8 +30,11 @@ const EmiratesID = ({navigation}) => {
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Front</Text>
             </View>
             <TouchableOpacity
+            // onPress={()=>{
+            //   navigation.navigate('EmiratesIDScanner',{conf:1})
+            // }}
             onPress={()=>{
-              navigation.navigate('EmiratesIDScanner',{conf:1})
+              navigation.navigate('EmiratesIDImportnew')
             }}
             style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
              padding: 6,
@@ -45,9 +48,13 @@ const EmiratesID = ({navigation}) => {
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Back</Text>
             </View>
             <TouchableOpacity
-               onPress={()=>{
-                navigation.navigate('EmiratesIDScanner',{conf:2})
-               }} style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
+              //  onPress={()=>{
+              //   navigation.navigate('EmiratesIDScanner',{conf:2})
+              //  }}
+              onPress={()=>{
+                navigation.navigate('EmiratesIDImportnew')
+              }}
+                style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
              padding: 6,
              backgroundColor: AppColors.faintblue,
              borderRadius: 20,marginTop:5,alignItems:'center'}}>

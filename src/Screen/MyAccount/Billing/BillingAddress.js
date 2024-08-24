@@ -97,7 +97,7 @@ const BillingAddress = ({navigation}) => {
 </View>
 </View>
 </ScrollView>
-<BottomTab/>
+{/* <BottomTab/> */}
 </View>
 
 

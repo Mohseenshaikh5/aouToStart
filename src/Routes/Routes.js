@@ -66,6 +66,7 @@ import Homeimportnew from '../Screen/MyAccount/Document/HomeCountryDrivingLicens
 import importScreennew from '../Screen/MyAccount/AdditionalDeriver/importScreennew';
 import TranslationOfDLimport from '../Screen/MyAccount/Document/OtherNational/TranslationOfDLimport';
 import TouristVisaimportnew from '../Screen/MyAccount/Document/OtherNational/TouristVisaimportnew';
+import EmiratesIDImportnew from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDImportnew';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -162,12 +163,12 @@ const Routes = () => {
           component={HomeCountryDrivingLicense}
           options={{headerShown: false}}
         />
-        <Stack.Screen
+        {/* <Stack.Screen
           name="HomeScanner"
           component={HomeScanner}
           options={{headerShown: false}}
-        />
-        <Stack.Screen
+        /> */}
+        {/* <Stack.Screen
           name="HomeRetake"
           component={HomeRetake}
           options={{headerShown: false}}
@@ -176,7 +177,7 @@ const Routes = () => {
           name="HomeImport"
           component={HomeImport}
           options={{headerShown: false}}
-        />
+        /> */}
         <Stack.Screen
           name="AddDriver"
           component={AddDriver}
@@ -192,7 +193,7 @@ const Routes = () => {
           component={UAEDrivingLicense}
           options={{headerShown: false}}
         />
-        <Stack.Screen
+        {/* <Stack.Screen
           name="Scanner"
           component={Scanner}
           options={{headerShown: false}}
@@ -206,7 +207,7 @@ const Routes = () => {
           name="ImportScreen"
           component={ImportScreen}
           options={{headerShown: false}}
-        />
+        /> */}
         <Stack.Screen
           name="Passport"
           component={Passport}
@@ -386,6 +387,11 @@ const Routes = () => {
          <Stack.Screen
           name="TouristVisaimportnew"
           component={TouristVisaimportnew}
+          options={{headerShown: false}}
+        />
+            <Stack.Screen
+          name="EmiratesIDImportnew"
+          component={EmiratesIDImportnew}
           options={{headerShown: false}}
         />
       </Stack.Navigator>

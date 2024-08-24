@@ -1,7 +1,7 @@
 
 import { ActivityIndicator,  Image,  StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
-import { Camera, useCameraDevice } from 'react-native-vision-camera';
+// import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import AppImage from '../../../../Constant/AppImage';
 import AppColors from '../../../../Constant/AppColors';
 

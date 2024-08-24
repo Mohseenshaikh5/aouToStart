@@ -86,7 +86,7 @@ const AdditionalDriverDetails = ({navigation}) => {
         </View>
     </View>
     </View>
-    <BottomTab/>
+    {/* <BottomTab/> */}
     </View>
    
     

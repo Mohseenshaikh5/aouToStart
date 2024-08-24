@@ -108,7 +108,7 @@ const EditBilling = ({navigation}) => {
   </View>
   </View>
   </ScrollView>
-  <BottomTab/>
+  {/* <BottomTab/> */}
   </View>
   
   

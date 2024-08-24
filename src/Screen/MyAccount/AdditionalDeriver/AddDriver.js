@@ -53,8 +53,8 @@ const AddDriver = ({navigation}) => {
             </TouchableOpacity>
       </View>
       </View>
-      <BottomTab
-      />
+      {/* <BottomTab
+      /> */}
     </View>
   )
 }

@@ -64,17 +64,17 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'GCCNationalHome country Driving License',
                 id:1,
-                nav:''
+                nav:'GCCDrivingLicense'
             },
             {
                 title:'GCCNationalUAE Driving License',
                 id:2,
-                nav:''
+                nav:'GCCDrivingLicense'
             },
             {
                 title:'GCCNationalEmirates ID',
                 id:3,
-                nav:''
+                nav:'Gccid'
             }
         ]
         const OtherNational=[
@@ -228,7 +228,7 @@ import AppColors from '../../../../Constant/AppColors'
             <View style={{height:0.48,width:244,backgroundColor:AppColors.line,marginRight:30}}>
             
             </View>
-            <BottomTab/>
+            {/* <BottomTab/> */}
             </View>
                
       )
