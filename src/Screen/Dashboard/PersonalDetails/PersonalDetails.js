@@ -933,18 +933,18 @@ const PersonalDetails = ({navigation}) => {
                   source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
                   style={styles.image}
                 />
-                <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
+                {/* <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
                   <View style={[styles.circle, { alignSelf: isEnabled ? 'flex-end' : 'flex-start', backgroundColor: AppColors.white }]} />
                 </TouchableOpacity>
                 <Image
                   source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
                   style={styles.image}
-                />
+                /> */}
         {/* <Image
           source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
           style={styles.image}
         /> */}
-        {/* <Switch
+        <Switch
           value={isEnabled}
           onValueChange={toggleSwitch}
           disabled={false}
@@ -960,14 +960,14 @@ const PersonalDetails = ({navigation}) => {
          
           circleActiveColor={AppColors.white}
           circleInActiveColor={AppColors.white}
-        /> */}
+        />
         {/* <View style={{width:50,height:20,backgroundColor:AppColors.faintblue,borderRadius:100}}>
          <View style={{width:20,height:20,backgroundColor:AppColors.pink,borderRadius:20}}></View> 
-        </View>
+        </View> */}
         <Image
           source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
           style={styles.Image}
-        /> */}
+        />
       </View>
 </View>
 </View>
