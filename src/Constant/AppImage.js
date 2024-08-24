@@ -68,6 +68,7 @@ export default AppImages={
  clock:require('../assest/Images/clock.png'),
  Retakeframe:require('../assest/Images/Retakeframe.png'),
  FullRetakeframe:require('../assest/Images/FullRetakeframe.png'),
- upcarret:require('../assest/Images/upcarret.png')
+ upcarret:require('../assest/Images/upcarret.png'),
+ mylocation:require('../assest/Images/mylocation.png'),
 
 }
