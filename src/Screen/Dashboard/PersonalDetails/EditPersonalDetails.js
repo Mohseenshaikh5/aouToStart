@@ -472,7 +472,7 @@ const styles = StyleSheet.create({
     height: 30,
     borderRadius: 20,
     backgroundColor: AppColors.golden,
-    width: 162,
+    // width: 162,
     
   },
   loginButtonText: {
