@@ -44,9 +44,9 @@ import AppColors from '../../../../Constant/AppColors'
     const ResidentUAE= ({navigation}) => {
         const ResidentUAE=[
             {
-                title:'Home country Driving License',
+                title:'Home Country Driving License',
                 id:1,
-                nav:''
+                nav:'HomeCountryDrivingLicense'
             },
             {
                 title:'UAE Driving License',
@@ -56,7 +56,7 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Emirates ID',
                 id:3,
-                nav:''
+                nav:'EmiratesID'
             }
         ]
 
@@ -99,22 +99,22 @@ import AppColors from '../../../../Constant/AppColors'
                 nav:'InternationalDrivingPermit'
             },
             {
-                title:'Translation of DL',
+                title:'Translation Of DL',
                 id:2,
-                nav:''
+                nav:'TranslationOfDL'
 
             },
             {
                 title:'Tourist Visa',
                 id:3,
-                nav:''
+                nav:'TouristVisa'
 
             },
 
         ] 
        const [isActiveTab,setIsActiveTab]=useState(1)
       return (
-        <View style={{flex:1,alignItems:'center'}}>
+        <View style={{flex:1,alignItems:'center',backgroundColor:AppColors.offwhite}}>
          <CustomeHeaderBack backgroundColor={AppColors.white} title={''}
   titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
   rightBtn={
@@ -127,27 +127,28 @@ import AppColors from '../../../../Constant/AppColors'
     >
     <Image
     source={AppImage.Language}
-    style={{height:15,width:17,marginRight:10,tintColor:AppColors.Blue}}
+    style={{height:15,width:17,marginRight:10,tintColor:AppColors.shineblue}}
     />
      
     </TouchableOpacity>
   }
   />
 
-   <View style={{height:35,width:347,backgroundColor:AppColors.Blue,flexDirection:'row',padding:10,borderRadius:20,alignItems:'center',justifyContent:'space-between',top:5}}>  
-   <TouchableOpacity onPress={()=>setIsActiveTab(1)} style={{width:105,backgroundColor:isActiveTab==1?'white':AppColors.Blue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
+   <View style={{height:35,width:347,backgroundColor:AppColors.shineblue,flexDirection:'row',padding:10,borderRadius:20,alignItems:'center',justifyContent:'space-between',top:5}}>  
+   <TouchableOpacity onPress={()=>setIsActiveTab(1)} style={{width:105,backgroundColor:isActiveTab==1?'white':AppColors.shineblue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
     <Text style={[styles.text,{color:isActiveTab==1?'black':'white'}]}>Resident UAE</Text>
     </TouchableOpacity>
-    <TouchableOpacity onPress={()=>setIsActiveTab(2)} style={{width:105,backgroundColor:isActiveTab==2?'white':AppColors.Blue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
+    <TouchableOpacity onPress={()=>setIsActiveTab(2)} style={{width:105,backgroundColor:isActiveTab==2?'white':AppColors.shineblue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
     <Text style={[styles.text,{color:isActiveTab==2?'black':'white'}]}>GCC National</Text>
     </TouchableOpacity>
-    <TouchableOpacity onPress={()=>setIsActiveTab(3)} style={{width:105,backgroundColor:isActiveTab==3?'white':AppColors.Blue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
+    <TouchableOpacity onPress={()=>setIsActiveTab(3)} style={{width:105,backgroundColor:isActiveTab==3?'white':AppColors.shineblue,height:26,borderRadius:20,justifyContent:'center',alignItems:'center'}}>
     <Text style={[styles.text,{color:isActiveTab==3?'black':'white'}]}>Other National</Text> 
     </TouchableOpacity>
     </View>
    
     <FlatList
     //  data={isActiveTab==1?ResidentUAE:GCCNational}
+    style={{marginTop:10}}
     data={isActiveTab == 1 ? ResidentUAE : isActiveTab == 2 ? GCCNational: isActiveTab == 3?  OtherNational:[]}
     extraData={isActiveTab}
     renderItem={({item})=>{
@@ -159,8 +160,10 @@ import AppColors from '../../../../Constant/AppColors'
               }
           }}
       >
-            <View>
-            <View style={{flexDirection:'row',width:'100%',justifyContent:'space-between',marginTop:25,marginBottom:15}} >
+            <View> 
+
+            
+            <View style={{flexDirection:'row',width:'100%',justifyContent:'space-between',marginVertical:15}} >
             <View style={styles.textWrapper}>
                   <Text style={styles.text}>{item?.title}</Text>
                 </View>
@@ -172,7 +175,7 @@ import AppColors from '../../../../Constant/AppColors'
                 />
                 </View>
               </View>
-              <View style={{height:0.48,width:244,backgroundColor:AppColors.line,marginRight:30,     marginLeft:55}}>
+              <View style={{height:0.48,width:'70%',backgroundColor:AppColors.Line,alignSelf:'center'}}>
             
             </View>
               </View>

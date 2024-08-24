@@ -8,6 +8,8 @@ import AppFonts from '../../Constant/AppFonts';
 import  Home from '../../Screen/Dashboard/HOME/Home'
 import Account from '../Dashboard/Account/Account';
 import CarListing from '../CarListing/CarListing';
+import Location from '../Dashboard/Location/Location';
+import Offers from '../Dashboard/Offers/Offers';
 // Dummy Screen Components
 function HomeScreen() {
   return (
@@ -123,10 +125,10 @@ export default function Bot() {
         tabBarShowLabel: false,
      
       })}>
-      <Tab.Screen name="Location" component={LocationScreen} options={{headerShown:false}}  />
+      <Tab.Screen name="Location" component={Location} options={{headerShown:false}}  />
       <Tab.Screen name="Fleet" component={CarListing}  options={{headerShown:false}}/>
       <Tab.Screen name="Home" component={Home} options={{headerShown:false}} />
-      <Tab.Screen name="Offers" component={OffersScreen} />
+      <Tab.Screen name="Offers" component={Offers}  options={{headerShown:false}}/>
       <Tab.Screen name="MyAccount" component={Account} options={{headerShown:false}} />
     </Tab.Navigator>
   );

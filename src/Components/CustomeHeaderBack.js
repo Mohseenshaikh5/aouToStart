@@ -48,7 +48,7 @@ const CustomeHeaderBack = ({backgroundColor,title,titleColor,rightBtn}) => {
       >
       <Image
       source={AppImage.arrow}
-      style={{height:15,width:17,marginLeft:10,tintColor:title?AppColors?.white:AppColors?.Blue}}
+      style={{height:15,width:17,marginLeft:10,tintColor:title?AppColors?.white:AppColors?.shineblue}}
       />
        
       </TouchableOpacity>

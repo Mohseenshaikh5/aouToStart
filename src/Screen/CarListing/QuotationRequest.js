@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '90%',
-    backgroundColor: AppColors.Blue,
+    backgroundColor: "#1F366C",
     borderRadius: 20,
     alignItems: 'center',
     padding: 20,

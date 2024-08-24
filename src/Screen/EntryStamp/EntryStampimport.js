@@ -62,23 +62,11 @@ export default ({navigation}) => {
               <Text style={styles.buttonText}> {imageName}</Text>
             </TouchableOpacity>
 
-            <View style={{flexDirection:"row",alignItems:"center"}}  >
-              <View style={{flex:1}}>
-                <Text style={styles.label}>Issue Date</Text>
-                <TouchableOpacity style={styles.button}>
-                  <Text style={styles.buttonText}>24/08/2022</Text>
-                </TouchableOpacity>
-              </View>
-              <View style={{flex:1,marginLeft:10}}>
-                <Text style={styles.label}>Expiry Date</Text>
-                <TouchableOpacity style={styles.button}>
-                  <Text style={styles.buttonText}>24/08/2022</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
+         
+            
 
-            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:"#FFCE8B"}]}>
-              <Text style={styles.buttonText}>Continue</Text>
+            <TouchableOpacity style={[styles.button,{backgroundColor:AppColors.lightblue, alignItems:"center",}]}>
+              <Text style={styles.buttonText}>View Document</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -232,6 +220,7 @@ const styles = StyleSheet.create({
     borderRadius: 25,
     paddingLeft:10,
     flex:1,
+   
    
    
     marginTop: 5,

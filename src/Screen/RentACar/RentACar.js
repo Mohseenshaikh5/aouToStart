@@ -26,11 +26,11 @@ const RentACar = ({navigation}) => {
      marginLeft:10}}> 
     <View style={{flexDirection:'row',width:'50%',}}>
       <View style={{height:10,width:10,borderRadius:5,backgroundColor:AppColors.white,marginHorizontal:5,}}></View>
-      <View style={{height:10,width:36,borderRadius:5,backgroundColor:AppColors.lightblue,marginHorizontal: 5,}}></View>
+      <View style={{height:10,width:36,borderRadius:5,backgroundColor:AppColors.faintblue,marginHorizontal: 5,}}></View>
       <View style={{height:10,width:10,borderRadius:5,backgroundColor:AppColors.white,marginHorizontal:5,}}></View>
     </View>
     <TouchableOpacity style={{ width:'50%'}}onPress={() => navigation.navigate('Ready')}>
-      <View style={{justifyContent: 'center',alignItems:'center',height: 30,paddingHorizontal: 20, borderRadius:20,width:'50%',backgroundColor:AppColors.lightblue,width:162}}>
+      <View style={{justifyContent: 'center',alignItems:'center',height: 30,paddingHorizontal: 20, borderRadius:20,width:'50%',backgroundColor:AppColors.faintblue,width:162}}>
         
       <Text style={{color: AppColors.white,fontSize:14,fontWeight:600}}>Continue</Text>  
       </View>   

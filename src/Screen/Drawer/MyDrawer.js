@@ -26,7 +26,7 @@ const MyDrawer = ({ navigation }) => {
       <Drawer.Navigator drawerContent={props => <CustomDrawerContent {...props} />}>
       <Drawer.Screen name="BottomTab" component={Bot} options={{headerShown:false}}/>
 
-        <Drawer.Screen name="Home" component={Home} options={{headerShown:false}}/>
+        <Drawer.Screen name="Home" component={Bot} options={{headerShown:false}}/>
         <Drawer.Screen name="BookCar" component={BookCar}/>
         <Drawer.Screen name="Account" component={Account} options={{headerShown:false}}/>
         <Drawer.Screen name="Booking" component={Booking}/>

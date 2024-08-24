@@ -1,4 +1,3 @@
-
 import { Image, ScrollView, StyleSheet, Text, View,TouchableOpacity } from 'react-native';
 import React from 'react';
 import AppColors from '../Constant/AppColors';
@@ -72,8 +71,9 @@ const CustomScreen=[{
 
   return (
     <ScrollView
-    style={{backgroundColor:AppColors.Blue}}> 
+    style={{backgroundColor:AppColors.shineblue}}> 
       <View style={styles.container}>
+        <View style={{justifyContent:'center',alignItems:'center'}}>
         <View style={styles.header}>
           <Image
             source={AppImage.Logo}
@@ -84,7 +84,7 @@ const CustomScreen=[{
           </View>
         </View>
       </View>
-     
+      </View>
       <FlatList
       data={CustomScreen}
       renderItem={({item})=>{
@@ -258,118 +258,107 @@ const CustomScreen=[{
 
 export default CustomDrawerContent;
 
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: AppColors.Blue,
-    // marginBottom:20
+    
+    
   },
   header: {
     width: '100%',
-    //  height:80,  // Adjust height to fit the content properly
+    height:100,
     flexDirection: 'row',
     justifyContent: 'center',
-    alignItems: 'center',  // Center items vertically
-     marginTop: 50,
-    // backgroundColor:'red'
+    alignItems: 'center',
+    paddingTop:25,
+   
   },
   image: {
     width: 24,
     height: 24,
-    resizeMode:'contain'
+    resizeMode: 'contain',
   },
   text: {
     fontSize: 24,
     color: AppColors.white,
     fontWeight: '700',
     fontStyle: 'italic',
-   
   },
   textcontainer: {
     marginLeft: 10,
   },
-  Image:{
-    height:28,
-    width:28,
-    margin:10,
-    marginLeft:10,
-    // color:AppColors.white
+  Image: {
+    height: 28,
+    width: 28,
+    margin: 10,
+    marginLeft: 10,
   },
-  textdesign:{
-    fontWeight:'500',
-    fontSize:14,
-    color:AppColors.white,
-     marginLeft:5,
-     marginTop:15
+  textdesign: {
+    fontWeight: '500',
+    fontSize: 14,
+    color: AppColors.white,
+    marginLeft: 5,
+    marginTop: 15,
   },
   logoutButton: {
-  //   width: 300,
-  //   height:37,
-  //   alignSelf: 'center',
-    //  justifyContent:'space-evenly',
-    //  top:25,
-    padding:17,
-  
+    padding: 17,
   },
   logoutButtonContent: {
-    //  justifyContent: 'center',
     alignItems: 'center',
     height: 37,
     borderRadius: 20,
     backgroundColor: AppColors.white,
     width: 228,
-    flexDirection:'row',
-    
-    
-    
+    flexDirection: 'row',
+    // justifyContent:'center',
+    // alignItems:'center'
+
   },
   loginButtonText: {
     color: AppColors.blue,
     fontSize: 12,
     fontWeight: '600',
-    marginLeft:15
+    marginLeft: 15,
   },
-  logout:{
-    width:23,
-    height:25,
+  logout: {
+    width: 23,
+    height: 25,
     marginLeft:25
-   
-  },
-  locationIcon:{
-    width:20,
-    height:24,
-    resizeMode:'contain',
-    margin:10,
-      marginLeft:5,
-  
-  },
-earn:{
-  width:24,
-  height:24,
-  resizeMode:'contain',
-  margin:10,
-    marginLeft:15,
-},
-FAQ:{
-  width:24,
-  height:21
-},
-booking:{
-  
-    width:18,
-    height:20,
-    resizeMode:'contain',
-  margin:10,
-    marginLeft:15,
     
-},
-account:{
-  height:24,
-  width:24,
-  resizeMode:'contain',
-  margin:10,
-    marginLeft:15,
-}
-  
-})
+  },
+  locationIcon: {
+    width: 20,
+    height: 24,
+    resizeMode: 'contain',
+    margin: 10,
+    marginLeft: 5,
+  },
+  earn: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
+    margin: 10,
+    marginLeft: 15,
+  },
+  FAQ: {
+    width: 24,
+    height: 21,
+  },
+  booking: {
+    width: 18,
+    height: 20,
+    resizeMode: 'contain',
+    margin: 10,
+    marginLeft: 15,
+  },
+  account: {
+    height: 24,
+    width: 24,
+    resizeMode: 'contain',
+    margin: 10,
+    marginLeft: 15,
+  },
+});
+
 

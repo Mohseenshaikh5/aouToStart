@@ -40,28 +40,14 @@ const navigation =useNavigation()
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
           <Text style={styles.headerText}>International DrivingPermit</Text>
-            <View>
-            
-             
-              <Text style={styles.label}>Front</Text>
-            </View>
+          
 
           
 
-          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("InternationalDrivingPermit")}>
+          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("InternationalDrivingPermitimport")}>
             <Text style={styles.buttonText}>Scan Now </Text>
           </TouchableOpacity>
-          <View>
-            
-             
-              <Text style={styles.label}>Back</Text>
-            </View>
-
-            
-
-          <TouchableOpacity style={styles.button}>
-            <Text style={styles.buttonText}>Scan Now</Text>
-          </TouchableOpacity>
+        
           </View>
          
          

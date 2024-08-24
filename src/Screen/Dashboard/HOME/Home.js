@@ -109,14 +109,14 @@ const navigation =useNavigation()
             <TextInput
               style={styles.input}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={AppColors.Blue}
+              placeholderTextColor={"#1F366C"}
             />
           </View>
 
           <View style={styles.containerr}>
             <Text
               style={{
-                color: AppColors.Blue,
+                color: "#1F366C",
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
               }}>
