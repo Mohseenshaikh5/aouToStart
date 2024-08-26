@@ -105,14 +105,14 @@ const navigation =useNavigation()
             <TextInput
               style={styles.input}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={AppColors.Blue}
+              placeholderTextColor={AppColors.shineblue}
             />
           </View>
 
           <View style={styles.containerr}>
             <Text
               style={{
-                color: AppColors.Blue,
+                color: AppColors.shineblue,
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
               }}>
@@ -120,6 +120,7 @@ const navigation =useNavigation()
             </Text>
             <View style={styles.toggleContainer}>
               <TouchableOpacity
+        
                 style={[
                   styles.toggleButton,
                   isYesSelected && styles.activeButton,
@@ -255,14 +256,14 @@ const navigation =useNavigation()
           <TextInput
             style={styles.input}
             placeholder="Enter Your Coupon code"
-            placeholderTextColor={AppColors.Blue}
+            placeholderTextColor={AppColors.shineblue}
           />
         </View>
 
         <View style={styles.containerr}>
           <Text
             style={{
-              color: AppColors.Blue,
+              color: AppColors.shineblue,
               fontFamily: AppFonts.RubikBold,
               fontSize: 10,
             }}>

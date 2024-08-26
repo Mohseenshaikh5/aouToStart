@@ -11,18 +11,18 @@ import BottomTab from '../../../Components/BottomTab'
 import BackButton from '../../../Components/BackButton'
 
 const EditPersonalDetails  = ({navigation}) => {
-  const [countryCode, setCountryCode] = useState('IN')
-  const [country, setCountry] = useState(null)
+  const [countryCode, setCountryCode] = useState('AE')
+  const [country, setCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [countryIsVisible, setCountryIsVisible] = useState(false)
 
  
 
-  const [alternateNumber, setAlternateNumber] = useState('IN')
-  const [number, setNumber] = useState(null)
+  const [alternateNumber, setAlternateNumber] = useState('AE')
+  const [number, setNumber] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [numberIsVisible, setNumberIsVisible] = useState(false)
 
-  const [alternateCountryCode, setAlternateCountryCode] = useState('IN')
-  const [alternateCountry, setAlternateCountry] = useState(null)
+  const [alternateCountryCode, setAlternateCountryCode] = useState('AE')
+  const [alternateCountry, setAlternateCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [alternateCountryIsVisible, setAlternateCountryIsVisible] = useState(false)
   
   
@@ -60,7 +60,7 @@ const EditPersonalDetails  = ({navigation}) => {
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
               <TextInput
                 style={styles.input}
-                placeholder='Enter your text here'
+                placeholder='First Name'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -103,6 +103,7 @@ const EditPersonalDetails  = ({navigation}) => {
   
           // }
           onSelect:(data)=>{
+            console.log("data",data)
             setAlternateCountryIsVisible(false)
             setAlternateCountryCode(data.cca2)
             setAlternateCountry(data)
@@ -128,8 +129,9 @@ style={{width:8,height:4,resizeMode:'contain'}}
 
               <TextInput
                 style={[styles.input]}
-                placeholder='Enter your text here'
+                placeholder='Phone No.'
                 placeholderTextColor={AppColors.gray}
+                keyboardType="phone-pad"
               />
             </View>
             </View>
@@ -138,7 +140,7 @@ style={{width:8,height:4,resizeMode:'contain'}}
             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 <View style={{ margin: 5 }}>
-  <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
+  <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Alternate Phone No*</Text>
 </View>
 <View style={{flexDirection:'row'}}>
 {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}> */}
@@ -185,8 +187,9 @@ style={{width:8,height:4,resizeMode:'contain'}}
 
   <TextInput
     style={[styles.input]}
-    placeholder='Enter your text here'
+    placeholder='Alternate Phone No'
     placeholderTextColor={AppColors.gray}
+    keyboardType="phone-pad"
   />
 </View>
 </View>
@@ -238,7 +241,7 @@ style={{width:8,height:4,resizeMode:'contain'}}
              padding:8,
               paddingLeft:15,
              backgroundColor: AppColors.white,
-             borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
+             borderRadius: 20,borderWidth:1,borderColor:AppColors.Line,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
           <TouchableOpacity onPress={() => setOpen(true)} style={styles.datePicker}>
                 {/* <Text>{date.toDateString()}</Text> */}
                 <Text>{formatDate(date)}</Text>
@@ -259,6 +262,10 @@ style={{width:8,height:4,resizeMode:'contain'}}
                         }}
                
               />
+              <Image
+source={AppImage.upcarret}
+style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
+/>
             </View>
           </View> 
           {/* <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}> */}
@@ -438,24 +445,7 @@ const styles = StyleSheet.create({
     color:AppColors.white,
     
   },
-  // loginButton: {
-  //   width: '50%',
-  //   alignSelf: 'center',
-  //    marginVertical:10
-  // },
-  // loginButtonContent: {
-  //   justifyContent: 'center',
-  //   alignItems: 'center',
-  //   height: 30,
-  //   borderRadius: 20,
-  //   backgroundColor: AppColors.golden,
-  //   width: 162,
-  // },
-  // loginButtonText: {
-  //   color: AppColors.Loginblack,
-  //   fontSize: 12,
-  //   fontWeight: '600',
-  // },
+  
   loginButton: {
     width: '50%',
     alignSelf: 'center',

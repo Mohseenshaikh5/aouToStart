@@ -26,7 +26,7 @@ const Gmap=[
   return (
     <View style={styles.Container}>
       <View style={styles.row}>
-        <TouchableOpacity onPress={()=>{navigation.goBack()}}>
+        <TouchableOpacity onPress={()=>{navigation.navigate('MyDrawer')}}>
         <Image
           source={AppImage.leftarrow}
           style={styles.arrow}

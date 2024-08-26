@@ -29,7 +29,7 @@ const AdditionalDriverDetails = ({navigation}) => {
     
     <View>
     <TouchableOpacity onPress={()=>{
-      navigation.navigate('ResidentUAE')
+      navigation.navigate('HomeCountryDrivingLicense')
     }} style={styles.imageContainer}>
           <Image
             source={AppImage.plus}
@@ -49,7 +49,7 @@ const AdditionalDriverDetails = ({navigation}) => {
     <View style={{height:0.8,width:'70%',backgroundColor:AppColors.Line,marginLeft:55}}>
         </View>
     
-    <TouchableOpacity onPress={()=>navigation.navigate('ResidentUAE')} 
+    <TouchableOpacity onPress={()=>navigation.navigate('UAEDrivingLicense')} 
     style={styles.imageContainer}>
           <Image
             source={AppImage.plus}
@@ -67,7 +67,7 @@ const AdditionalDriverDetails = ({navigation}) => {
         </TouchableOpacity>
         <View style={{height:0.8,width:'70%',backgroundColor:AppColors.Line,marginLeft:55}}>
         </View>
-        <TouchableOpacity onPress={()=>navigation.navigate('ResidentUAE')} style={styles.imageContainer}>
+        <TouchableOpacity onPress={()=>navigation.navigate('EmiratesID')} style={styles.imageContainer}>
           <Image
             source={AppImage.plus}
             style={styles.image}

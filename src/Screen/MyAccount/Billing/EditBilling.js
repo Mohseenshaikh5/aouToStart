@@ -83,7 +83,7 @@ const EditBilling = ({navigation}) => {
               <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
                 <TextInput
                   style={styles.input}
-                  placeholder='Enter your text here'
+                  placeholder='Zip/Postal code'
                   placeholderTextColor={AppColors.gray}
                 />
               </View>

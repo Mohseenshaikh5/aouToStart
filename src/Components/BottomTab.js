@@ -8,7 +8,7 @@ const BottomTab = () => {
   const navigation=useNavigation()
   const Screen=[{
     title:'Location',
-    image: AppImage.ourlocation,
+    image: AppImage.mylocation,
     selected:false,
     nav:'Location'
   },
