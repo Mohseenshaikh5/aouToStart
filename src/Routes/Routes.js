@@ -43,6 +43,7 @@ import Bot from '../Screen/Bottamtab/Bot';
 import ScanDocument from '../Components/ScanDocument';
 import CarListing from '../Screen/CarListing/CarListing';
 import CarDetails from '../Screen/CarListing/CarDetails';
+import QuotationRequest from '../Screen/CarListing/QuotationRequest';
 const Routes = () => {
   const Stack = createNativeStackNavigator();
   return (
@@ -240,6 +241,11 @@ const Routes = () => {
            <Stack.Screen
           name="CarDetails"
           component={CarDetails}
+          options={{headerShown: false}}
+        />
+           <Stack.Screen
+          name="QuotationRequest"
+          component={QuotationRequest}
           options={{headerShown: false}}
         />
       </Stack.Navigator>

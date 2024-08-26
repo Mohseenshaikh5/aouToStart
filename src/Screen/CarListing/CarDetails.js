@@ -162,7 +162,7 @@ const CarDetails = ({navigation}) => {
           {/* Enquire Now Button */}
           <TouchableOpacity
             style={styles.enquireButton}
-            onPress={() => navigation.navigate('CarDetails')}>
+            onPress={() => navigation.navigate('QuotationRequest')}>
             <Text style={styles.enquireText}>Enquire Now</Text>
 
             <Image

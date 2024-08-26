@@ -234,8 +234,8 @@ const navigation =useNavigation()
 
               <Text style={styles.label}>Duration</Text>
             </View>
-            <Text style={styles.input}>26 Jul 2024,
-               10:30 AM </Text>
+            <Text style={styles.input}>6 Months
+             </Text>
             
           </View>
           

@@ -91,12 +91,12 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Entry Stamp',
                 id:3,
-                nav:''
+                nav:'EntryStamp'
             },
             {
                 title:'International Driving permit',
                 id:1,
-                nav:''
+                nav:'InternationalDrivingPermit'
             },
             {
                 title:'Translation of DL',

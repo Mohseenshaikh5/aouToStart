@@ -79,5 +79,9 @@ petrol: require('../assest/Images/diesel.png'),
 Suitecase: require('../assest/Images/Suitecase.png'),
 LeftArrow: require('../assest/Images/leftarrow.png'),
 Rightarrow: require('../assest/Images/rightarrow.png'),
+Accountwhite: require('../assest/Images/Accountwhite.png'),
+AccountActive: require('../assest/Images/AccountActive.png'),
 
+offerswhite: require('../assest/Images/Offerswhite.png'),
+locationwhite: require('../assest/Images/locationwhite.png'),
 };

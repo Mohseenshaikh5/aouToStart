@@ -64,7 +64,7 @@ export default function Bot() {
           // Define icons for each route and state
           switch (route.name) {
             case 'Location':
-              icon = AppImage.ourlocation;
+              icon = AppImage.locationwhite;
               unfocusedIcon = AppImage.ourlocation;
               name = 'Locations';
               break;
@@ -79,13 +79,13 @@ export default function Bot() {
               name = 'Home';
               break;
             case 'Offers':
-              icon = AppImage.Offers;
+              icon = AppImage.offerswhite;
               unfocusedIcon = AppImage.Offers;
               name = 'Offers';
               break;
             case 'MyAccount':
-              icon = AppImage.MyAccount;
-              unfocusedIcon = AppImage.MyAccount;
+              icon = AppImage.Accountwhite;
+              unfocusedIcon = AppImage.AccountActive;
               name = 'My Account';
               break;
             default:
