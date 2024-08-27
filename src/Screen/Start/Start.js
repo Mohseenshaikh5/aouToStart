@@ -25,7 +25,7 @@ const Ready = ({ navigation }) => {
              discounts. Join our loyalty program for extra perks and rewards.
           </Text>
           <View style={styles.buttonContainer}>
-            <TouchableOpacity style={styles.signUpButton}>
+            <TouchableOpacity style={styles.signUpButton}   onPress={() => navigation.navigate('Register')}>
               <View style={styles.signUpButtonContent}>
                 <Text style={styles.signUpButtonText}>Sign Up</Text>
               </View>     

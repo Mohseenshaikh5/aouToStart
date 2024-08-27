@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   button: {
-    backgroundColor: AppColors.lightblue,
+    backgroundColor:"#75DFF7",
     paddingVertical: 8,
     borderRadius: 25,
     alignItems: 'center',

@@ -76,6 +76,8 @@ const App = () => {
         keyExtractor={(item) => item.id}
         style={styles.flatList}
         showsHorizontalScrollIndicator={false}
+      ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
+      ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       />
       <FlatList
         horizontal
@@ -84,7 +86,8 @@ const App = () => {
         keyExtractor={(item) => item.id}
         style={styles.flatList}
         showsHorizontalScrollIndicator={false}
-
+        ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
+        ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       />
     </ScrollView>
     </View>
@@ -96,7 +99,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#E7E7E9',
-    paddingHorizontal:10
+   
    
   },
   flatList: {
@@ -115,7 +118,8 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 8,
     elevation: 5,
-    marginVertical:10
+    marginBottom:10
+    // marginVertical:10
   },
   carImage: {
     width: 250,
@@ -191,7 +195,8 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     fontFamily:AppFonts.RubikMedium
-  }
+  },
+
 });
 
 export default App;

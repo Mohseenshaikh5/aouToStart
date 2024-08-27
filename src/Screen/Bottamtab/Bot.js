@@ -5,7 +5,7 @@ import {Image, View, Text, StyleSheet} from 'react-native';
 import AppImage from '../../Constant/AppImage';
 import AppColors from '../../Constant/AppColors';
 import AppFonts from '../../Constant/AppFonts';
-import  Home from '../../Screen/Dashboard/HOME/Home'
+import Home from '../../Screen/Dashboard/HOME/Home';
 import Account from '../Dashboard/Account/Account';
 import CarListing from '../CarListing/CarListing';
 import Location from '../Dashboard/Location/Location';
@@ -56,9 +56,8 @@ const Tab = createBottomTabNavigator();
 export default function Bot() {
   return (
     <Tab.Navigator
-     initialRouteName="Home"
+      initialRouteName="Home"
       screenOptions={({route}) => ({
-    
         tabBarIcon: ({focused}) => {
           let icon;
           let unfocusedIcon;
@@ -121,15 +120,36 @@ export default function Bot() {
         },
         tabBarActiveTintColor: AppColors.Blue,
         tabBarInactiveTintColor: AppColors.Tab,
-        tabBarStyle: {height: 80, paddingBottom: 10},
+        tabBarStyle: {
+          height: 80,
+         backgroundColor:AppColors.white,
+         
+          alignItems: 'center',
+          justifyContent: 'center',
+        },
         tabBarShowLabel: false,
-     
       })}>
-      <Tab.Screen name="Location" component={Location} options={{headerShown:false}}  />
-      <Tab.Screen name="Fleet" component={CarListing}  options={{headerShown:false}}/>
-      <Tab.Screen name="Home" component={Home} options={{headerShown:false}} />
-      <Tab.Screen name="Offers" component={Offers}  options={{headerShown:false}}/>
-      <Tab.Screen name="MyAccount" component={Account} options={{headerShown:false}} />
+      <Tab.Screen
+        name="Location"
+        component={Location}
+        options={{headerShown: false}}
+      />
+      <Tab.Screen
+        name="Fleet"
+        component={CarListing}
+        options={{headerShown: false}}
+      />
+      <Tab.Screen name="Home" component={Home} options={{headerShown: false}} />
+      <Tab.Screen
+        name="Offers"
+        component={Offers}
+        options={{headerShown: false}}
+      />
+      <Tab.Screen
+        name="MyAccount"
+        component={Account}
+        options={{headerShown: false}}
+      />
     </Tab.Navigator>
   );
 }
@@ -147,8 +167,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 12,
-    borderBottomRightRadius: 0,
-    borderBottomLeftRadius: 0,
+
     opacity: 1,
     padding: 4, // This can be adjusted as needed
   },

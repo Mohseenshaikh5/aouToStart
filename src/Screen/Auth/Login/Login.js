@@ -39,8 +39,8 @@ const Login = ({navigation}) => {
         <View style={styles.inputField}>
           <TextInput
             style={styles.input}
-            placeholder="Email"
-            placeholderTextColor={AppColors.white}
+            placeholder=" Enter Email"
+            placeholderTextColor={AppColors.Tab}
           />
         </View>
         <Text style={styles.label}>Password</Text>
@@ -49,7 +49,7 @@ const Login = ({navigation}) => {
             <TextInput
               style={styles.passwordInput}
               placeholder="Enter your password"
-              placeholderTextColor={AppColors.white}
+              placeholderTextColor={AppColors.Tab}
               onChangeText={setPassword}
               value={password}
               secureTextEntry={!isPasswordVisible}

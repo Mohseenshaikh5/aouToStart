@@ -14,14 +14,80 @@ import AppImage from '../../../Constant/AppImage';
 import AppFonts from '../../../Constant/AppFonts';
 import AppColors from '../../../Constant/AppColors';
 import App from '../../../../App';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
+import DatePicker from 'react-native-date-picker';
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
   const [selectedTab, setSelectedTab] = useState('Daily Rental'); // State for selected tab
   const [isYesSelected, setIsYesSelected] = useState(true); // Default state to "Yes"
   const toggleSwitch = () => setIsAbove21(previousState => !previousState);
-const navigation =useNavigation()
+  const navigation = useNavigation();
+  const [date, setDate] = useState(new Date());
+  const [returnDate, setReturnDate] = useState(new Date());
+  const [openPickUpDatePicker, setOpenPickUpDatePicker] = useState(false);
+  const [openReturnDatePicker, setOpenReturnDatePicker] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [datetwo, setDatetwo] = useState(new Date());
+
+  const [openReturnDatePickertwo, setOpenReturnDatePickertwo] = useState(false);
+  const [opentwo, setOpentwo] = useState(false);
+
+  
+  const [isEnabled, setIsEnabled] = useState(false);
+
+  const formatDate = date => {
+    const options = {day: '2-digit', month: 'long', year: 'numeric'};
+    return date
+      .toLocaleDateString('en-GB', options)
+      .replace(',', '')
+      .replace(/ /g, '-');
+  };
+  const formatDateTime = date => {
+    const options = {
+      weekday: 'short',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    return date.toLocaleDateString('en-US', options);
+  };
+  const formatDateTimeReturn = returnDate => {
+    const options = {
+      weekday: 'short',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    return returnDate.toLocaleDateString('en-US', options);
+  }
+
+  const formatDateTimetwo = datetwo => {
+    const options = {
+      weekday: 'short',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    return datetwo.toLocaleDateString('en-US', options);
+  };
+  const formatDateTimeReturntwo = returnDatetwo => {
+    const options = {
+      weekday: 'short',
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: 'numeric',
+    };
+    return returnDatetwo.toLocaleDateString('en-US', options);
+  }
   const renderTabContent = () => {
     if (selectedTab === 'Daily Rental') {
       return (
@@ -34,15 +100,21 @@ const navigation =useNavigation()
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-               <Image
-              source={AppImage.locationn}
-              style={{width: 9, height: 12,}}
-              resizeMode="contain"
-            />
+              <Image
+                source={AppImage.locationn}
+                style={{width: 11, height: 14}}
+                resizeMode="contain"
+              />
               <Text style={styles.label}>Pick-Up Location</Text>
             </View>
 
-            <Text style={styles.input}> Aurangabad </Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Aurangabad"
+              placeholderTextColor={AppColors.Tab}
+              // value={text}
+              // onChangeText={(newText) => setText(newText)}
+            />
           </View>
           <Text style={styles.subheader}>Deliver to me?</Text>
 
@@ -53,15 +125,21 @@ const navigation =useNavigation()
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-             <Image
-              source={AppImage.locationn}
-              style={{width: 9, height: 12,}}
-              resizeMode="contain"
-            />
+              <Image
+                source={AppImage.locationn}
+                style={{width: 11, height: 14}}
+                resizeMode="contain"
+              />
               <Text style={styles.label}>Drop-off Location</Text>
             </View>
 
-            <Text style={styles.input}> Aurangabad </Text>
+            <TextInput
+              style={styles.input}
+              placeholder="Aurangabad"
+              placeholderTextColor={AppColors.Tab}
+              // value={text}
+              // onChangeText={(newText) => setText(newText)}
+            />
           </View>
           <Text style={styles.subheader}>Collect from me?</Text>
 
@@ -73,16 +151,40 @@ const navigation =useNavigation()
                   alignItems: 'center',
                   marginTop: 10,
                 }}>
-               <Image
-                source={AppImage.calender}
-                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
-              />
+                <Image
+                  source={AppImage.calender}
+                  style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+                />
+
+                <DatePicker
+                  modal
+                  open={open}
+                  date={date}
+                  onConfirm={date => {
+                    setOpen(false);
+                    setDate(datetwo);
+                  }}
+                  onCancel={() => {
+                    setOpen(false);
+                  }}
+                />
 
                 <Text style={styles.label}>Pick-up Date / Time</Text>
               </View>
-              <Text style={styles.input}>26 Jul 2024,  </Text>
-              <Text style={[styles.input,{marginTop:-20}]}>10:30 AM </Text>
 
+              {/* <TouchableOpacity
+                  onPress={() => setOpen(true)}
+                  style={styles.datePicker}>
+                  <Text>{date.toDateString()}</Text>
+                  <Text>{formatDate(date)}</Text>
+                  <Text style={styles.input}>{formatDate(date)}</Text>
+                  <Text style={[styles.input, {marginTop: -20}]}>10:30 AM </Text>
+                </TouchableOpacity> */}
+              <TouchableOpacity
+                onPress={() => setOpen(true)}
+                style={styles.datePicker}>
+                <Text style={styles.input}>{formatDateTime(date)}</Text>
+              </TouchableOpacity>
             </View>
             <View style={styles.dateTimeInputContainer}>
               <View
@@ -92,31 +194,52 @@ const navigation =useNavigation()
                   marginTop: 10,
                 }}>
                 <Image
-                source={AppImage.calender}
-                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
-              />
+                  source={AppImage.calender}
+                  style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+                />
 
                 <Text style={styles.label}>Return Date </Text>
               </View>
-              <Text style={styles.input}>26 Jul 2024, </Text>
-              <Text style={[styles.input,{marginTop:-20}]}>10:30 AM </Text>
-
+              {/* <TouchableOpacity
+                onPress={() => setOpenReturnDatePicker(true)}
+                style={styles.datePicker}>
+                <Text style={styles.input}>{formatDate(returnDate)}</Text>
+                <Text style={[styles.input, { marginTop: -20 }]}>10:30 AM </Text>
+              </TouchableOpacity> */}
+              <TouchableOpacity
+                onPress={() => setOpenReturnDatePicker(true)}
+                style={styles.datePicker}>
+                <Text style={styles.input}>{formatDateTimeReturn(returnDate)}</Text>
+              </TouchableOpacity>
+              <DatePicker
+              modal
+              open={openReturnDatePicker}
+              date={returnDate}
+              onConfirm={date => {
+                setOpenReturnDatePicker(false);
+                setReturnDate(date);
+              }}
+              onCancel={() => {
+                setOpenReturnDatePicker(false);
+              }}
+            />
             </View>
+           
           </View>
-          <Text style={[styles.subheader, ]}>Coupon Code</Text>
+          <Text style={[styles.subheader]}>Coupon Code</Text>
 
           <View style={styles.inputContainer}>
             <TextInput
               style={styles.input}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={"#1F366C"}
+              placeholderTextColor={'#1F366C'}
             />
           </View>
 
           <View style={styles.containerr}>
             <Text
               style={{
-                color: "#1F366C",
+                color: '#1F366C',
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
               }}>
@@ -163,48 +286,8 @@ const navigation =useNavigation()
     } else if (selectedTab === 'Monthly Subscription') {
       return (
         <View style={{flex: 1}}>
-        {/* Content specific to Daily Rental tab */}
-        <View style={styles.inputContainer}>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: 10,
-            }}>
-            <Image
-              source={AppImage.locationn}
-              style={{width: 9, height: 12,}}
-              resizeMode="contain"
-            />
-
-            <Text style={styles.label}>Pick-Up Location</Text>
-          </View>
-
-          <Text style={styles.input}> Aurangabad </Text>
-        </View>
-        <Text style={styles.subheader}>Deliver to me?</Text>
-
-        <View style={styles.inputContainer}>
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: 10,
-            }}>
-          <Image
-              source={AppImage.locationn}
-              style={{width: 9, height: 12,}}
-              resizeMode="contain"
-            />
-            <Text style={styles.label}>Drop-off Location</Text>
-          </View>
-
-          <Text style={styles.input}> Aurangabad </Text>
-        </View>
-        <Text style={styles.subheader}>Collect from  me?</Text>
-
-        <View >
-          <View style={styles.dateTimeInputContainerr}>
+          {/* Content specific to Daily Rental tab */}
+          <View style={styles.inputContainer}>
             <View
               style={{
                 flexDirection: 'row',
@@ -212,106 +295,204 @@ const navigation =useNavigation()
                 marginTop: 10,
               }}>
               <Image
-                source={AppImage.calender}
-                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+                source={AppImage.locationn}
+                style={{width: 9, height: 12}}
+                resizeMode="contain"
               />
 
-              <Text style={styles.label}>Pick-up Date / Time</Text>
+              <Text style={styles.label}>Pick-Up Location</Text>
             </View>
-            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
-          </View>
-          <View style={[styles.dateTimeInputContainerr,{marginTop:10}]}>
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                marginTop: 10,
-              }}>
-              <Image
-                source={AppImage.clock}
-                style={{width: 12, height: 12, resizeMode: 'contain'}}
-              />
 
-              <Text style={styles.label}>Duration</Text>
-            </View>
-            <Text style={styles.input}>6 Months
-             </Text>
-            
-          </View>
           
-          <View style={[styles.dateTimeInputContainerr,{marginTop:10,}]}>
+
+
+
+            
+
+
+            <TextInput
+              style={styles.input}
+              placeholder="Aurangabad"
+              placeholderTextColor={AppColors.Tab}
+              // value={text}
+              // onChangeText={(newText) => setText(newText)}
+            />
+          </View>
+          <Text style={styles.subheader}>Deliver to me?</Text>
+
+          <View style={styles.inputContainer}>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 marginTop: 10,
               }}>
-             <Image
-                source={AppImage.calender}
-                style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+              <Image
+                source={AppImage.locationn}
+                style={{width: 9, height: 12}}
+                resizeMode="contain"
               />
-
-              <Text style={styles.label}>Return Date </Text>
+              <Text style={styles.label}>Drop-off Location</Text>
             </View>
-            <Text style={styles.input}>26 Jul 2024, 10:30 AM </Text>
+
+            <TextInput
+              style={styles.input}
+              placeholder="Aurangabad"
+              placeholderTextColor={AppColors.Tab}
+              // value={text}
+              // onChangeText={(newText) => setText(newText)}
+            />
           </View>
-        </View>
-        <Text style={[styles.subheader, {marginTop: 10}]}>Coupon Code</Text>
+          <Text style={styles.subheader}>Collect from me?</Text>
 
-        <View style={styles.inputContainer}>
-          <TextInput
-            style={styles.input}
-            placeholder="Enter Your Coupon code"
-            placeholderTextColor={AppColors.Blue}
-          />
-        </View>
+          <View>
+            <View style={styles.dateTimeInputContainerr}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  marginTop: 10,
+                }}>
+                <Image
+                  source={AppImage.calender}
+                  style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+                />
 
-        <View style={styles.containerr}>
-          <Text
-            style={{
-              color: AppColors.Blue,
-              fontFamily: AppFonts.RubikBold,
-              fontSize: 10,
-            }}>
-            Age is above 21?
-          </Text>
-          <View style={styles.toggleContainer}>
-            <TouchableOpacity
-              style={[
-                styles.toggleButton,
-                isYesSelected && styles.activeButton,
-              ]}
-              onPress={() => setIsYesSelected(true)}>
-              <Text
-                style={[
-                  styles.toggleText,
-                  isYesSelected && styles.activeText,
-                ]}>
-                Yes
-              </Text>
-            </TouchableOpacity>
+                <Text style={styles.label}>Pick-up Date / Time</Text>
+              </View>
 
-            <TouchableOpacity
-              style={[
-                styles.toggleButton,
-                !isYesSelected && styles.activeButton,
-              ]}
-              onPress={() => setIsYesSelected(false)}>
-              <Text
-                style={[
-                  styles.toggleText,
-                  !isYesSelected && styles.activeText,
-                ]}>
-                No
-              </Text>
-            </TouchableOpacity>
+
+              <DatePicker
+                  modal
+                  open={opentwo}
+                  date={datetwo}
+                  onConfirm={date => {
+                    setOpentwo(false);
+                    setDatetwo(datetwo);
+                  }}
+                  onCancel={() => {
+                    setOpentwo(false);
+                  }}
+                />
+             
+             <TouchableOpacity
+                onPress={() => setOpentwo(true)}
+                style={styles.datePicker}>
+                <Text style={styles.input}>{formatDateTimetwo(datetwo)}</Text>
+              </TouchableOpacity>
+            </View>
+            <View style={[styles.dateTimeInputContainerr, {marginTop: 10}]}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  marginTop: 10,
+                }}>
+                <Image
+                  source={AppImage.clock}
+                  style={{width: 12, height: 12, resizeMode: 'contain'}}
+                />
+
+                <Text style={styles.label}>Duration</Text>
+              </View>
+              <TextInput
+              style={styles.input}
+              placeholder="6 Months"
+              placeholderTextColor={AppColors.Tab}
+              // value={text}
+              // onChangeText={(newText) => setText(newText)}
+            />
+            </View>
+
+            <View style={[styles.dateTimeInputContainerr, {marginTop: 10}]}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  marginTop: 10,
+                }}>
+                <Image
+                  source={AppImage.calender}
+                  style={{width: 13.15, height: 12, resizeMode: 'contain'}}
+                />
+
+                <Text style={styles.label}>Return Date </Text>
+              </View>
+              <TouchableOpacity
+                onPress={() => setOpenReturnDatePicker(true)}
+                style={styles.datePicker}>
+                <Text style={styles.input}>{formatDateTimeReturn(returnDate)}</Text>
+              </TouchableOpacity>
+              <DatePicker
+              modal
+              open={openReturnDatePicker}
+              date={returnDate}
+              onConfirm={date => {
+                setOpenReturnDatePicker(false);
+                setReturnDate(date);
+              }}
+              onCancel={() => {
+                setOpenReturnDatePicker(false);
+              }}
+            />
+            </View>
           </View>
-        </View>
+          <Text style={[styles.subheader, {marginTop: 10}]}>Coupon Code</Text>
 
-        <TouchableOpacity style={styles.button}>
-          <Text style={styles.buttonText}>Find My Car</Text>
-        </TouchableOpacity>
-      </View>
+          <View style={styles.inputContainer}>
+            <TextInput
+              style={styles.input}
+              placeholder="Enter Your Coupon code"
+              placeholderTextColor={AppColors.Blue}
+            />
+          </View>
+
+          <View style={styles.containerr}>
+            <Text
+              style={{
+                color: AppColors.Blue,
+                fontFamily: AppFonts.RubikBold,
+                fontSize: 10,
+              }}>
+              Age is above 21?
+            </Text>
+            <View style={styles.toggleContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  isYesSelected && styles.activeButton,
+                ]}
+                onPress={() => setIsYesSelected(true)}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    isYesSelected && styles.activeText,
+                  ]}>
+                  Yes
+                </Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  !isYesSelected && styles.activeButton,
+                ]}
+                onPress={() => setIsYesSelected(false)}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    !isYesSelected && styles.activeText,
+                  ]}>
+                  No
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <TouchableOpacity style={styles.button}>
+            <Text style={styles.buttonText}>Find My Car</Text>
+          </TouchableOpacity>
+        </View>
       );
     }
   };
@@ -320,7 +501,6 @@ const navigation =useNavigation()
     <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => navigation.openDrawer()}>
-          
           <Image source={AppImage.Burger} style={styles.icon} />
         </TouchableOpacity>
 
@@ -483,7 +663,7 @@ const styles = StyleSheet.create({
   },
   dateTimeInputContainerr: {
     flex: 1,
-    
+
     borderColor: AppColors.blue,
     borderWidth: 1,
     borderRadius: 12,
@@ -537,7 +717,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop:5
+    marginTop: 5,
   },
   toggleContainer: {
     flexDirection: 'row',
