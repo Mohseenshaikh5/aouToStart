@@ -21,7 +21,7 @@ const AddDriver = ({navigation}) => {
     >
     <Image
     source={AppImage.Language}
-    style={{height:15,width:17,marginRight:10,tintColor:AppColors.Blue}}
+    style={{height:15,width:17,marginRight:10,tintColor:AppColors.shineblue}}
     />
      
     </TouchableOpacity>
@@ -34,11 +34,18 @@ const AddDriver = ({navigation}) => {
     alignItems: 'center'}}>
       <View style={styles.blueView}>
         <View style={styles.redView}>
+        <TouchableOpacity onPress={() => navigation.navigate('Account')}>
+              <Image
+                source={AppImage.sign}
+                style={styles.image}
+              />
+            </TouchableOpacity>
+          {/* <TouchableOpacity >
           <Image
             source={AppImage.sign}
             style={styles.image}
           />
-         
+         </TouchableOpacity> */}
         </View>
         <View style={{justifyContent:'center',alignItems:'center'}}>
           
