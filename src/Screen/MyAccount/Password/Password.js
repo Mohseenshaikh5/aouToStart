@@ -5,6 +5,7 @@ import AppColors from '../../../Constant/AppColors'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppImage from '../../../Constant/AppImage'
 import BackButton from '../../../Components/BackButton'
+import BottomTab from '../../../Components/BottomTab'
 
 const Password = ({navigation}) => {
   const [password, setPassword] = useState('');
@@ -50,6 +51,7 @@ const Password = ({navigation}) => {
           </View>
         </View>
       </View>
+      <BottomTab/>
     </View>
   )
 }

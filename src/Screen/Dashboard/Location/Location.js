@@ -7,7 +7,8 @@ import AppColors from '../../../Constant/AppColors';
 import MapView, { Marker } from 'react-native-maps';
 import BottomTab from '../../../Components/BottomTab';
 
-const Location = ({navigation}) => {
+const Location = () => {
+  const navigation =useNavigation()
 //    const navigation = useNavigation(); // Get the navigation object
 const Gmap=[
   {
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent:"space-between",marginHorizontal:20
   },
   arrow: {
     width: 17,

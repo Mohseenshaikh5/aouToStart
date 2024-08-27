@@ -42,7 +42,7 @@ const EditBilling = ({navigation}) => {
             </View>
             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
               <View style={{ margin: 5 }}>
-                <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country</Text>
+                <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country*</Text>
               </View>
               <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
                 <TextInput
@@ -54,7 +54,7 @@ const EditBilling = ({navigation}) => {
             </View>
             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
               <View style={{ margin: 5 }}>
-                <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State</Text>
+                <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State*</Text>
               </View>
               <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
                 <TextInput
@@ -83,7 +83,7 @@ const EditBilling = ({navigation}) => {
               <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
                 <TextInput
                   style={styles.input}
-                  placeholder='Enter your text here'
+                  placeholder='Zip/Postal code'
                   placeholderTextColor={AppColors.gray}
                 />
               </View>
@@ -93,7 +93,7 @@ const EditBilling = ({navigation}) => {
             // onPress={() => navigation.navigate('Billing')}
             > 
               <View style={styles.loginButtonContent}>
-                <Text style={[styles.loginButtonText,{color:AppColors.black}]}>Save Change</Text>
+                <Text style={[styles.loginButtonText,{color:AppColors.black}]}>Save Changes</Text>
               </View>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]} 
@@ -101,14 +101,14 @@ const EditBilling = ({navigation}) => {
             //   navigation.navigate('Billing')}
               > 
               <View style={[styles.loginButtonContent,{backgroundColor:'white'}]}>
-                <Text style={[styles.loginButtonText,{color:AppColors.Iebony}]}>Cancle</Text>
+                <Text style={[styles.loginButtonText,{color:AppColors.Iebony}]}>Cancel</Text>
               </View>
             </TouchableOpacity>
             </View>
   </View>
   </View>
   </ScrollView>
-  {/* <BottomTab/> */}
+  <BottomTab/>
   </View>
   
   

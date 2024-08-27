@@ -232,14 +232,14 @@ const CarBookingScreen = () => {
             <TextInput
               style={styles.input}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={'#1F366C'}
+              placeholderTextColor={AppColors.shineblue}
             />
           </View>
 
           <View style={styles.containerr}>
             <Text
               style={{
-                color: '#1F366C',
+                color: AppColors.shineblue,
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
               }}>
@@ -247,6 +247,7 @@ const CarBookingScreen = () => {
             </Text>
             <View style={styles.toggleContainer}>
               <TouchableOpacity
+        
                 style={[
                   styles.toggleButton,
                   isYesSelected && styles.activeButton,
@@ -439,38 +440,38 @@ const CarBookingScreen = () => {
           </View>
           <Text style={[styles.subheader, {marginTop: 10}]}>Coupon Code</Text>
 
-          <View style={styles.inputContainer}>
-            <TextInput
-              style={styles.input}
-              placeholder="Enter Your Coupon code"
-              placeholderTextColor={AppColors.Blue}
-            />
-          </View>
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter Your Coupon code"
+            placeholderTextColor={AppColors.shineblue}
+          />
+        </View>
 
-          <View style={styles.containerr}>
-            <Text
-              style={{
-                color: AppColors.Blue,
-                fontFamily: AppFonts.RubikBold,
-                fontSize: 10,
-              }}>
-              Age is above 21?
-            </Text>
-            <View style={styles.toggleContainer}>
-              <TouchableOpacity
+        <View style={styles.containerr}>
+          <Text
+            style={{
+              color: AppColors.shineblue,
+              fontFamily: AppFonts.RubikBold,
+              fontSize: 10,
+            }}>
+            Age is above 21?
+          </Text>
+          <View style={styles.toggleContainer}>
+            <TouchableOpacity
+              style={[
+                styles.toggleButton,
+                isYesSelected && styles.activeButton,
+              ]}
+              onPress={() => setIsYesSelected(true)}>
+              <Text
                 style={[
-                  styles.toggleButton,
-                  isYesSelected && styles.activeButton,
-                ]}
-                onPress={() => setIsYesSelected(true)}>
-                <Text
-                  style={[
-                    styles.toggleText,
-                    isYesSelected && styles.activeText,
-                  ]}>
-                  Yes
-                </Text>
-              </TouchableOpacity>
+                  styles.toggleText,
+                  isYesSelected && styles.activeText,
+                ]}>
+                Yes
+              </Text>
+            </TouchableOpacity>
 
               <TouchableOpacity
                 style={[

@@ -228,7 +228,7 @@ import AppColors from '../../../../Constant/AppColors'
             <View style={{height:0.48,width:244,backgroundColor:AppColors.line,marginRight:30}}>
             
             </View>
-            {/* <BottomTab/> */}
+            <BottomTab/>
             </View>
                
       )

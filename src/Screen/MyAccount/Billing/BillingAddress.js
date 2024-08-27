@@ -14,7 +14,7 @@ const BillingAddress = ({navigation}) => {
       {/* <View style={styles.outerContainer}> */}
         <View style={styles.innerContainer}>
           <View style={styles.heading}>
-            <Text style={styles.headingtext}></Text>
+            <Text style={styles.headingtext}>Billing Address</Text>
           </View>
 
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
@@ -43,7 +43,7 @@ const BillingAddress = ({navigation}) => {
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country</Text>
+              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country*</Text>
             </View>
             <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
@@ -55,7 +55,7 @@ const BillingAddress = ({navigation}) => {
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State</Text>
+              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State*</Text>
             </View>
             <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
@@ -97,7 +97,7 @@ const BillingAddress = ({navigation}) => {
 </View>
 </View>
 </ScrollView>
-{/* <BottomTab/> */}
+<BottomTab/>
 </View>
 
 

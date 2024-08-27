@@ -1,9 +1,11 @@
-import { StyleSheet, Text, View,Image, FlatList} from 'react-native'
+import { StyleSheet, Text, View,Image, FlatList, TouchableOpacity} from 'react-native'
 import React from 'react'
 import AppImage from '../Constant/AppImage'
 import AppColors from '../Constant/AppColors'
+import { useNavigation } from '@react-navigation/native'
 
 const BottomTab = () => {
+  const navigation=useNavigation()
   const Screen=[{
     title:'Location',
     image: AppImage.ourlocation,
@@ -13,22 +15,26 @@ const BottomTab = () => {
   {
     title:'Our Fleet',
     image: AppImage.Fleet,
-    selected:false
+    selected:false,
+    nav:'OurFleet'
   },
   {
     title:'Home',
     image: AppImage.Home,
-    selected:true
+    selected:true,
+    nav:'Home'
   },
   {
     title:'Offers',
     image: AppImage.Offers,
-    selected:false
+    selected:false,
+    nav:'Offers'
   },
   {
     title:'My Account',
     image: AppImage.acc,
-    selected:false
+    selected:false,
+    nav:'Account'
   }
 ]
 
@@ -39,7 +45,15 @@ const BottomTab = () => {
       numColumns={5}
       renderItem={({item})=>{
         return(
-         <View style={{width:'20%',height:60,backgroundColor:'white',alignItems:'center',justifyContent:'center'}}>
+          
+         <TouchableOpacity
+         onPress={()=>{
+          if(item?.nav){
+            navigation.navigate(item?.nav)
+          }
+         }}
+         
+         style={{width:'20%',height:60,backgroundColor:'white',alignItems:'center',justifyContent:'center'}}>
           <View style={{width:item?.selected?'85%':'100%',height:60,backgroundColor:item?.selected?AppColors?.shineblue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}>
           {/* <View style={{width:'85%',height:60,backgroundColor:item?.selected?AppColors?.Blue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}> */}
          <Image
@@ -53,14 +67,13 @@ const BottomTab = () => {
         </View>
 
        </View>
-       </View>
+       </TouchableOpacity>
         )}}
        />
       </View>
       )
     }
  
-      // <FlatList
       // data={Screen}
       // renderItem={({item})=>{
       //   return(
@@ -124,7 +137,8 @@ const BottomTab = () => {
   export default BottomTab
 
    const styles = StyleSheet.create({
-  bottomtext:{
+  bottomtext:{      // <FlatList
+
   },
   icon:{
     height:24,

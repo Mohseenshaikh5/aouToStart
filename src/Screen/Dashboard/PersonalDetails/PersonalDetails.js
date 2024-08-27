@@ -10,20 +10,18 @@
 // import BackButton from '../../../Components/BackButton'
 
 // const PersonalDetails = ({navigation}) => {
-//   const [countryCode, setCountryCode] = useState('IN')
-//   const [country, setCountry] = useState(null)
+//   const [countryCode, setCountryCode] = useState('AE')
+//   const [country, setCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
 //   const [countryIsVisible, setCountryIsVisible] = useState(false)
+// console.log(country)
+  
 
-//   // const [phoneNumber, setPhoneNumber] = useState('');
-//   // const [alternatePhoneNumber, setAlternatePhoneNumber] = useState('');
-
-
-//   const [alternateNumber, setAlternateNumber] = useState('IN')
-//   const [number, setNumber] = useState(null)
+//   const [alternateNumber, setAlternateNumber] = useState('AE')
+//   const [number, setNumber] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
 //   const [numberIsVisible, setNumberIsVisible] = useState(false)
 
-//   const [alternateCountryCode, setAlternateCountryCode] = useState('IN')
-//   const [alternateCountry, setAlternateCountry] = useState(null)
+//   const [alternateCountryCode, setAlternateCountryCode] = useState('AE')
+//   const [alternateCountry, setAlternateCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
 //   const [alternateCountryIsVisible, setAlternateCountryIsVisible] = useState(false)
   
   
@@ -46,8 +44,9 @@
 //       /> */}
 //             <BackButton navigation={navigation} />
 
-//       <ScrollView>
-//       <View style={styles.outerContainer}>
+//             <ScrollView>
+//             <View style={[styles.outerContainer,{paddingBottom:100}]}>
+//              {/* <View style={styles.outerContainer}> */}
 //         <View style={styles.innerContainer}>
 //           <View style={styles.heading}>
 //             <Text style={styles.headingtext}>Personal Details</Text>
@@ -61,7 +60,7 @@
 //             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter your text here'
+//                 placeholder='Enter Your First Name'
 //                 placeholderTextColor={AppColors.gray}
 //               />
 //             </View>
@@ -74,8 +73,9 @@
 //             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter your text here'
+//                 placeholder='Enter Your Last Name'
 //                 placeholderTextColor={AppColors.gray}
+                
 //               />
 //             </View>
 //           </View>
@@ -111,14 +111,15 @@
 //         visible={alternateCountryIsVisible}
 //       />
         
-//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'91'}</Text>
+//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'917'}</Text>
 
      
 //               </View>
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter your text here'
+//                 placeholder='Enter Your Phone no.'
 //                 placeholderTextColor={AppColors.gray}
+//                 keyboardType="phone-pad"
 //               />
 //             </View>
 //           </View>
@@ -129,7 +130,9 @@
 //               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
 //             </View>
 //             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
+             
 //               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
+
 //               <CountryPicker
 //         {...{
 //           countryCode:alternateNumber,
@@ -148,16 +151,20 @@
 //         onClose={()=>{setNumberIsVisible(false)}}
 //         visible={numberIsVisible}
 //       />
-        
-//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'91'}</Text>
-//               </View>
+//                       {/* <View style={{height:10,backgroundColor:'yellow',borderWidth:1}}></View> */}
+
+//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text></View>
+              
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter your text here'
+//                 placeholder='Alternate Phone no.'
 //                 placeholderTextColor={AppColors.gray}
+//                  keyboardType="phone-pad"
+                
 //               />
 //             </View>
 //           </View>
+          
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 //             <View style={{ margin: 5 }}>
@@ -175,10 +182,12 @@
                 
 //               </TouchableOpacity>
 //              <DatePicker
-                
+//                 //  is24hourSource='locale'
+//                 //  locale='us'
 //                         modal
 //                         open={open}
 //                         date={date}
+//                         mode='date'
 //                         onConfirm={(date) => {
 //                           setOpen(false)
 //                           setDate(date)
@@ -199,7 +208,7 @@
 //             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line }}>
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter your text here'
+//                 placeholder='Enter Your Email ID'
 //                 placeholderTextColor={AppColors.gray}
 //               />
 //             </View>
@@ -210,11 +219,22 @@
 // </View>
 
 // <View style={styles.row}>
-//         <Image
+// <Image
+//                   source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
+//                   style={styles.image}
+//                 />
+//                 {/* <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
+//                   <View style={[styles.circle, { alignSelf: isEnabled ? 'flex-end' : 'flex-start', backgroundColor: AppColors.white }]} />
+//                 </TouchableOpacity>
+//                 <Image
+//                   source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
+//                   style={styles.image}
+//                 /> */}
+//         {/* <Image
 //           source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
 //           style={styles.image}
-//         />
-//         {/* <Switch
+//         /> */}
+//         <Switch
 //           value={isEnabled}
 //           onValueChange={toggleSwitch}
 //           disabled={false}
@@ -230,10 +250,10 @@
          
 //           circleActiveColor={AppColors.white}
 //           circleInActiveColor={AppColors.white}
-//         /> */}
-//         <View style={{width:50,height:20,backgroundColor:AppColors.faintblue,borderRadius:100}}>
+//         />
+//         {/* <View style={{width:50,height:20,backgroundColor:AppColors.faintblue,borderRadius:100}}>
 //          <View style={{width:20,height:20,backgroundColor:AppColors.pink,borderRadius:20}}></View> 
-//         </View>
+//         </View> */}
 //         <Image
 //           source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
 //           style={styles.Image}
@@ -337,19 +357,32 @@
     
      
 //   },
+//   switchContainer: {
+//     width: 50,
+//     height: 24,
+//     borderRadius: 100,
+//     justifyContent: 'center',
+//     paddingHorizontal: 3,
+//     //  marginHorizontal: 10,
+//   },
+//   circle: {
+//     width: 18,
+//     height: 18,
+//     borderRadius: 10,
+//   },
 //   image: {
 //     width: 17,
 //     height: 20,
 //     marginHorizontal: 10,
 //     resizeMode:'contain',
-//     marginLeft:5
+//     // marginLeft:5
 //   },
 //   Image:{
 //     width: 17,
 //     height: 20,
-//     // marginHorizontal: 10,
+//     marginHorizontal: 10,
 //     resizeMode:'contain',
-//     marginLeft:6
+    
 //   },
 //   text:{
 //     fontWeight:'500',
@@ -376,344 +409,6 @@
 //     fontWeight: '600',
 //   },
 // });
-
-{/* {/* // import { StyleSheet, Text, TextInput, View, Image, TouchableOpacity, ScrollView } from 'react-native';
-// import React, { useState } from 'react';
-// import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
-// import AppColors from '../../../Constant/AppColors';
-// import CountryPicker from 'react-native-country-picker-modal';
-// import DatePicker from 'react-native-date-picker';
-// import AppImage from '../../../Constant/AppImage';
-// import BottomTab from '../../../Components/BottomTab';
-// import BackButton from '../../../Components/BackButton';
-
-// const PersonalDetails = ({ navigation }) => { */}
-{/* //   const [countryCode, setCountryCode] = useState('IN');
-//   const [country, setCountry] = useState(null);
-//   const [countryIsVisible, setCountryIsVisible] = useState(false);
-
-//   const [alternateNumber, setAlternateNumber] = useState('IN');
-//   const [number, setNumber] = useState(null);
-//   const [numberIsVisible, setNumberIsVisible] = useState(false);
-
-//   const [alternateCountryCode, setAlternateCountryCode] = useState('IN');
-//   const [alternateCountry, setAlternateCountry] = useState(null);
-//   const [alternateCountryIsVisible, setAlternateCountryIsVisible] = useState(false);
-
-//   const [date, setDate] = useState(new Date());
-//   const [open, setOpen] = useState(false);
-//   const [isEnabled, setIsEnabled] = useState(false);
-  
-//   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-  
-//   const formatDate = (date) => { */}
-{/* //     const options = { day: '2-digit', month: 'long', year: 'numeric' };
-//     return date.toLocaleDateString('en-GB', options).replace(',', '').replace(/ /g, '-');
-//   };
-  
-//   return (
-//     <View style={styles.container}> */}
-{/* //       <BackButton navigation={navigation} />
-
-//       <ScrollView>
-//         <View style={styles.outerContainer}>
-//           <View style={styles.innerContainer}>
-//             <View style={styles.heading}>
-//               <Text style={styles.headingtext}>Personal Details</Text>
-//             </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>First Name*</Text>
-//               <View style={styles.inputWrapper}>
-//                 <TextInput */}
-{/* //                   style={styles.input}
-//                   placeholder='Enter your text here'
-//                   placeholderTextColor={AppColors.gray}
-//                 />
-//               </View>
-//             </View> */}
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Last Name*</Text>
-//               <View style={styles.inputWrapper}>
-//                 <TextInput
-//                   style={styles.input}
-//                   placeholder='Enter your text here'
-//                   placeholderTextColor={AppColors.gray}
-//                 />
-//               </View>
-//             </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Phone No*</Text>
-//               <View style={styles.phoneInputWrapper}>
-//                 <CountryPicker
-//                   {...{
-//                     countryCode: alternateCountryCode,
-//                     withFlag: true,
-//                     withCountryNameButton: false,
-//                     withAlphaFilter: true,
-//                     withCallingCode: true,
-//                     withEmoji: true,
-//                     onSelect: (data) => {
-//                       setAlternateCountryIsVisible(false);
-//                       setAlternateCountryCode(data.cca2);
-//                       setAlternateCountry(data);
-//                     },
-//                   }}
-//                   onClose={() => setAlternateCountryIsVisible(false)}
-//                   visible={alternateCountryIsVisible}
-//                 />
-//                 <Text onPress={() => setAlternateCountryIsVisible(true)}>
-//                   +{alternateCountry?.callingCode ?? '91'}
-//                 </Text>
-//                 <TextInput
-//                   style={styles.input}
-//                   placeholder='Enter your text here'
-//                   placeholderTextColor={AppColors.gray}
-//                 />
-//               </View>
-//             </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Alternate Mobile Number</Text>
-//               <View style={styles.phoneInputWrapper}>
-//                 <CountryPicker
-//                   {...{
-//                     countryCode: alternateNumber,
-//                     withFlag: true,
-//                     withCountryNameButton: false,
-//                     withAlphaFilter: true,
-//                     withCallingCode: true,
-//                     withEmoji: true,
-//                     onSelect: (number) => {
-//                       setNumberIsVisible(false);
-//                       setAlternateNumber(number.cca2);
-//                       setNumber(number);
-//                     },
-//                   }}
-//                   onClose={() => setNumberIsVisible(false)}
-//                   visible={numberIsVisible}
-//                 />
-//                 <Text onPress={() => setAlternateCountryIsVisible(true)}>
-//                   +{number?.callingCode ?? '91'}
-//                 </Text>
-//                 <TextInput
-//                   style={styles.input}
-//                   placeholder='Enter your text here'
-//                   placeholderTextColor={AppColors.gray}
-//                 />
-//               </View>
-//             </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Date of Birth</Text>
-//               <View style={styles.dateInputWrapper}>
-//                 <TouchableOpacity onPress={() => setOpen(true)}>
-//                   <Text>{formatDate(date)}</Text>
-//                 </TouchableOpacity>
-//                 <DatePicker
-//                   modal
-//                   open={open}
-//                   date={date}
-//                   onConfirm={(date) => {
-//                     setOpen(false);
-//                     setDate(date);
-//                   }}
-//                   onCancel={() => setOpen(false)}
-//                 />
-//               </View>
-//             </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Email ID</Text>
-//               <View style={styles.inputWrapper}>
-//                 <TextInput
-//                   style={styles.input}
-//                   placeholder='Enter your text here'
-//                   placeholderTextColor={AppColors.gray}
-//                 />
-//               </View>
-//             </View>
-
-//             <View style={styles.genderContainer}>
-//               <Text style={styles.text}>Select Gender</Text>
-            //   <View style={styles.row}>
-                // <Image
-                //   source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
-                //   style={styles.image}
-                // />
-                // <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
-                //   <View style={[styles.circle, { alignSelf: isEnabled ? 'flex-end' : 'flex-start', backgroundColor: AppColors.white }]} />
-                // </TouchableOpacity>
-                // <Image
-                //   source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
-                //   style={styles.image}
-                // />
-            //   </View>
-            // </View>
-
-//             <View style={styles.inputContainer}>
-//               <Text style={styles.label}>Nationality*</Text>
-//               <View style={styles.phoneInputWrapper}>
-//                 <CountryPicker
-//                   {...{
-//                     countryCode,
-//                     withFlag: true,
-//                     withCountryNameButton: false,
-//                     withAlphaFilter: true,
-//                     withCallingCode: false,
-//                     withEmoji: true,
-//                     onSelect: (country) => {
-//                       setCountryIsVisible(false);
-//                       setCountryCode(country.cca2);
-//                       setCountry(country);
-//                     },
-//                   }}
-//                   onClose={() => setCountryIsVisible(false)}
-//                   visible={countryIsVisible}
-//                 />
-//                 <Text style={styles.countryText} onPress={() => setCountryIsVisible(true)}>
-//                   {country?.cca2} - {country?.name}
-//                 </Text>
-//               </View>
-//             </View>
-
-//             <TouchableOpacity style={styles.loginButton} onPress={() => navigation.navigate('EditPersonalDetails')}> 
-//               <View style={styles.loginButtonContent}>
-//                 <Text style={styles.loginButtonText}>Edit Profile</Text>
-//               </View>
-//             </TouchableOpacity>
-//           </View>
-//         </View>
-//       </ScrollView>
-//       <BottomTab />
-//     </View>
-//   );
-// };
-
-// export default PersonalDetails;
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//   },
-//   outerContainer: {
-//     backgroundColor: AppColors.offwhite,
-//     alignItems: 'center',
-//   },
-//   innerContainer: {
-//     width: '91%',
-//     backgroundColor: AppColors.shineblue,
-//     borderRadius: 13,
-//     alignItems: 'center',
-//     marginTop: 10,
-//   },
-//   heading: {
-//     marginTop: 20,
-//   },
-//   headingtext: {
-//     fontSize: 16,
-//     fontWeight: '600',
-//     color: AppColors.white,
-//   },
-//   inputContainer: {
-//     marginTop: 10,
-//     marginHorizontal: 10,
-//     justifyContent: 'center',
-//     width: '100%',
-//     paddingHorizontal: 10,
-//   },
-//   label: {
-//     color: AppColors.white,
-//     fontWeight: '500',
-//     fontSize: 10,
-//     marginBottom: 5,
-//   },
-//   inputWrapper: {
-//     backgroundColor: AppColors.white,
-//     borderRadius: 20,
-//     borderWidth: 1,
-//     borderColor: AppColors.Line,
-//   },
-//   input: {
-//     height: 35,
-//     paddingHorizontal: 15,
-//     paddingVertical: 8,
-//     backgroundColor: AppColors.white,
-//     borderRadius: 20,
-//   },
-//   phoneInputWrapper: {
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     backgroundColor: AppColors.white,
-//     borderRadius: 20,
-//     borderWidth: 1,
-//     borderColor: AppColors.Line,
-//     height: 35,
-//     paddingHorizontal: 10,
-//   },
-//   dateInputWrapper: {
-//     backgroundColor: AppColors.white,
-//     borderRadius: 20,
-//     height: 35,
-//     justifyContent: 'center',
-//     paddingHorizontal: 15,
-//     borderWidth: 1,
-//     borderColor: AppColors.Line,
-//   },
-//   genderContainer: {
-//     marginTop: 15,
-//     alignItems: 'center',
-//   },
-//   text: {
-//     color: AppColors.white,
-//     fontSize: 10,
-//   },
-//   row: {
-//     flexDirection: 'row',
-//     alignItems: 'center',
-//     marginTop: 8,
-//   },
-  // switchContainer: {
-  //   width: 50,
-  //   height: 20,
-  //   borderRadius: 100,
-  //   justifyContent: 'center',
-  //   paddingHorizontal: 3,
-  //   marginHorizontal: 10,
-  // },
-  // circle: {
-  //   width: 20,
-  //   height: 20,
-  //   borderRadius: 10,
-  // },
-//   image: {
-//     width: 17,
-//     height: 20,
-//     resizeMode: 'contain',
-//   },
-//   countryText: {
-//     color: AppColors.gray,
-//   },
-//   loginButton: {
-//     width: '100%',
-//     height: 45,
-//     marginVertical: 30,
-//     alignItems: 'center',
-//   },
-//   loginButtonContent: {
-//     backgroundColor: AppColors.brown,
-//     borderRadius: 15,
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     height: 40,
-//     width: '70%',
-//   },
-//   loginButtonText: {
-//     color: AppColors.white,
-//   },
-// }); */}
 import { StyleSheet, Text, TextInput, View, Image,TouchableOpacity, ScrollView } from 'react-native'
 import React, { useState } from 'react'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
@@ -726,20 +421,18 @@ import BottomTab from '../../../Components/BottomTab'
 import BackButton from '../../../Components/BackButton'
 
 const PersonalDetails = ({navigation}) => {
-  const [countryCode, setCountryCode] = useState('IN')
-  const [country, setCountry] = useState(null)
+  const [countryCode, setCountryCode] = useState('AE')
+  const [country, setCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [countryIsVisible, setCountryIsVisible] = useState(false)
+console.log(country)
+  
 
-  // const [phoneNumber, setPhoneNumber] = useState('');
-  // const [alternatePhoneNumber, setAlternatePhoneNumber] = useState('');
-
-
-  const [alternateNumber, setAlternateNumber] = useState('IN')
-  const [number, setNumber] = useState(null)
+  const [alternateNumber, setAlternateNumber] = useState('AE')
+  const [number, setNumber] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [numberIsVisible, setNumberIsVisible] = useState(false)
 
-  const [alternateCountryCode, setAlternateCountryCode] = useState('IN')
-  const [alternateCountry, setAlternateCountry] = useState(null)
+  const [alternateCountryCode, setAlternateCountryCode] = useState('AE')
+  const [alternateCountry, setAlternateCountry] = useState( {"callingCode": ["971"], "cca2": "AE", "currency": ["AED"], "flag": "flag-ae", "name": "United Arab Emirates", "region": "Asia", "subregion": "Western Asia"})
   const [alternateCountryIsVisible, setAlternateCountryIsVisible] = useState(false)
   
   
@@ -764,7 +457,7 @@ const PersonalDetails = ({navigation}) => {
 
             <ScrollView>
             <View style={[styles.outerContainer,{paddingBottom:100}]}>
-      {/* <View style={styles.outerContainer}> */}
+             {/* <View style={styles.outerContainer}> */}
         <View style={styles.innerContainer}>
           <View style={styles.heading}>
             <Text style={styles.headingtext}>Personal Details</Text>
@@ -778,7 +471,7 @@ const PersonalDetails = ({navigation}) => {
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
               <TextInput
                 style={styles.input}
-                placeholder='First Name'
+                placeholder='Enter Your First Name'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -791,8 +484,9 @@ const PersonalDetails = ({navigation}) => {
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
                 style={styles.input}
-                placeholder='Last Name'
+                placeholder='Enter Your Last Name'
                 placeholderTextColor={AppColors.gray}
+                
               />
             </View>
           </View>
@@ -802,7 +496,9 @@ const PersonalDetails = ({navigation}) => {
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
             </View>
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
-              <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
+              {/* <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}> */}
+              <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:'white',marginLeft
+                :20,borderRadius:20}}>
               <CountryPicker
         {...{
           countryCode:alternateCountryCode,
@@ -827,26 +523,31 @@ const PersonalDetails = ({navigation}) => {
         onClose={()=>{setAlternateCountryIsVisible(false)}}
         visible={alternateCountryIsVisible}
       />
-        
-        <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'91'}</Text>
-
+               <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
+<View style={{marginRight:10}}>
+        <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'917'}</Text>
+        </View>
      
               </View>
               <TextInput
                 style={styles.input}
-                placeholder='Phone no.'
+                placeholder='Enter Your Phone No.'
                 placeholderTextColor={AppColors.gray}
+                keyboardType="phone-pad"
               />
             </View>
           </View>
           
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-            <View style={{ margin: 5 }}>
+            <View style={{ margin:5}}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
-              <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
+            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line}}>
+             
+              <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:AppColors.white,marginLeft
+                :20,borderRadius:20}}>
+
               <CountryPicker
         {...{
           countryCode:alternateNumber,
@@ -865,19 +566,25 @@ const PersonalDetails = ({navigation}) => {
         onClose={()=>{setNumberIsVisible(false)}}
         visible={numberIsVisible}
       />
-        
-        <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'91'}</Text>
-              </View>
-              <TextInput
+       <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
+       <View style={{marginRight:10}}>
+
+        <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text>
+        </View>
+        </View>    
+         <TextInput
                 style={styles.input}
-                placeholder='Phone no.'
+                placeholder='Alternate Phone no.'
                 placeholderTextColor={AppColors.gray}
+                 keyboardType="phone-pad"
+                
               />
             </View>
           </View>
+          
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-            <View style={{ margin: 5 }}>
+            <View style={{ margin:5 }}>
               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
             </View>
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,height: 35,
@@ -918,7 +625,7 @@ const PersonalDetails = ({navigation}) => {
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line }}>
               <TextInput
                 style={styles.input}
-                placeholder='Email ID'
+                placeholder='Enter Your Email ID'
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -933,18 +640,18 @@ const PersonalDetails = ({navigation}) => {
                   source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
                   style={styles.image}
                 />
-                <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
+                {/* <TouchableOpacity onPress={toggleSwitch} style={[styles.switchContainer, { backgroundColor: isEnabled ? AppColors.pink : AppColors.faintblue }]}>
                   <View style={[styles.circle, { alignSelf: isEnabled ? 'flex-end' : 'flex-start', backgroundColor: AppColors.white }]} />
                 </TouchableOpacity>
                 <Image
                   source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
                   style={styles.image}
-                />
+                /> */}
         {/* <Image
           source={isEnabled ? AppImage.maleinactive : AppImage.maleactive}
           style={styles.image}
         /> */}
-        {/* <Switch
+        <Switch
           value={isEnabled}
           onValueChange={toggleSwitch}
           disabled={false}
@@ -960,14 +667,14 @@ const PersonalDetails = ({navigation}) => {
          
           circleActiveColor={AppColors.white}
           circleInActiveColor={AppColors.white}
-        /> */}
+        />
         {/* <View style={{width:50,height:20,backgroundColor:AppColors.faintblue,borderRadius:100}}>
          <View style={{width:20,height:20,backgroundColor:AppColors.pink,borderRadius:20}}></View> 
-        </View>
+        </View> */}
         <Image
           source={isEnabled ? AppImage.femaleactive : AppImage.femaleinactive}
           style={styles.Image}
-        /> */}
+        />
       </View>
 </View>
 </View>
@@ -1018,7 +725,7 @@ const PersonalDetails = ({navigation}) => {
 </View>
 
 </View></ScrollView>
-{/* <BottomTab/> */}
+<BottomTab/>
 </View>
   );
 }
@@ -1047,6 +754,7 @@ const styles = StyleSheet.create({
     paddingVertical:8,
     backgroundColor: AppColors.white,
     borderRadius: 20,
+  
     
     
     
