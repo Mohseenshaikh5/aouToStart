@@ -1,100 +1,102 @@
-
-import { FlatList, Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Dimensions,
+  FlatList,
+  Image,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React from 'react';
-import { useNavigation } from '@react-navigation/native'; // Import useNavigation hook
+import {useNavigation} from '@react-navigation/native'; // Import useNavigation hook
 import AppImage from '../../../Constant/AppImage';
 import AppColors from '../../../Constant/AppColors';
-import MapView, { Marker } from 'react-native-maps';
+import MapView, {Marker} from 'react-native-maps';
 import BottomTab from '../../../Components/BottomTab';
+const { width, height } = Dimensions.get('window');  //    const navigation = useNavigation(); // Get the navigation object
 
 const Location = () => {
-  const navigation =useNavigation()
-//    const navigation = useNavigation(); // Get the navigation object
-const Gmap=[
-  {
-  title:'Dubai International Airport - Terminal 1 Arrival',
-  discription:'Dubai Airport Arrival, Dubai, United Arab Emirates',
-  day:'Sunday to Saturday',
-  time:'Open 24/7'
-},
-{
-  title:'Dubai International Airport - Terminal 1 Arrival',
-  discription:'Dubai Airport Arrival, Dubai, United Arab Emirates',
-  day:'Sunday to Saturday',
-  time:'Open 24/7'
-}
-]
+  const navigation = useNavigation();
+  const Gmap = [
+    {
+      title: 'Dubai International Airport - Terminal 1 Arrival',
+      discription: 'Dubai Airport Arrival, Dubai, United Arab Emirates',
+      day: 'Sunday to Saturday',
+      time: 'Open 24/7',
+    },
+    {
+      title: 'Dubai International Airport - Terminal 1 Arrival',
+      discription: 'Dubai Airport Arrival, Dubai, United Arab Emirates',
+      day: 'Sunday to Saturday',
+      time: 'Open 24/7',
+    },
+  ];
   return (
     <View style={styles.Container}>
       <View style={styles.row}>
-        <TouchableOpacity onPress={()=>{navigation.goBack()}}>
-        <Image
-          source={AppImage.back}
-          style={styles.arrow}
-        />
+        <TouchableOpacity
+          onPress={() => {
+            navigation.goBack();
+          }}>
+          <Image source={AppImage.back} style={styles.arrow} />
         </TouchableOpacity>
         <View style={styles.searchContainer}>
-          <TextInput
-            style={styles.searchInput}
-            placeholder="Search Location"
-          />
-          <Image
-            source={AppImage.searchbar}  
-            style={styles.searchIcon}
-          />
+          <TextInput style={styles.searchInput} placeholder="Search Location" />
+          <Image source={AppImage.searchbar} style={styles.searchIcon} />
         </View>
       </View>
       <FlatList
-      data={Gmap}
-      renderItem={({item})=>{
-        return(
-          <TouchableOpacity
-          style={styles.mapContainer}
-          onPress={() => navigation.navigate('LocationDetailsScreen')}
-        >
-          <View style={styles.textContainer}>
-            <Text style={styles.heading}>{item?.title}</Text>
-            
-            {/* <Image 
+        data={Gmap}
+        renderItem={({item}) => {
+          return (
+            <TouchableOpacity
+              style={styles.mapContainer}
+              onPress={() => navigation.navigate('LocationDetailsScreen')}>
+              <View style={styles.textContainer}>
+                <Text style={styles.heading}>{item?.title}</Text>
+
+                {/* <Image 
               source={AppImage.Basemap}
               style={styles.Basemap}
             /> */}
-            <View        style={styles.Basemap}>
-            <MapView
-       style={{height:'100%',width:'100%'}}
-    initialRegion={{
-      latitude: 25.249167,
-      longitude:  55.352095,
-      latitudeDelta: 0.00100,
-      longitudeDelta: 0.0421,
-    }}
-  >
-     <Marker
-      key={1}
-      coordinate={{
-        latitude: 25.249167,
-        longitude:  55.352095,
-        latitudeDelta: 0.00100,
-        longitudeDelta: 0.0421,
-      }}
-      title={"Autostrad Rent A Car"}
-      description={'Autostrad Rent A Car, Dubai International Airport - Terminal 1 Arrival'}
-    />
-  </MapView>
-            </View>
-            
-            <View style={styles.textContainer}>
-              <Text style={styles.text}>{item?.discription}</Text>
-            </View>
-            <View style={styles.textContainer}>
-              <Text style={styles.daytext}>
-              {item?.day}:<Text style={styles.span}> {item?.time}</Text>
-              </Text>
-            </View>
-          </View>
-        </TouchableOpacity>
-        )
-      }}
+                <View style={styles.Basemap}>
+                  <MapView
+                    style={{height: '100%', width: '100%'}}
+                    initialRegion={{
+                      latitude: 25.249167,
+                      longitude: 55.352095,
+                      latitudeDelta: 0.001,
+                      longitudeDelta: 0.0421,
+                    }}>
+                    <Marker
+                      key={1}
+                      coordinate={{
+                        latitude: 25.249167,
+                        longitude: 55.352095,
+                        latitudeDelta: 0.001,
+                        longitudeDelta: 0.0421,
+                      }}
+                      title={'Autostrad Rent A Car'}
+                      description={
+                        'Autostrad Rent A Car, Dubai International Airport - Terminal 1 Arrival'
+                      }
+                    />
+                  </MapView>
+                </View>
+
+                <View style={styles.textContainer}>
+                  <Text style={styles.text}>{item?.discription}</Text>
+                </View>
+                <View style={styles.textContainer}>
+                  <Text style={styles.daytext}>
+                    {item?.day}:<Text style={styles.span}> {item?.time}</Text>
+                  </Text>
+                </View>
+              </View>
+            </TouchableOpacity>
+          );
+        }}
       />
       {/* <TouchableOpacity
         style={styles.mapContainer}
@@ -137,13 +139,15 @@ const styles = StyleSheet.create({
   Container: {
     flex: 1,
     marginTop: 10,
-    backgroundColor:AppColors.offwhite
+    backgroundColor: AppColors.offwhite,
+    // backgroundColor: 'red',
     // padding: 10,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent:"space-between",marginHorizontal:20
+    justifyContent: 'space-between',
+    marginHorizontal: 20,
   },
   arrow: {
     width: 17,
@@ -175,11 +179,11 @@ const styles = StyleSheet.create({
     color: AppColors.Tab,
   },
   Basemap: {
-    width: 311,
+    width: width *0.8,
     height: 156,
     borderRadius: 6,
     marginTop: 8,
-    overflow:'hidden'
+    overflow: 'hidden',
   },
   text: {
     fontWeight: '600',
@@ -197,7 +201,7 @@ const styles = StyleSheet.create({
     color: AppColors.Tab,
   },
   mapContainer: {
-    width: 335,
+    // width: 335,
     // height: 280,
     backgroundColor: AppColors.FullWhite,
     alignSelf: 'center',
@@ -206,6 +210,11 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     padding: 10,
     marginTop: 10,
+   
+    alignItems:"center",
+    justifyContent:"center",
+width:"90%"
+    // marginHorizontal:20
   },
   textContainer: {
     marginTop: 8,
