@@ -74,6 +74,7 @@ const navigation =useNavigation()
   );
 };
 
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -101,10 +102,10 @@ const styles = StyleSheet.create({
 
   headerText: {
     fontSize: 14,
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.RubikMedium,
     textAlign: 'center',
     marginVertical: 5,
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   tabContainer: {
     flexDirection: 'row',
@@ -158,9 +159,9 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     marginBottom: 5,
-    backgroundColor:AppColors.Blue,
-    borderWidth: 1,
-    borderRadius: 12,
+    // backgroundColor:AppColors.Blue,
+    // borderWidth: 1,
+    // borderRadius: 12,
     paddingHorizontal: 20,
     paddingVertical:30,
     marginTop:20
@@ -168,7 +169,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 10,
-    color: AppColors.white,
+    color: AppColors.blue,
     fontFamily: AppFonts.RubikRegular,
     paddingLeft: 3,
   },
@@ -214,7 +215,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   button: {
-    backgroundColor: "#75DFF7",
+    backgroundColor: "#349FD8",
     paddingVertical: 8,
     borderRadius: 25,
     alignItems: 'center',
@@ -224,7 +225,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   buttonText: {
-    color: '#01172C',
+    color: AppColors.white,
     fontSize: 12,
     fontFamily: AppFonts.RubikSemiBold,
   },

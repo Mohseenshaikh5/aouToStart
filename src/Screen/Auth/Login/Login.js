@@ -87,7 +87,7 @@ const Login = ({navigation}) => {
           </View>
 
           <View style={{marginLeft: 17}}>
-            <Text style={styles.AuthButtonText}>Sign in with Facebook</Text>
+            <Text style={[styles.AuthButtonText,{color:"#1F366C"}]}>Sign in with Facebook</Text>
           </View>
         </View>
         <View style={styles.GoogleContainer}>
@@ -174,7 +174,8 @@ const styles = StyleSheet.create({
     //  marginVertical: 15,
     marginTop: 5,
     width: '100%',
-    backgroundColor: AppColors.sign_in_with_facebook,
+    // backgroundColor: AppColors.sign_in_with_facebook,
+    backgroundColor:AppColors.white,
     borderRadius: 20,
 
     

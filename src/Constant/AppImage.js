@@ -10,7 +10,7 @@ export default AppImages = {
   eyeon: require('../assest/Images/eyeon.png'),
   Apple: require('../assest/Images/Apple.png'),
   Google: require('../assest/Images/Google.png'),
-  Facebook: require('../assest/Images/Facebook.png'),
+  Facebook: require('../assest/Images/facebooknew.png'),
   Burger: require('../assest/Images/Burger.png'),
   Language: require('../assest/Images/Language.png'),
   Home: require('../assest/Images/Home.png'),

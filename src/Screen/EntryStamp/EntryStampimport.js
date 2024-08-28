@@ -58,15 +58,15 @@ export default ({navigation}) => {
           <View style={styles.inputContainer}>
             <Text style={styles.headerText}>EntryStamp</Text>
 
-            <TouchableOpacity style={styles.button}>
+            {/* <TouchableOpacity style={styles.button}>
               <Text style={styles.buttonText}> {imageName}</Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
 
          
             
 
-            <TouchableOpacity style={[styles.button,{backgroundColor:AppColors.lightblue, alignItems:"center",}]}>
-              <Text style={styles.buttonText}>View Document</Text>
+            <TouchableOpacity style={[styles.button,{backgroundColor:AppColors.lightblue, alignItems:"center",borderWidth:0}]}>
+              <Text style={[styles.buttonText,{color:AppColors.white}]}>View Document</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -102,10 +102,10 @@ const styles = StyleSheet.create({
 
   headerText: {
     fontSize: 14,
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.RubikMedium,
     textAlign: 'center',
     marginVertical: 5,
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   tabContainer: {
     flexDirection: 'row',
@@ -159,9 +159,8 @@ const styles = StyleSheet.create({
   },
   inputContainer: {
     marginBottom: 5,
-    backgroundColor:AppColors.Blue,
-    borderWidth: 1,
-    borderRadius: 12,
+    // backgroundColor:AppColors.Blue,
+   
     paddingHorizontal: 20,
     paddingVertical:30,
     marginTop:20
@@ -169,8 +168,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 10,
-    color: AppColors.white,
-    fontFamily: AppFonts.RubikRegular,
+    color: AppColors.blue,
+    fontFamily: AppFonts.RubikMedium,
     paddingLeft: 3,
   },
   input: {
@@ -215,21 +214,21 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   button: {
-    backgroundColor: AppColors.white,
+    
     paddingVertical: 8,
     borderRadius: 25,
     paddingLeft:10,
     flex:1,
-   
-   
+   borderColor:AppColors.blue,
+   borderWidth:1,
    
     marginTop: 5,
     marginBottom: 10,
   },
   buttonText: {
-    color: '#000000',
+    color: AppColors.Tab,
     fontSize: 12,
-    fontFamily: AppFonts.RubikSemiBold,
+    fontFamily: AppFonts.RubikRegular,
   },
   iconn: {
     width: 200,
