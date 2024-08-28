@@ -19,75 +19,77 @@ const BillingAddress = ({navigation}) => {
 
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>House Number/Building Number*</Text>
+              <Text style={styles.subheading}>House Number/Building Number*</Text>
+
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
-              <TextInput
-                style={styles.input}
-                placeholder='House Number/Building Number'
+               <TextInput
+                   style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
+                   placeholder='House Number/Building Number'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Street Name/Area</Text>
+              <Text style={styles.subheading}>Street Name/Area</Text>
+
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
               <TextInput
-                style={styles.input}
-                placeholder='Street Name/Area'
+                   style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
+                   placeholder='Street Name/Area'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
+            
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10}}>
+
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Country*</Text>
+              <Text style={styles.subheading}>Country*</Text>
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+            {/* <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue }}> */}
+            
+
               <TextInput
-                style={styles.input}
+                 style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
                 placeholder='Country'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
+            
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>State*</Text>
+            <Text style={styles.subheading}>State*</Text>
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+            {/* <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}> */}
               <TextInput
-                style={styles.input}
-                placeholder='State'
+                   style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
+                   placeholder='State'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Town/City</Text>
+            <Text style={styles.subheading}>Town/City</Text>
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+            {/* <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}> */}
               <TextInput
-                style={styles.input}
-                placeholder='Town/City'
+                   style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
+                   placeholder='Town/City'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Zip/Postal code</Text>
+            <Text style={styles.subheading}>Zip/Postal code</Text>
             </View>
-            <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+            {/* <View style={{ width: '100%', backgroundColor: AppColors.white, borderRadius: 20 }}> */}
               <TextInput
-                style={styles.input}
-                placeholder='Zip/Postal code'
+                   style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
+                   placeholder='Zip/Postal code'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
           </View>
           <TouchableOpacity style={styles.loginButton} onPress={() => navigation.navigate('EditBilling')}> 
             <View style={styles.loginButtonContent}>
@@ -110,17 +112,18 @@ export default BillingAddress
 const styles = StyleSheet.create({
     container: {
         flex: 1,
+        backgroundColor: AppColors.offwhite,
       },
       outerContainer: {
-        backgroundColor: AppColors.offwhite,
+        //  backgroundColor: AppColors.offwhite,
         // justifyContent: 'center',
          alignItems: 'center',
       },
        innerContainer: {
         // height: '84%',
         width: '91%',
-        backgroundColor: AppColors.shineblue,
-        borderRadius: 20,
+        // backgroundColor: AppColors.shineblue,
+        // borderRadius: 20,
         alignItems: 'center',
         marginTop:10
       },
@@ -133,7 +136,7 @@ const styles = StyleSheet.create({
       headingtext: {
         fontSize: 16,
         fontWeight: '600',
-        color: AppColors.white,
+        color: AppColors.blue,
       },
       heading: {
         marginTop: 20
@@ -148,12 +151,25 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         height: 30,
         borderRadius: 20,
-        backgroundColor: AppColors.golden,
+        backgroundColor: AppColors.lightblue,
         width: 162,
       },
       loginButtonText: {
-        color: AppColors.Loginblack,
+        color: AppColors.white,
         fontSize: 12,
         fontWeight: '600',
       },
+      subheading:{
+        color: AppColors.blue,
+         fontWeight: '500', 
+         fontSize: 10 
+
+      },
+      // inputContainer:{
+      //   width: '100%',
+      //    backgroundColor: AppColors.white,
+      //     borderRadius: 20,
+      //     borderWidth:1,
+      //     borderColor:AppColors.blue
+      // }
 })

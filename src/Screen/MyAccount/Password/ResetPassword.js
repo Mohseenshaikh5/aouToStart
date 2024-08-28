@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '91%',
-    backgroundColor: AppColors.shineblue,
+    // backgroundColor: AppColors.shineblue,
     borderRadius: 20,
     alignItems: 'center',
     paddingVertical: 20,
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
   headingText: {
     fontSize: 16,
     fontWeight: '600',
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   inputGroup: {
     //  marginTop: 10,
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
     marginVertical: 7,
   },
   label: {
-    color: AppColors.white,
+    color: AppColors.blue,
     fontWeight: '500',
     fontSize: 10,
   },
@@ -157,6 +157,9 @@ const styles = StyleSheet.create({
     height: 35,
     padding: 9,
     borderRadius: 20,
+    borderColor:AppColors.blue,
+    borderWidth:1
+
   },
   buttonRow: {
     flexDirection: 'row',
@@ -172,17 +175,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.blue,
   },
   cancelButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.white,
+    backgroundColor: AppColors.lightblue,
   },
   loginButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 12,
     fontWeight: '600',
   },

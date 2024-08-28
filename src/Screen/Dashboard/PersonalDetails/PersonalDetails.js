@@ -1,3 +1,4 @@
+
 // import { StyleSheet, Text, TextInput, View, Image,TouchableOpacity, ScrollView } from 'react-native'
 // import React, { useState } from 'react'
 // import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
@@ -55,9 +56,9 @@
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 //             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}>
 //               <TextInput
 //                 style={styles.input}
 //                 placeholder='Enter Your First Name'
@@ -68,9 +69,9 @@
 
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 //             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.shineblue, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue }}>
 //               <TextInput
 //                 style={styles.input}
 //                 placeholder='Enter Your Last Name'
@@ -82,10 +83,12 @@
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 //             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
-//               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.blue }}>
+//               {/* <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}> */}
+//               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:'white',marginLeft
+//                 :20,borderRadius:20}}>
 //               <CountryPicker
 //         {...{
 //           countryCode:alternateCountryCode,
@@ -110,14 +113,15 @@
 //         onClose={()=>{setAlternateCountryIsVisible(false)}}
 //         visible={alternateCountryIsVisible}
 //       />
-        
+//                <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
+// <View style={{marginRight:10}}>
 //         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'917'}</Text>
-
+//         </View>
      
 //               </View>
 //               <TextInput
 //                 style={styles.input}
-//                 placeholder='Enter Your Phone no.'
+//                 placeholder='Enter Your Phone No.'
 //                 placeholderTextColor={AppColors.gray}
 //                 keyboardType="phone-pad"
 //               />
@@ -126,12 +130,13 @@
           
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-//             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
+//             <View style={{ margin:5}}>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.blue}}>
              
-//               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
+//               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:AppColors.white,marginLeft
+//                 :20,borderRadius:20}}>
 
 //               <CountryPicker
 //         {...{
@@ -151,11 +156,13 @@
 //         onClose={()=>{setNumberIsVisible(false)}}
 //         visible={numberIsVisible}
 //       />
-//                       {/* <View style={{height:10,backgroundColor:'yellow',borderWidth:1}}></View> */}
+//        <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
+//        <View style={{marginRight:10}}>
 
-//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text></View>
-              
-//               <TextInput
+//         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text>
+//         </View>
+//         </View>    
+//          <TextInput
 //                 style={styles.input}
 //                 placeholder='Alternate Phone no.'
 //                 placeholderTextColor={AppColors.gray}
@@ -167,14 +174,14 @@
           
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-//             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
+//             <View style={{ margin:5 }}>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
 //             </View>
 //             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,height: 35,
 //              padding:8,
 //               paddingLeft:15,
 //              backgroundColor: AppColors.white,
-//              borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
+//              borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}>
 //           <TouchableOpacity onPress={() => setOpen(true)} style={styles.datePicker}>
 //                 {/* <Text>{date.toDateString()}</Text> */}
 //                 <Text>{formatDate(date)}</Text>
@@ -203,9 +210,11 @@
 //           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 //             <View style={{ margin: 5 }}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line }}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue
+
+//             }}>
 //               <TextInput
 //                 style={styles.input}
 //                 placeholder='Enter Your Email ID'
@@ -244,9 +253,9 @@
 //           switchWidthMultiplier={2} 
 //           circleBorderWidth={3}
 //           backgroundActive={AppColors.pink}
-//           backgroundInactive={AppColors.faintblue}
+//           backgroundInactive={AppColors.lightblue}
 //           circleBorderActiveColor={AppColors.pink}
-//           circleBorderInactiveColor={AppColors.faintblue}
+//           circleBorderInactiveColor={AppColors.lightblue}
          
 //           circleActiveColor={AppColors.white}
 //           circleInActiveColor={AppColors.white}
@@ -266,9 +275,9 @@
 //            <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
 //             <View style={{ margin:5}}>
-//               <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
+//               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
 //             </View>
-//             <View style={{ width:'100%', backgroundColor: AppColors.faintblue, borderRadius: 20,flexDirection:'row',justifyContent:'center',alignItems:'center' }}>
+//             <View style={{ width:'100%', backgroundColor: AppColors.lightblue, borderRadius: 20,flexDirection:'row',justifyContent:'center',alignItems:'center' }}>
 //               <View style={{height:35,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
               
 //               <CountryPicker
@@ -325,7 +334,7 @@
 //    innerContainer: {
 //     // height: '92%',
 //     width: '91%',
-//     backgroundColor: AppColors.shineblue,
+//     backgroundColor: AppColors.white,
 //     borderRadius: 13,
 //     alignItems: 'center',
 //     marginTop:10
@@ -337,6 +346,7 @@
 //     paddingVertical:8,
 //     backgroundColor: AppColors.white,
 //     borderRadius: 20,
+  
     
     
     
@@ -344,7 +354,7 @@
 //   headingtext: {
 //     fontSize: 16,
 //     fontWeight: '600',
-//     color: AppColors.white,
+//     color: AppColors.shineblue,
 //   },
 //   heading: {
 //     marginTop: 20
@@ -387,7 +397,7 @@
 //   text:{
 //     fontWeight:'500',
 //     fontSize:12,
-//     color:AppColors.white,
+//     color:AppColors.shineblue,
     
 //   },
 //   loginButton: {
@@ -400,11 +410,11 @@
 //     alignItems: 'center',
 //     height: 30,
 //     borderRadius: 20,
-//     backgroundColor: AppColors.golden,
+//     backgroundColor: AppColors.blue,
 //     width: 162,
 //   },
 //   loginButtonText: {
-//     color: AppColors.Loginblack,
+//     color: AppColors.white,
 //     fontSize: 12,
 //     fontWeight: '600',
 //   },
@@ -466,38 +476,37 @@ console.log(country)
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
+            {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}> */}
               <TextInput
-                style={styles.input}
+                style={[styles.input,{height:35,borderColor:AppColors.blue,borderWidth:1}]}
                 placeholder='Enter Your First Name'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
+            {/* </View> */}
           </View>
 
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20 }}>
+            {/* <View style={{ width:'100%', backgroundColor: AppColors.shineblue, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue }}> */}
               <TextInput
-                style={styles.input}
+                style={[styles.input,{height:35,borderColor:AppColors.blue,borderWidth:1}]}
                 placeholder='Enter Your Last Name'
                 placeholderTextColor={AppColors.gray}
                 
               />
-            </View>
+            {/* </View> */}
           </View>
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line }}>
-              {/* <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center'}}> */}
-              <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:'white',marginLeft
+            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.blue }}>
+              <View style={{height:32,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:'white',marginLeft
                 :20,borderRadius:20}}>
               <CountryPicker
         {...{
@@ -523,7 +532,7 @@ console.log(country)
         onClose={()=>{setAlternateCountryIsVisible(false)}}
         visible={alternateCountryIsVisible}
       />
-               <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
+               <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
 <View style={{marginRight:10}}>
         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'917'}</Text>
         </View>
@@ -531,6 +540,8 @@ console.log(country)
               </View>
               <TextInput
                 style={styles.input}
+                // style={[styles.input,{height:32,borderColor:AppColors.blue,borderWidth:1}]}
+
                 placeholder='Enter Your Phone No.'
                 placeholderTextColor={AppColors.gray}
                 keyboardType="phone-pad"
@@ -541,9 +552,9 @@ console.log(country)
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.Line}}>
+            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,flexDirection:'row',borderWidth:1,borderColor:AppColors.blue}}>
              
               <View style={{height:35,width:80,flexDirection:'row',justifyContent:'center',alignItems:'center',backgroundColor:AppColors.white,marginLeft
                 :20,borderRadius:20}}>
@@ -566,7 +577,7 @@ console.log(country)
         onClose={()=>{setNumberIsVisible(false)}}
         visible={numberIsVisible}
       />
-       <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
+       <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
        <View style={{marginRight:10}}>
 
         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text>
@@ -584,14 +595,14 @@ console.log(country)
           
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-            <View style={{ margin:5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
+            <View style={{ margin:5}}>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
             </View>
             <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,height: 35,
              padding:8,
               paddingLeft:15,
              backgroundColor: AppColors.white,
-             borderRadius: 20,borderWidth:1,borderColor:AppColors.Line}}>
+             borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}>
           <TouchableOpacity onPress={() => setOpen(true)} style={styles.datePicker}>
                 {/* <Text>{date.toDateString()}</Text> */}
                 <Text>{formatDate(date)}</Text>
@@ -620,15 +631,19 @@ console.log(country)
           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.Line }}>
+            {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue
+
+            }}> */}
               <TextInput
-                style={styles.input}
+                // style={styles.input}
+                style={[styles.input,{height:35,borderColor:AppColors.blue,borderWidth:1}]}
+
                 placeholder='Enter Your Email ID'
                 placeholderTextColor={AppColors.gray}
               />
-            </View>
+            {/* </View> */}
          
      <View style={{flexDirection:'row',top:15,justifyContent:'space-between'}}>      
    <View style={{marginLeft:5}}>
@@ -661,9 +676,9 @@ console.log(country)
           switchWidthMultiplier={2} 
           circleBorderWidth={3}
           backgroundActive={AppColors.pink}
-          backgroundInactive={AppColors.faintblue}
+          backgroundInactive={AppColors.lightblue}
           circleBorderActiveColor={AppColors.pink}
-          circleBorderInactiveColor={AppColors.faintblue}
+          circleBorderInactiveColor={AppColors.lightblue}
          
           circleActiveColor={AppColors.white}
           circleInActiveColor={AppColors.white}
@@ -683,9 +698,9 @@ console.log(country)
            <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
+              <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
             </View>
-            <View style={{ width:'100%', backgroundColor: AppColors.faintblue, borderRadius: 20,flexDirection:'row',justifyContent:'center',alignItems:'center' }}>
+            <View style={{ width:'100%', backgroundColor: AppColors.lightblue, borderRadius: 20,flexDirection:'row',justifyContent:'center',alignItems:'center' }}>
               <View style={{height:35,flexDirection:'row',justifyContent:'center',alignItems:'center'}}>
               
               <CountryPicker
@@ -742,7 +757,7 @@ const styles = StyleSheet.create({
    innerContainer: {
     // height: '92%',
     width: '91%',
-    backgroundColor: AppColors.shineblue,
+    backgroundColor: AppColors.white,
     borderRadius: 13,
     alignItems: 'center',
     marginTop:10
@@ -762,7 +777,7 @@ const styles = StyleSheet.create({
   headingtext: {
     fontSize: 16,
     fontWeight: '600',
-    color: AppColors.white,
+    color: AppColors.shineblue,
   },
   heading: {
     marginTop: 20
@@ -805,7 +820,7 @@ const styles = StyleSheet.create({
   text:{
     fontWeight:'500',
     fontSize:12,
-    color:AppColors.white,
+    color:AppColors.shineblue,
     
   },
   loginButton: {
@@ -818,11 +833,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.blue,
     width: 162,
   },
   loginButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 12,
     fontWeight: '600',
   },

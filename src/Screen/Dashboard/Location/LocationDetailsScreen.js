@@ -53,14 +53,18 @@ const LocationDetailsScreen = ({navigation}) => {
           <View style={{marginTop:9}}>
             <Text style={styles.text}>Address</Text>
           </View>
-          <View style={{marginTop:5,flexDirection:'row'}}>
+          <View style={{marginTop:5,flexDirection:'row',justifyContent:'space-between'}}>
+            <View style={{width:'90%'}}>
             <Text style={styles.locationtext}>
-            Dubai Airport Terminal 2 Arrivals - Dubai - 
+            Dubai Airport Terminal 2 Arrivals-Dubai - 
             United Arab Emirates</Text>
+            </View>
+            <View>
             <Image
             source={AppImage.maplocation}
             style={styles.maplocation}
             />
+            </View>
          </View>
          <View style={{height:0.48,width:244,backgroundColor:AppColors.Line,marginTop:10,alignSelf:'center'}}>
           </View>
@@ -71,11 +75,12 @@ const LocationDetailsScreen = ({navigation}) => {
             <Text style={styles.locationtext}>
             dxbairport.T2@autostrad.com
             </Text>
-            
+            <View>
             <Image
             source={AppImage.emailicon}
             style={styles.message}
             />
+            </View>
          </View>
          <View style={{height:0.48,width:244,backgroundColor:AppColors.Line,marginTop:15,alignSelf:'center'}}>
           </View>
@@ -86,11 +91,14 @@ const LocationDetailsScreen = ({navigation}) => {
             <Text style={styles.locationtext}>
             +971 566821494
             </Text>
+            <View>
             <Image
             source={AppImage.call}
             style={styles.call}
             />
+            </View>
          </View>
+
          <View style={styles.days}>
                 <Text style={styles.daytext}>Opens - Sunday to Saturday :  24/7</Text>
             </View>
@@ -98,8 +106,7 @@ const LocationDetailsScreen = ({navigation}) => {
           
          </View>
         </View>
-         {/* <BottomTab
-      /> */}
+         <BottomTab/>
         </View> 
         
   );
@@ -196,7 +203,8 @@ const styles = StyleSheet.create({
   message:{
     width:24,
     height:14,
-    resizeMode:'contain'
+    resizeMode:'contain',
+   
   },
   call:{
     width:24,

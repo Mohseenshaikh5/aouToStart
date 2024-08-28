@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '91%',
-    backgroundColor: AppColors.shineblue,
+    backgroundColor: AppColors.white,
     borderRadius: 13,
     alignItems: 'center',
     paddingVertical: 20,
@@ -78,12 +78,14 @@ const styles = StyleSheet.create({
   inputField: {
     width: '100%',
     paddingHorizontal: 20,
+    
+   
     // marginTop: 12,
   },
   headingText: {
     fontSize: 16,
     fontWeight: '600',
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   heading: {
     // marginBottom: 20,
@@ -92,6 +94,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
+   
     // marginTop: 10,
   },
   passwordInput: {
@@ -102,6 +105,8 @@ const styles = StyleSheet.create({
     borderColor: AppColors.grey,
     height: 35, 
     paddingHorizontal: 15,
+    borderColor:AppColors.blue
+
   },
   eyeIconContainer: {
     position: 'absolute',
@@ -114,10 +119,11 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: '500',
     fontSize: 10,
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   labelContainer: {
     padding: 5,
+    
   },
   loginButton: {
     alignSelf: 'center',
@@ -128,11 +134,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.lightblue,
     width: 162,
+
   },
   loginButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 12,
     fontWeight: '600',
   },

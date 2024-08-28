@@ -47,13 +47,7 @@ const navigation =useNavigation()
           <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("InternationalDrivingPermitimport")}>
             <Text style={styles.buttonText}>Scan Now </Text>
           </TouchableOpacity>
-        
           </View>
-         
-         
-
-      
-
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -163,12 +163,12 @@ const Routes = () => {
           component={HomeCountryDrivingLicense}
           options={{headerShown: false}}
         />
-        {/* <Stack.Screen
+        <Stack.Screen
           name="HomeScanner"
           component={HomeScanner}
           options={{headerShown: false}}
-        /> */}
-        {/* <Stack.Screen
+        />
+        <Stack.Screen
           name="HomeRetake"
           component={HomeRetake}
           options={{headerShown: false}}
@@ -177,7 +177,7 @@ const Routes = () => {
           name="HomeImport"
           component={HomeImport}
           options={{headerShown: false}}
-        /> */}
+        />
         <Stack.Screen
           name="AddDriver"
           component={AddDriver}

@@ -4,6 +4,7 @@ import React from 'react';
 import AppColors from '../../../Constant/AppColors';
 import AppImage from '../../../Constant/AppImage';
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
+import BottomTab from '../../../Components/BottomTab';
 
 
 const Account = ({navigation}) => {
