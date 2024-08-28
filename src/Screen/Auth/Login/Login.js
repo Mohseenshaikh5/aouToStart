@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   AuthButtonText: {
-    fontFamily:AppFonts.RubikRegular,
+    fontFamily:AppFonts.MontserratRegular,
     fontSize: 12,
     color: AppColors.white,
   },
@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     paddingVertical: 0, // Adjusted padding
     fontSize: 12,
     lineHeight: 12, // Set line height equal to font size
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.MontserratRegular,
     color:AppColors.black
   },
   passwordContainer: {
@@ -288,7 +288,7 @@ const styles = StyleSheet.create({
     paddingVertical: 0, // Adjusted padding
     fontSize: 12,
     lineHeight: 12, // Set line height equal to font size
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.MontserratRegular,
   },
   eyeIconContainer: {
     position: 'absolute',
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
   loginButtonText: {
     color: AppColors.white,
     fontSize: 12,
-    fontFamily: AppFonts.RubikMedium,
+    fontFamily: AppFonts.MontserratSemiBold,
     paddingHorizontal: 70,
   },
   continueWithContainer: {
