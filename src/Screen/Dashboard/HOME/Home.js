@@ -16,6 +16,8 @@ import AppColors from '../../../Constant/AppColors';
 import App from '../../../../App';
 import {useNavigation} from '@react-navigation/native';
 import DatePicker from 'react-native-date-picker';
+import DropdownExample from './Droplocation';
+import EditableDropdownExample from './Droplocation';
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
@@ -93,7 +95,7 @@ const CarBookingScreen = () => {
     if (selectedTab === 'Daily Rental') {
       return (
         <View style={{flex: 1}}>
-          {/* Content specific to Daily Rental tab */}
+           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
             <View
               style={{
@@ -499,6 +501,8 @@ const CarBookingScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+    
+      {/* <EditableDropdownExample/> */}
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => navigation.openDrawer()}>
           <Image source={AppImage.Burger} style={styles.icon} />
