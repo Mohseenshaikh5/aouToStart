@@ -3,6 +3,7 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import CustomeHeaderBack from '../../../../Components/CustomeHeaderBack'
 import AppImage from '../../../../Constant/AppImage'
 import AppColors from '../../../../Constant/AppColors'
+import AppFonts from '../../../../Constant/AppFonts'
 
 const HomeCountryDrivingLicense = ({navigation}) => {
   return (
@@ -27,7 +28,7 @@ const HomeCountryDrivingLicense = ({navigation}) => {
        </View>
        <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
             <View style={{ }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Front</Text>
+              <Text style={{ color: AppColors.blue, fontFamily:AppFonts.RubikMedium, fontSize: 10 }}>Front</Text>
             </View>
             <TouchableOpacity
             onPress={()=>navigation.navigate("Homeimportnew")}
@@ -36,14 +37,14 @@ const HomeCountryDrivingLicense = ({navigation}) => {
             // }}
             style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
              padding: 6,
-             backgroundColor: AppColors.faintblue,
+             backgroundColor: AppColors.lightblue,
              borderRadius: 20,marginTop:5,alignItems:'center'}}>
-              <Text style={{fontWeight:600,fontSize:12,color:AppColors.Loginblack}}>Scan Now</Text>
+              <Text style={{fontWeight:600,fontSize:12,color:AppColors.white}}>Scan Now</Text>
               </TouchableOpacity>
               </View>
               <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
             <View style={{ }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Back</Text>
+              <Text style={{ color: AppColors.blue, fontFamily:AppFonts.RubikMedium, fontSize: 10 }}>Back</Text>
             </View>
             <TouchableOpacity
               //  onPress={()=>{
@@ -51,9 +52,9 @@ const HomeCountryDrivingLicense = ({navigation}) => {
               //  }}
                 style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
              padding: 6,
-             backgroundColor: AppColors.faintblue,
+             backgroundColor: AppColors.lightblue,
              borderRadius: 20,marginTop:5,alignItems:'center'}}>
-              <Text style={{fontWeight:600,fontSize:12,color:AppColors.Loginblack}}>Scan Now</Text>
+              <Text style={{fontSize:12,color:AppColors.Loginblack,fontFamily:AppFonts.RubikMedium,color:AppColors.white}}>Scan Now</Text>
               </TouchableOpacity>
               </View>
   </View>
@@ -73,13 +74,13 @@ const styles = StyleSheet.create({
         width: 347,
         height:205,
         marginTop:10,
-        backgroundColor:AppColors.shineblue,
+        // backgroundColor:AppColors.shineblue,
         borderRadius:14
       },
       headingText: {
         fontSize: 14,
-        fontWeight: '500',
-        color: AppColors.white,
+       fontFamily:AppFonts.RubikMedium,
+        color: AppColors.blue,
       },
       heading: {
         marginTop: 30,

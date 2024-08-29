@@ -160,9 +160,9 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderWidth: 1,
     borderRadius: 50,
-    paddingHorizontal: 10,
+    // paddingHorizontal: 10,
     backgroundColor: AppColors.FullWhite,
-    width: 298,
+    width:'85%',
   },
   searchInput: {
     flex: 1,

@@ -19,7 +19,8 @@ const CustomScreen=[{
 {
   title:'MY ACCOUNT',
   image: AppImage.account,
-  nav: 'Account'
+  nav: 'MyAccount'
+  // nav: 'Account'
 },
 {
   title:'MY BOOKING',

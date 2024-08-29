@@ -81,7 +81,7 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Home Country Driving License',
                 id:1,
-                nav:''
+                nav:'HomeCountryDrivingLicense'
             }, 
             {
                 title:'Passport',
