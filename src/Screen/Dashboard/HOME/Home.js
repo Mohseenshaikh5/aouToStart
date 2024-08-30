@@ -93,7 +93,7 @@ const CarBookingScreen = () => {
     return returnDatetwo.toLocaleDateString('en-US', options);
   };
 
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedOption, setSelectedOption] = useState('no');
 
   const renderTabContent = () => {
     if (selectedTab === 'Daily Rental') {

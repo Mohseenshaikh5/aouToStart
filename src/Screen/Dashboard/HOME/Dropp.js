@@ -11,7 +11,6 @@ import AppImage from '../../../Constant/AppImage';
 import AppColors from '../../../Constant/AppColors';
 import AppFonts from '../../../Constant/AppFonts';
 import {useNavigation} from '@react-navigation/native';
-import {TextInput} from 'react-native-gesture-handler';
 
 const categories = [
   'Free Delivery to your location, Abu Dhabi',
@@ -20,15 +19,15 @@ const categories = [
   'Dubai International Airport - Terminal 2 Arrival, Dubai',
   'Dubai International Airport - Terminal 3 Arrival, Dubai',
   'Al Hamrah Village, Ras Al Khaimah, Ras Al Khaimah',
-
-  // Duplicate items removed for brevity
+  // Add more items if necessary
 ];
 
 const Dropp = () => {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(
-    'Choose Your Preferred Car',
+    'Choose Drop-off Location',
   );
+  const [pressedItem, setPressedItem] = useState(null); // New state for pressed item
   const navigation = useNavigation();
 
   const handleSelect = category => {
@@ -45,8 +44,14 @@ const Dropp = () => {
           data={categories}
           renderItem={({item}) => (
             <TouchableOpacity
+              onPressIn={() => setPressedItem(item)} // Set pressed item
+              onPressOut={() => setPressedItem(null)} // Reset pressed item when released
               onPress={() => handleSelect(item)}
-              style={styles.optionButton}>
+              style={[
+                styles.optionButton,
+                pressedItem === item && styles.pressedOptionButton, // Apply pressed style
+              ]}
+            >
               <Text style={styles.optionText}>{item}</Text>
             </TouchableOpacity>
           )}
@@ -68,9 +73,7 @@ const Dropp = () => {
           borderTopLeftRadius: 12,
           borderTopRightRadius: 12,
           borderBottomLeftRadius: isDropdownVisible ? 0 : 12,
-
           borderBottomRightRadius: isDropdownVisible ? 0 : 12,
-
           paddingHorizontal: 20,
         }}>
         <View
@@ -86,15 +89,6 @@ const Dropp = () => {
           />
           <Text style={styles.label}>Drop-off Location</Text>
         </View>
-
-        {/* <TextInput
-              style={styles.input}
-              placeholder="Enter  Drop-off Location"
-              placeholderTextColor={'#CBCBCB'}
-              placeholderTextColor={AppColors.Tab}
-              value={Drop}
-              onChangeText={Drop => setDrop(Drop)}
-            /> */}
 
         <TouchableOpacity
           onPress={() => setDropdownVisible(!isDropdownVisible)}
@@ -115,10 +109,8 @@ const styles = StyleSheet.create({
   container: {},
   dropdownButton: {
     padding: 10,
-
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    marginLeft: 10,
   },
   selectedText: {
     fontSize: 12,
@@ -148,6 +140,9 @@ const styles = StyleSheet.create({
     padding: 10,
     borderBottomColor: '#1B3D6B',
     borderBottomWidth: 1,
+  },
+  pressedOptionButton: {
+    backgroundColor: AppColors.blue
   },
   optionText: {
     fontSize: 12,
