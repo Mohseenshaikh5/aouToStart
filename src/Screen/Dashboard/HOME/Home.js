@@ -18,6 +18,7 @@ import {useNavigation} from '@react-navigation/native';
 import DatePicker from 'react-native-date-picker';
 import DropdownExample from './Droplocation';
 import EditableDropdownExample from './Droplocation';
+import Dropp from './Dropp';
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
@@ -91,11 +92,14 @@ const CarBookingScreen = () => {
     };
     return returnDatetwo.toLocaleDateString('en-US', options);
   };
+
+  const [selectedOption, setSelectedOption] = useState(null);
+
   const renderTabContent = () => {
     if (selectedTab === 'Daily Rental') {
       return (
         <View style={{flex: 1}}>
-           {/* Content specific to Daily Rental tab */}
+          {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
             <View
               style={{
@@ -121,8 +125,51 @@ const CarBookingScreen = () => {
             />
           </View>
           <Text style={styles.subheader}>Deliver to me?</Text>
+          <View style={[styles.containerr,{marginBottom:10}]}>
+            <Text
+              style={{
+                color: AppColors.shineblue,
+                fontFamily: AppFonts.RubikBold,
+                fontSize: 10,
+              }}>
+            Diffrent Drop-off Location?
+            </Text>
+            <View style={styles.toggleContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  selectedOption === 'yes' && styles.activeButton,
+                ]}
+                onPress={() => setSelectedOption('yes')}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    selectedOption === 'yes' && styles.activeText,
+                  ]}>
+                  Yes
+                </Text>
+              </TouchableOpacity>
 
-          <View style={styles.inputContainer}>
+              <TouchableOpacity
+                style={[
+                  styles.toggleButton,
+                  selectedOption === 'no' && styles.activeButton,
+                ]}
+                onPress={() => setSelectedOption('no')}>
+                <Text
+                  style={[
+                    styles.toggleText,
+                    selectedOption === 'no' && styles.activeText,
+                  ]}>
+                  No
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          
+
+          {/* <View style={styles.inputContainer}>
             <View
               style={{
                 flexDirection: 'row',
@@ -136,6 +183,7 @@ const CarBookingScreen = () => {
               />
               <Text style={styles.label}>Drop-off Location</Text>
             </View>
+         
 
             <TextInput
               style={styles.input}
@@ -145,7 +193,8 @@ const CarBookingScreen = () => {
               value={Drop}
               onChangeText={Drop => setDrop(Drop)}
             />
-          </View>
+          </View> */}
+          <Dropp/>
           <Text style={styles.subheader}>Collect from me?</Text>
 
           <View style={styles.dateTimeContainer}>
@@ -160,8 +209,6 @@ const CarBookingScreen = () => {
                   source={AppImage.calender}
                   style={{width: 13.15, height: 12, resizeMode: 'contain'}}
                 />
-
-                
 
                 <Text style={styles.label}>Pick-up Date / Time</Text>
               </View>
@@ -180,17 +227,17 @@ const CarBookingScreen = () => {
                 <Text style={styles.input}>{formatDateTime(date)}</Text>
               </TouchableOpacity>
               <DatePicker
-                  modal
-                  open={open}
-                  date={date}
-                  onConfirm={date => {
-                    setOpen(false);
-                    setDate(date);
-                  }}
-                  onCancel={() => {
-                    setOpen(false);
-                  }}
-                />
+                modal
+                open={open}
+                date={date}
+                onConfirm={date => {
+                  setOpen(false);
+                  setDate(date);
+                }}
+                onCancel={() => {
+                  setOpen(false);
+                }}
+              />
             </View>
             <View style={styles.dateTimeInputContainer}>
               <View
@@ -239,10 +286,9 @@ const CarBookingScreen = () => {
             <TextInput
               style={styles.inputCoupen}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={"#CBCBCB"}
+              placeholderTextColor={'#CBCBCB'}
             />
           </View>
-
 
           <View style={styles.containerr}>
             <Text
@@ -445,7 +491,7 @@ const CarBookingScreen = () => {
             <TextInput
               style={styles.inputCoupen}
               placeholder="Enter Your Coupon code"
-              placeholderTextColor={"#CBCBCB"}
+              placeholderTextColor={'#CBCBCB'}
             />
           </View>
 
@@ -501,7 +547,6 @@ const CarBookingScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-    
       {/* <EditableDropdownExample/> */}
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => navigation.openDrawer()}>
@@ -645,7 +690,8 @@ const styles = StyleSheet.create({
     borderColor: AppColors.blue,
     borderWidth: 1,
     borderRadius: 50,
-    paddingHorizontal: 20,height:34
+    paddingHorizontal: 20,
+    height: 34,
   },
   label: {
     fontSize: 10,
