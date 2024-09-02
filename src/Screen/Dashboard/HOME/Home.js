@@ -19,6 +19,7 @@ import DatePicker from 'react-native-date-picker';
 import DropdownExample from './Droplocation';
 import EditableDropdownExample from './Droplocation';
 import Dropp from './Dropp';
+import DropTwo from './DropTwo';
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
@@ -367,7 +368,7 @@ const CarBookingScreen = () => {
           </View>
           <Text style={styles.subheader}>Deliver to me?</Text>
 
-          <View style={styles.inputContainer}>
+          {/* <View style={styles.inputContainer}>
             <View
               style={{
                 flexDirection: 'row',
@@ -389,7 +390,8 @@ const CarBookingScreen = () => {
               // value={text}
               // onChangeText={(newText) => setText(newText)}
             />
-          </View>
+          </View> */}
+          <DropTwo/>
           <Text style={styles.subheader}>Collect from me?</Text>
 
           <View>
