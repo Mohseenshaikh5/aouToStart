@@ -62,13 +62,13 @@ const styles = StyleSheet.create({
         width: 347,
         height:100,
         marginTop:10,
-        backgroundColor:AppColors.shineblue,
+        backgroundColor:AppColors.white,
         borderRadius:14
       },
       headingText: {
         fontSize: 14,
         fontWeight: '500',
-        color: AppColors.white,
+        color: AppColors.blue,
       },
       heading: {
         marginTop: 20,

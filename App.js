@@ -1,5 +1,5 @@
 import 'react-native-gesture-handler';
-import { SafeAreaView, StyleSheet, Text} from 'react-native'
+import { SafeAreaView, StyleSheet, Text, View} from 'react-native'
 import React from 'react'
 import Routes from './src/Routes/Routes'
 import MonthlyDaily from './src/Screen/Auth/Monthly/MonthlyDaily'
@@ -13,6 +13,7 @@ import PersonalDetails from './src/Screen/Dashboard/PersonalDetails/PersonalDeta
 import Country from './src/Screen/Country/Country';
 import Billing from './src/Screen/MyAccount/Billing/BillingAddress';
 import MyDrawer from './src/Screen/Drawer/MyDrawer';
+import CustomeDropDown from './src/Screen/MyAccount/Billing/CustomeDropDown';
 
 
 
@@ -22,6 +23,12 @@ const App = () => {
       {/* <CustomHeader/> */}
       {/* <SliderInfo/> */}
       <Routes/> 
+      {/* <View style={{zIndex:1,position:'absolute',backgroundColor:'red',width:'100%',top:55}}>
+      <CustomeDropDown/>
+      </View>
+      <View style={{zIndex:2,position:'absolute',backgroundColor:'yellow',width:'100%'}}>
+      <CustomeDropDown/>
+      </View> */}
       {/* <GMap/> */}
       {/* <Billing/> */}
       {/* <Login/> */}

@@ -473,9 +473,9 @@ console.log(country)
             <Text style={styles.headingtext}>Personal Details</Text>
           </View>
 
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{  marginTop: 5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-            <View style={{ margin: 5 }}>
+            <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
             </View>
             {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}> */}
@@ -487,7 +487,7 @@ console.log(country)
             {/* </View> */}
           </View>
 
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop: 5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
             </View>
@@ -500,7 +500,7 @@ console.log(country)
               />
             {/* </View> */}
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop: 5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
@@ -532,7 +532,7 @@ console.log(country)
         onClose={()=>{setAlternateCountryIsVisible(false)}}
         visible={alternateCountryIsVisible}
       />
-               <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
+               <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
 <View style={{marginRight:10}}>
         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{alternateCountry?.callingCode??'917'}</Text>
         </View>
@@ -549,7 +549,7 @@ console.log(country)
             </View>
           </View>
           
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{marginTop: 5,  marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Alternate Mobile Number</Text>
@@ -577,7 +577,7 @@ console.log(country)
         onClose={()=>{setNumberIsVisible(false)}}
         visible={numberIsVisible}
       />
-       <View style={{height:15,backgroundColor:AppColors.blue,borderWidth:0.5,marginRight:10}}></View> 
+       <View style={{height:15,backgroundColor:AppColors.Line,borderWidth:0.5,marginRight:10}}></View> 
        <View style={{marginRight:10}}>
 
         <Text onPress={()=>{setAlternateCountryIsVisible(true)}}>+{number?.callingCode??'917'}</Text>
@@ -593,7 +593,7 @@ console.log(country)
             </View>
           </View>
           
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop: 5,  marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
@@ -628,7 +628,7 @@ console.log(country)
             </View>
           </View> 
           {/* <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}> */}
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop: 5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
