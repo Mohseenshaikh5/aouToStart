@@ -40,25 +40,30 @@ const Dropp = () => {
 
     return (
       <View style={styles.dropdown}>
-        <FlatList
-          data={categories}
-          renderItem={({item}) => (
-            <TouchableOpacity
-              onPressIn={() => setPressedItem(item)} // Set pressed item
-              onPressOut={() => setPressedItem(null)} // Reset pressed item when released
-              onPress={() => handleSelect(item)}
-              style={[
-                styles.optionButton,
-                pressedItem === item && styles.pressedOptionButton, // Apply pressed style
-              ]}
-            >
-              <Text style={styles.optionText}>{item}</Text>
-            </TouchableOpacity>
-          )}
-          keyExtractor={item => item}
-          showsVerticalScrollIndicator={false} // Hides the scroll indicator
-          style={{maxHeight: 411}} // Set maximum height for the dropdown
-        />
+    <FlatList
+  data={categories}
+  renderItem={({ item, index }) => (
+    <TouchableOpacity
+      onPressIn={() => setPressedItem(item)} // Set pressed item
+      onPressOut={() => setPressedItem(null)} // Reset pressed item when released
+      onPress={() => handleSelect(item)}
+      style={[
+        styles.optionButton,
+        pressedItem === item && styles.pressedOptionButton, // Apply pressed style
+        index === categories.length - 1 && {
+          borderBottomEndRadius: 15,
+          borderBottomStartRadius: 15,
+        }, // Apply border radius to the last item
+      ]}
+    >
+      <Text style={styles.optionText}>{item}</Text>
+    </TouchableOpacity>
+  )}
+  keyExtractor={(item) => item}
+  showsVerticalScrollIndicator={false} // Hides the scroll indicator
+  style={{ maxHeight: 411 }} // Set maximum height for the dropdown
+/>
+
       </View>
     );
   };
@@ -72,10 +77,12 @@ const Dropp = () => {
           borderWidth: 1,
           borderTopLeftRadius: 12,
           borderTopRightRadius: 12,
-          borderBottomLeftRadius: isDropdownVisible ? 0 : 12,
-          borderBottomRightRadius: isDropdownVisible ? 0 : 12,
+          borderRadius:12,
+          // borderBottomLeftRadius: isDropdownVisible ? 0 : 12,
+          // borderBottomRightRadius: isDropdownVisible ? 0 : 12,
           paddingHorizontal: 20,
         }}>
+      
         <View
           style={{
             flexDirection: 'row',
@@ -94,7 +101,7 @@ const Dropp = () => {
           onPress={() => setDropdownVisible(!isDropdownVisible)}
           style={[
             styles.dropdownButton,
-            !isDropdownVisible && {borderRadius: 20}, // Conditional styling
+            // !isDropdownVisible && {borderRadius: 20}, 
           ]}>
           <Text style={styles.selectedText}>{selectedCategory}</Text>
         </TouchableOpacity>
@@ -109,8 +116,10 @@ const styles = StyleSheet.create({
   container: {},
   dropdownButton: {
     padding: 10,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    // borderTopLeftRadius: 20,
+    // borderTopRightRadius: 20,
+    borderRadius:20
+    ,
   },
   selectedText: {
     fontSize: 12,
@@ -140,6 +149,7 @@ const styles = StyleSheet.create({
     padding: 10,
     borderBottomColor: '#1B3D6B',
     borderBottomWidth: 1,
+
   },
   pressedOptionButton: {
     backgroundColor: AppColors.blue
