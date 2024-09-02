@@ -37,17 +37,24 @@ const Register = ({navigation}) => {
           </View>
 
           <View style={styles.formContainer}>
-            {['Name', 'Username', 'Email ID', 'Password', 'Confirm Password'].map((label, index) => (
-              <View key={index} style={styles.inputContainer}>
-                <Text style={styles.label}>{label}</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder={label}
-                  placeholderTextColor={AppColors.Blue}
-                  secureTextEntry={label.toLowerCase().includes('password')}
-                />
-              </View>
-            ))}
+          {[
+  { label: 'Name', placeholder: 'Enter your name' },
+  { label: 'Username', placeholder: 'Enter your username' },
+  { label: 'Email ID', placeholder: 'Enter your email' },
+  { label: 'Password', placeholder: 'Enter your password', secure: true },
+  { label: 'Confirm Password', placeholder: 'Confirm your password', secure: true }
+].map((item, index) => (
+  <View key={index} style={styles.inputContainer}>
+    <Text style={styles.label}>{item.label}</Text>
+    <TextInput
+      style={styles.input}
+      placeholder={item.placeholder}
+      placeholderTextColor={AppColors.Blue}
+      secureTextEntry={item.label.toLowerCase().includes('password')}
+    />
+  </View>
+))}
+
 
             <TouchableOpacity style={styles.loginButton}>
               <View style={styles.loginButtonContent}>

@@ -189,7 +189,7 @@ const styles = StyleSheet.create({
     padding: 5,
   },
   AuthButtonText: {
-    fontFamily:AppFonts.MontserratRegular,
+    fontFamily:AppFonts.MontserratMedium,
     fontSize: 12,
     color: AppColors.white,
   },
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   },
 
   GooglButtonText: {
-    fontFamily:AppFonts.RubikRegular,
+    fontFamily:AppFonts.MontserratMedium,
     fontSize: 12,
     color: AppColors.Iebony,
   },
@@ -345,12 +345,12 @@ const styles = StyleSheet.create({
 
   signupText: {
     color: AppColors.white,
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.MontserratMedium,
     fontSize: 12,
   },
   signup: {
     color: AppColors.faintblue,
-    fontFamily: AppFonts.RubikRegular,
+    fontFamily: AppFonts.MontserratMedium,
     fontSize: 12,
   },
 });
