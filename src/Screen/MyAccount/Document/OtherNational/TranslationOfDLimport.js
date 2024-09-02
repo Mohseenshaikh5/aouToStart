@@ -77,7 +77,7 @@ export default ({navigation}) => {
               </View>
             </View> */}
 
-            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:"#FFCE8B"}]}>
+            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:AppColors.lightblue}]}>
               <Text style={styles.buttonText}>Continue</Text>
             </TouchableOpacity>
           </View>
@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   buttonText: {
-    color: '#000000',
+    color:AppColors.white,
     fontSize: 12,
     fontFamily: AppFonts.RubikSemiBold,
   },

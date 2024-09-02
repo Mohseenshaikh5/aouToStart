@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
   blueBox: {
     width: 347,
     marginTop: 10,
-    backgroundColor: AppColors.shineblue,
+    backgroundColor: AppColors.white,
     borderRadius: 14,
     padding: 15,
   },
@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   headingText: {
     fontSize: 14,
     fontWeight: '500',
-    color: AppColors.white,
+    color: AppColors.blue,
   },
   inputWrapper: {
     width: 329, 
@@ -134,11 +134,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.lightblue,
     width: 162,
   },
   loginButtonText: {
-    color: AppColors.black,
+    color: AppColors.white,
     fontSize: 12,
     fontWeight: '600',
   },

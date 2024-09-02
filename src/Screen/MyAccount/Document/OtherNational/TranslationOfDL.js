@@ -27,7 +27,7 @@ const TranslationOfDL = ({navigation}) => {
        </View>
        <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
             <View style={{ }}>
-              <Text style={{ color: AppColors.white, fontWeight: '500', fontSize: 10 }}>Front</Text>
+              <Text style={{ color: AppColors.blue, fontWeight: '500', fontSize: 10 }}>Front</Text>
             </View>
             <TouchableOpacity
             // onPress={()=>{
@@ -38,9 +38,9 @@ const TranslationOfDL = ({navigation}) => {
             }}
             style={{ width: 317, backgroundColor: AppColors.white, borderRadius: 20,height: 30,
              padding: 6,
-             backgroundColor: AppColors.faintblue,
+             backgroundColor: AppColors.lightblue,
              borderRadius: 20,marginTop:5,alignItems:'center'}}>
-              <Text style={{fontWeight:600,fontSize:12,color:AppColors.Loginblack}}>Scan Now</Text>
+              <Text style={{fontWeight:600,fontSize:12,color:AppColors.white}}>Scan Now</Text>
               </TouchableOpacity>
               </View>
               {/* <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}>
@@ -74,13 +74,13 @@ const styles = StyleSheet.create({
         width: 347,
         height:154,
         marginTop:10,
-        backgroundColor:AppColors.shineblue,
+        backgroundColor:AppColors.offwhite,
         borderRadius:14
       },
       headingText: {
         fontSize: 14,
         fontWeight: '500',
-        color: AppColors.white,
+        color: AppColors.blue,
       },
       heading: {
         marginTop: 30,

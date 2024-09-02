@@ -39,7 +39,7 @@ const App = () => {
           <View style={styles.carInfo}>
             <View style={styles.featureContainer}>
               <Image source={AppImage.Ac} style={{width:34,height:24,resizeMode:"contain"}} />
-              <Text style={styles.featureIcontext}>{car.ac ? 'AC' : 'No AC'}</Text>
+              <Text style={[styles.featureIcontext]}>{car.ac ? 'AC' : 'No AC'}</Text>
             </View>
             <View style={styles.featureContainer}>
               <Image source={AppImage.Auto} style={{width:26,height:24,resizeMode:"contain"}} />

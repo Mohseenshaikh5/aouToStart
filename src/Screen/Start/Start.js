@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
     height: 30,
     paddingHorizontal: 20,
     borderRadius: 20,
-    backgroundColor: AppColors.faintblue,
+    backgroundColor: AppColors.lightblue,
     width:141
   },
   signUpButtonText: {

@@ -107,7 +107,7 @@ color:AppColors.white
   textContainer:{
     fontWeight:'500',
 fontSize:12,
-color:AppColors.faintblue
+color:AppColors.lightblue
   },
   loginButton: {
     alignSelf: 'center',
@@ -118,11 +118,11 @@ color:AppColors.faintblue
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.lightblue,
     width: 162,
   },
   loginButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 12,
     fontWeight: '600',
   },

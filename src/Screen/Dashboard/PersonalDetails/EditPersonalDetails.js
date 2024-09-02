@@ -52,7 +52,7 @@ const EditPersonalDetails  = ({navigation}) => {
             <Text style={styles.headingtext}> Edit Personal Details</Text>
           </View>
 
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>First Name*</Text>
@@ -62,25 +62,25 @@ const EditPersonalDetails  = ({navigation}) => {
                 // style={styles.input}
                 style={[styles.input,{height:35,borderColor:AppColors.blue,borderWidth:1}]}
 
-                placeholder='First Name'
+                placeholder='Enter Your First Name'
                 placeholderTextColor={AppColors.gray}
               />
             {/* </View> */}
           </View>
 
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Last Name*</Text>
             </View>
             {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue }}> */}
               <TextInput
                 style={[styles.input,{height:35,borderColor:AppColors.blue,borderWidth:1}]}
-                placeholder='Last Name'
+                placeholder='Enter Your Last Name'
                 placeholderTextColor={AppColors.gray}
               />
             {/* </View> */}
           </View>
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, justifyContent: 'center',width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Phone No*</Text>
@@ -131,7 +131,7 @@ style={{width:8,height:4,resizeMode:'contain'}}
 
               <TextInput
                 style={[styles.input,{height:32}]}
-                placeholder='Phone No.'
+                placeholder='Enter Your Phone No.'
                 placeholderTextColor={AppColors.gray}
                 keyboardType="phone-pad"
               />
@@ -139,7 +139,7 @@ style={{width:8,height:4,resizeMode:'contain'}}
             </View>
             
             </View>
-            <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+            <View style={{ marginTop:5,  justifyContent: 'center' ,width: '100%',paddingHorizontal:10 }}>
 
 <View style={{ margin: 5 }}>
   <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Alternate Phone No*</Text>
@@ -234,7 +234,7 @@ style={{width:8,height:4,resizeMode:'contain'}}
               />
             </View>
           </View> */}
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Date of Birth</Text>
@@ -271,7 +271,7 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
             </View>
           </View> 
           {/* <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}> */}
-          <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin: 5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
@@ -319,7 +319,7 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
 </View>
 </View>
 
-           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+           <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
@@ -369,7 +369,9 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
                 <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Save Change</Text>
               </View>
             </TouchableOpacity>
-            <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]} 
+            <TouchableOpacity   
+                style={[styles.loginButton,{paddingLeft:5}]} 
+            
             // onPress={() => 
             //   navigation.navigate('Billing')}
               > 
