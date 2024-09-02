@@ -132,6 +132,7 @@ const CarBookingScreen = () => {
                 color: AppColors.shineblue,
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
+                width:"50%"
               }}>
             Diffrent Drop-off Location?
             </Text>
@@ -791,7 +792,7 @@ const styles = StyleSheet.create({
     borderColor: '#003366', // Border color to match active state
     borderRadius: 25,
     overflow: 'hidden',
-    width: 200, // Adjust width as needed
+    width: "50%", // Adjust width as needed
     backgroundColor: '#003366',
     padding: 3,
     height: 30,
