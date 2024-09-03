@@ -242,7 +242,7 @@ const EditBilling = ({navigation}) => {
         <View style={[styles.outerContainer, {paddingBottom: 100}]}>
           <View style={styles.innerContainer}>
             <View style={styles.heading}>
-              <Text style={styles.headingtext}>Billing Address</Text>
+              <Text style={styles.headingtext}>Edit Billing Address</Text>
             </View>
 
             <View style={styles.inputContainer}>
@@ -320,6 +320,7 @@ const EditBilling = ({navigation}) => {
               <TouchableOpacity
                 style={[styles.loginButton, {paddingRight: 5}]}
                 // onPress={() => navigation.navigate('Billing')}
+                onPress={() => navigation.goBack()}
               >
                 <View style={styles.loginButtonContent}>
                   <Text
@@ -331,7 +332,8 @@ const EditBilling = ({navigation}) => {
               <TouchableOpacity
                 style={[styles.loginButton, {paddingLeft: 5}]}
                 // onPress={() =>
-                //   navigation.navigate('Billing')}
+                //   navigation.navigate('EditBilling')}
+                onPress={() => navigation.goBack()}
               >
                 <View
                   style={[

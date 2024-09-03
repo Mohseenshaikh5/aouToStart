@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '91%',
-    backgroundColor: AppColors.white,
+    // backgroundColor: AppColors.white,
     borderRadius: 13,
     alignItems: 'center',
     paddingVertical: 20,
