@@ -54,7 +54,9 @@ const Dropdown = () => {
   return (
     <View style={styles.container}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={()=>{
+            navigation.replace("MyDrawer")
+          }}>
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 

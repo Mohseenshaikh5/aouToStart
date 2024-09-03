@@ -58,7 +58,11 @@ const CarDetails = ({navigation}) => {
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+         onPress={() => navigation.goBack()}
+         >
+     
+         
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 

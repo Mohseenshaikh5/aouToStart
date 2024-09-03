@@ -5,18 +5,18 @@ import AppColors from '../../../Constant/AppColors';
 import AppImage from '../../../Constant/AppImage';
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
 import BottomTab from '../../../Components/BottomTab';
+import CustomeHeaderBackHome from '../../../Components/CustomeHeaderBackHome';
 
 
 const Account = ({navigation}) => {
     return (
       <View style={styles.container}>
-        <CustomeHeaderBack backgroundColor={AppColors.shineblue} title={'My Account'}
+        <CustomeHeaderBackHome backgroundColor={AppColors.shineblue} title={'My Account'}
         titleColor={AppColors.FullWhite} titlestyle={{fontWeight:600,fontSize:16}}
         rightBtn={
           <TouchableOpacity
         style={{}}
           onPress={()=>{
-            navigation.goBack()
           }}
           >
           <Image
