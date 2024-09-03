@@ -45,14 +45,14 @@ import AppColors from '../../../../Constant/AppColors'
                 nav:'InternationalDrivingPermit'
             },
             {
-              title:'GCC Driving Licence',
+              title:'GCCDrivingLicense',
               id:4,
-              nav:'GCC Driving Licence'
+              nav:'GCCDrivingLicense'
           },
           {
                title:'GCC ID',
               id:5,
-              nav:'GCC ID'
+              nav:'Gccid'
            }
          
            

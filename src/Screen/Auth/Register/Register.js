@@ -42,7 +42,7 @@ const Register = ({navigation}) => {
   { label: 'Username', placeholder: 'Enter your username' },
   { label: 'Email ID', placeholder: 'Enter your email' },
   { label: 'Password', placeholder: 'Enter your password', secure: true },
-  { label: 'Confirm Password', placeholder: 'Confirm your password', secure: true }
+  { label: 'Confirm Password', placeholder: ' Enter your Confirm  password', secure: true }
 ].map((item, index) => (
   <View key={index} style={styles.inputContainer}>
     <Text style={styles.label}>{item.label}</Text>
@@ -141,10 +141,11 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: AppColors.Blue,
-    height: 35,
+    
     paddingHorizontal: 10,
     fontSize: 12,
     fontFamily: AppFonts.RubikRegular,
+    paddingVertical:3
   },
   loginButton: {
     alignSelf: 'center',
@@ -173,8 +174,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   signup: {
-    color: AppColors.faintblue,
-    fontFamily: AppFonts.RubikRegular,
+    color: "#349FD8",
+    fontFamily: AppFonts.RubikMedium,
     fontSize: 12,
   },
 });

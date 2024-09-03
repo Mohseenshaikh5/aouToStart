@@ -77,7 +77,9 @@ export default ({navigation}) => {
               </View>
             </View>
 
-            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:AppColors.lightblue,borderWidth:0}]}>
+            <TouchableOpacity style={[styles.button,{alignSelf:"center",width:170,alignItems:"center",backgroundColor:AppColors.lightblue,borderWidth:0}]}
+            onPress={()=>navigation.goBack()}
+            >
               <Text style={[styles.buttonText,{color:AppColors.white
               }]}>Continue</Text>
             </TouchableOpacity>

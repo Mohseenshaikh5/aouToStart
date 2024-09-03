@@ -20,8 +20,8 @@ const BottomTab = () => {
   },
   {
     title:'Home',
-    image: AppImage.Home,
-    selected:true,
+    image: AppImage.homeinactive,
+    selected:false,
     nav:'Home'
   },
   {
@@ -32,8 +32,8 @@ const BottomTab = () => {
   },
   {
     title:'My Account',
-    image: AppImage.acc,
-    selected:false,
+    image: AppImage.Accountwhite,
+    selected:true,
     nav:'Account'
   }
 ]

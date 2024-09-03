@@ -59,7 +59,7 @@ const navigation =useNavigation()
 
             
 
-          <TouchableOpacity style={styles.button}>
+          <TouchableOpacity style={styles.button}  onPress={()=>navigation.navigate("Passportimport")}>
             <Text style={styles.buttonText}>Scan Now</Text>
           </TouchableOpacity>
           </View>
