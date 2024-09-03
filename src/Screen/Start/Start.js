@@ -102,6 +102,7 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontSize: 14,
     lineHeight: 22, 
+   
     
   
   },
@@ -110,38 +111,43 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     position:'absolute',
     bottom:10,
-    marginLeft:10
+    marginLeft:10,
+    
+   
+   width:"100%",
+   justifyContent:"space-between"
 
     // justifyContent:'center'
   },
   signUpButton: {
-    //  flex: 1,
+      flex: 1,
     marginRight: 5,
   },
   loginButton: {
-    // flex: 1,
+     flex: 1,
     marginLeft: 5,
+   
   },
   signUpButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 30,
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: AppColors.white,
     
-    width:141,
+
     
   },
   loginButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 30,
-    paddingHorizontal: 20,
+    paddingHorizontal: 30,
     borderRadius: 20,
     backgroundColor: AppColors.lightblue,
-    width:141
+   
   },
   signUpButtonText: {
     color: AppColors.white,
@@ -162,7 +168,7 @@ const styles = StyleSheet.create({
     // height:4,
     // width:8
     top:5,
-    marginLeft:8
+    marginHorizontal:10
 
   }
 });

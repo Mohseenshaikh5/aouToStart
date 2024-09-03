@@ -22,7 +22,7 @@ const categories = [
   // Add more items if necessary
 ];
 
-const DropTwo = () => {
+const Dropp = () => {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState(
     'Choose Drop-off Location',
@@ -75,15 +75,15 @@ const DropTwo = () => {
           marginBottom: 5,
           borderColor: AppColors.blue,
           borderWidth: 1,
-          borderTopLeftRadius: 12,
-          borderTopRightRadius: 12,
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
           borderRadius:12,
-          // borderBottomLeftRadius: isDropdownVisible ? 0 : 12,
-          // borderBottomRightRadius: isDropdownVisible ? 0 : 12,
+          borderBottomLeftRadius: isDropdownVisible ? 0 : 20,
+          borderBottomRightRadius: isDropdownVisible ? 0 : 20,
           paddingHorizontal: 20,
         }}>
       
-        <View
+        {/* <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
@@ -95,7 +95,7 @@ const DropTwo = () => {
             resizeMode="contain"
           />
           <Text style={styles.label}>Drop-off Location</Text>
-        </View>
+        </View> */}
 
         <TouchableOpacity
           onPress={() => setDropdownVisible(!isDropdownVisible)}
@@ -103,6 +103,11 @@ const DropTwo = () => {
             styles.dropdownButton,
             // !isDropdownVisible && {borderRadius: 20}, 
           ]}>
+             {/* <Image
+            source={AppImage.locationn}
+            style={{width: 11, height: 14,marginRight:2}}
+            resizeMode="contain"
+          /> */}
           <Text style={styles.selectedText}>{selectedCategory}</Text>
         </TouchableOpacity>
       </View>
@@ -115,11 +120,14 @@ const DropTwo = () => {
 const styles = StyleSheet.create({
   container: {},
   dropdownButton: {
-    padding: 10,
+     padding: 10,
     // borderTopLeftRadius: 20,
     // borderTopRightRadius: 20,
-    borderRadius:20
-    ,
+    borderRadius:30,
+    flexDirection:"row",
+    alignItems:"center",
+
+    paddingLeft:0
   },
   selectedText: {
     fontSize: 12,
@@ -139,7 +147,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     width: '100%',
     position: 'absolute',
-    top: 68,
+    top: 40,
     zIndex: 1000,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
@@ -187,4 +195,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default DropTwo;
+export default Dropp;

@@ -15,7 +15,7 @@
 //             <View style={styles.heading}>
 //               <Text style={styles.headingtext}> Edit Billing Adress</Text>
 //             </View>
-  
+
 //             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 //             <View style={{ margin: 5 }}>
 //             <Text style={styles.subheading}>House Number/Building Number*</Text>
@@ -35,7 +35,7 @@
 //                    placeholder='Street Name/Area'
 //                   placeholderTextColor={AppColors.gray}
 //                 />
-              
+
 //             </View>
 //             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 //               <View style={{ margin: 5 }}>
@@ -46,7 +46,7 @@
 //                    placeholder='Country'
 //                   placeholderTextColor={AppColors.gray}
 //                 />
-              
+
 //             </View>
 //             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 //               <View style={{ margin: 5 }}>
@@ -59,19 +59,19 @@
 //                    placeholder='State'
 //                   placeholderTextColor={AppColors.gray}
 //                 />
-              
+
 //             </View>
 //             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 //               <View style={{ margin: 5 }}>
 //               <Text style={styles.subheading}>Town/City</Text>
 //               </View>
-                            
+
 //                  <TextInput
 //                    style={[styles.input,{borderColor:AppColors.blue,height:35,borderWidth:1}]}
 //                    placeholder='Town/City'
 //                   placeholderTextColor={AppColors.gray}
 //                 />
-              
+
 //             </View>
 //             <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 ,width: '100%',paddingHorizontal:10 }}>
 //               <View style={{ margin: 5 }}>
@@ -85,47 +85,45 @@
 //                 />
 //               {/* </View> */}
 //             </View>
-            // <View style={{flexDirection:'row',top:10,paddingHorizontal:10}}>
-            // <TouchableOpacity style={[styles.loginButton,{paddingRight:5}]} 
-            // // onPress={() => navigation.navigate('Billing')}
-            // > 
-            //   <View style={styles.loginButtonContent}>
-            //     <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Save Changes</Text>
-            //   </View>
-            // </TouchableOpacity>
-            // <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]} 
-            // // onPress={() => 
-            // //   navigation.navigate('Billing')}
-            //   > 
-            //   <View style={[styles.loginButtonContent,{backgroundColor:AppColors.lightblue}]}>
-            //     <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Cancel</Text>
-            //   </View>
-            // </TouchableOpacity>
-            // </View>
+// <View style={{flexDirection:'row',top:10,paddingHorizontal:10}}>
+// <TouchableOpacity style={[styles.loginButton,{paddingRight:5}]}
+// // onPress={() => navigation.navigate('Billing')}
+// >
+//   <View style={styles.loginButtonContent}>
+//     <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Save Changes</Text>
+//   </View>
+// </TouchableOpacity>
+// <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]}
+// // onPress={() =>
+// //   navigation.navigate('Billing')}
+//   >
+//   <View style={[styles.loginButtonContent,{backgroundColor:AppColors.lightblue}]}>
+//     <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Cancel</Text>
+//   </View>
+// </TouchableOpacity>
+// </View>
 //   </View>
 //   </View>
 //   </ScrollView>
 //   <BottomTab/>
 //   </View>
-  
-  
-      
+
 //     )
 //   }
-  
+
 //   export default EditBilling
-  
+
 //   const styles = StyleSheet.create({
 //       container: {
 //           flex: 1,
 //           backgroundColor:AppColors.offwhite,
 //         },
 //         outerContainer: {
-         
+
 //            alignItems: 'center',
 //         },
 //          innerContainer: {
-           
+
 //           width: '91%',
 //           // backgroundColor: AppColors.shineblue,
 //           // borderRadius: 20,
@@ -146,29 +144,28 @@
 //         heading: {
 //           marginTop: 20
 //         },
-        // loginButton: {
-        //   width: '50%',
-        //   alignSelf: 'center',
-        //   // justifyContent:'space-evenly',
-        //   marginBottom:25,
-        //   marginTop:5,
-          
-      
-        // },
-        // loginButtonContent: {
-        //   justifyContent: 'center',
-        //   alignItems: 'center',
-        //   height: 30,
-        //   borderRadius: 20,
-        //   backgroundColor: AppColors.blue,
-        //   // width: 162,
-          
-        // },
-        // loginButtonText: {
-        //   color: AppColors.Loginblack,
-        //   fontSize: 12,
-        //   fontWeight: '600',
-        // },
+// loginButton: {
+//   width: '50%',
+//   alignSelf: 'center',
+//   // justifyContent:'space-evenly',
+//   marginBottom:25,
+//   marginTop:5,
+
+// },
+// loginButtonContent: {
+//   justifyContent: 'center',
+//   alignItems: 'center',
+//   height: 30,
+//   borderRadius: 20,
+//   backgroundColor: AppColors.blue,
+//   // width: 162,
+
+// },
+// loginButtonText: {
+//   color: AppColors.Loginblack,
+//   fontSize: 12,
+//   fontWeight: '600',
+// },
 //         headingtext: {
 //           fontSize: 16,
 //           fontWeight: '600',
@@ -193,60 +190,68 @@
 //         //   padding:0,
 //         //   margin:0
 //         // }
-        
 
-        
 //   })
-import React, { useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import React, {useState} from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import AppColors from '../../../Constant/AppColors';
 import BottomTab from '../../../Components/BottomTab';
 import BackButton from '../../../Components/BackButton';
 import DropDown from './DropDown';
+import DropdownComponent from './Dropdownexample';
+import AppFonts from '../../../Constant/AppFonts';
 
-const EditBilling = ({ navigation }) => {
+const EditBilling = ({navigation}) => {
   const [DropDownCity, setDropDownCity] = useState(null);
   const [DropDownCityItems] = useState([
-    { label: 'Pune', value: 'Pune' },
-    { label: 'Beed', value: 'Beed' },
-    { label: 'Aurangabad', value: 'Aurangabad' },
-    { label: 'Mumbai', value: 'Mumbai' },
-    { label: 'Bhusawal', value: 'Bhusawal' },
+    {label: 'Pune', value: 'Pune'},
+    {label: 'Beed', value: 'Beed'},
+    {label: 'Aurangabad', value: 'Aurangabad'},
+    {label: 'Mumbai', value: 'Mumbai'},
+    {label: 'Bhusawal', value: 'Bhusawal'},
   ]);
 
   const [DropDownCountry, setDropDownCountry] = useState(null);
   const [DropDownCountryItems] = useState([
-    { label: 'India', value: 'India' },
-    { label: 'Pakistan', value: 'Pakistan' },
-    { label: 'Arab', value: 'Arab' },
-    { label: 'UK', value: 'UK' },
-    { label: 'Japan', value: 'Japan' },
-    
+    {label: 'India', value: 'India'},
+    {label: 'Pakistan', value: 'Pakistan'},
+    {label: 'Arab', value: 'Arab'},
+    {label: 'UK', value: 'UK'},
+    {label: 'Japan', value: 'Japan'},
   ]);
 
   const [DropDownState, setDropDownState] = useState(null);
   const [DropDownStateItems] = useState([
-    { label: 'Maharashtra', value: 'Maharashtra' },
-    { label: 'UP', value: 'UP' },
-    { label: 'MP', value: 'MP' },
-    { label: 'Rajesthan', value: 'Rajesthan' },
-    { label: 'Kashmir', value: 'Kashmir' },
+    {label: 'Maharashtra', value: 'Maharashtra'},
+    {label: 'UP', value: 'UP'},
+    {label: 'MP', value: 'MP'},
+    {label: 'Rajesthan', value: 'Rajesthan'},
+    {label: 'Kashmir', value: 'Kashmir'},
   ]);
   return (
     <View style={styles.container}>
       <BackButton navigation={navigation} />
       <ScrollView>
-        <View style={[styles.outerContainer, { paddingBottom: 100 }]}>
+        <View style={[styles.outerContainer, {paddingBottom: 100}]}>
           <View style={styles.innerContainer}>
             <View style={styles.heading}>
               <Text style={styles.headingtext}>Billing Address</Text>
             </View>
 
             <View style={styles.inputContainer}>
-              <Text style={styles.subheading}>House Number/Building Number*</Text>
+              <Text style={styles.subheading}>
+                House Number/Building Number*
+              </Text>
               <TextInput
                 style={styles.input}
-                placeholder="House Number/Building Number"
+                placeholder=" Enter House Number/Building Number"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -262,32 +267,42 @@ const EditBilling = ({ navigation }) => {
 
             <View style={styles.inputContainer}>
               <Text style={styles.subheading}>Country*</Text>
-             
-              <DropDown
+
+              {/* <DropDown
                 DropDownvalue={DropDownCountry}
                 setDropDownValue={setDropDownCountry}
                 DropDownitems={DropDownCountryItems}
                 placeholder={"Select Country..."}
+              /> */}
+              <DropdownComponent
+                data={DropDownCountryItems.map(item => item.label)}
+                placeholder="Choose Country"
+                onSelect={setDropDownCountry}
               />
             </View>
 
             <View style={styles.inputContainer}>
               <Text style={styles.subheading}>State*</Text>
-              <DropDown
+              {/* <DropDown
                 DropDownvalue={DropDownState}
                 setDropDownValue={setDropDownState}
                 DropDownitems={DropDownStateItems}
                 placeholder={"Select State..."}
+              /> */}
+              <DropdownComponent
+                data={DropDownStateItems.map(item => item.label)}
+                placeholder="Choose State"
+                onSelect={setDropDownState}
               />
             </View>
 
             <View style={styles.inputContainer}>
               <Text style={styles.subheading}>Town/City*</Text>
-              <DropDown
-                DropDownvalue={DropDownCity}
-                setDropDownValue={setDropDownCity}
-                DropDownitems={DropDownCityItems}
-                placeholder={"Select City..."}
+
+              <DropdownComponent
+                data={DropDownCityItems.map(item => item.label)}
+                placeholder="Choose City"
+                onSelect={setDropDownCity}
               />
             </View>
 
@@ -300,22 +315,35 @@ const EditBilling = ({ navigation }) => {
               />
             </View>
 
-            <View style={{flexDirection:'row',top:10,paddingHorizontal:10}}>
-            <TouchableOpacity style={[styles.loginButton,{paddingRight:5}]} 
-            // onPress={() => navigation.navigate('Billing')}
-            > 
-              <View style={styles.loginButtonContent}>
-                <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Save Changes</Text>
-              </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]} 
-            // onPress={() => 
-            //   navigation.navigate('Billing')}
-              > 
-              <View style={[styles.loginButtonContent,{backgroundColor:AppColors.lightblue}]}>
-                <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Cancel</Text>
-              </View>
-            </TouchableOpacity>
+            <View
+              style={{flexDirection: 'row', top: 20, paddingHorizontal: 10}}>
+              <TouchableOpacity
+                style={[styles.loginButton, {paddingRight: 5}]}
+                // onPress={() => navigation.navigate('Billing')}
+              >
+                <View style={styles.loginButtonContent}>
+                  <Text
+                    style={[styles.loginButtonText, {color: AppColors.white}]}>
+                    Save Changes
+                  </Text>
+                </View>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={[styles.loginButton, {paddingLeft: 5}]}
+                // onPress={() =>
+                //   navigation.navigate('Billing')}
+              >
+                <View
+                  style={[
+                    styles.loginButtonContent,
+                    {backgroundColor: AppColors.lightblue},
+                  ]}>
+                  <Text
+                    style={[styles.loginButtonText, {color: AppColors.white}]}>
+                    Cancel
+                  </Text>
+                </View>
+              </TouchableOpacity>
             </View>
           </View>
         </View>
@@ -342,7 +370,7 @@ const styles = StyleSheet.create({
   },
   headingtext: {
     fontSize: 16,
-    fontWeight: '600',
+    fontFamily:AppFonts.RubikSemiBold,
     color: AppColors.blue,
   },
   heading: {
@@ -354,22 +382,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
   },
   input: {
-    height: 35,
-    padding: 10,
+   
+    padding: 15,
     backgroundColor: AppColors.white,
     borderRadius: 20,
     borderColor: AppColors.blue,
     borderWidth: 1,
+    fontFamily:AppFonts.RubikMedium,
+    color:AppColors.Tab,
+    fontSize:12,
+    paddingVertical:5
   },
-  
+
   loginButton: {
     width: '50%',
     alignSelf: 'center',
     // justifyContent:'space-evenly',
-    marginBottom:25,
-    marginTop:5,
-    
-
+  
+   
   },
   loginButtonContent: {
     justifyContent: 'center',
@@ -378,20 +408,18 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     backgroundColor: AppColors.blue,
     // width: 162,
-    
   },
   loginButtonText: {
     color: AppColors.Loginblack,
     fontSize: 12,
-    fontWeight: '600',
+    fontFamily:AppFonts.RubikSemiBold
+
   },
   subheading: {
     fontSize: 10,
-    fontWeight: '400',
-    marginBottom:5,
-    color:AppColors.blue
+   fontFamily:AppFonts.RubikRegular,
+    marginBottom: 5,
+    color: AppColors.blue,
   },
 });
 ////////////////////////////////////////
-
-  
