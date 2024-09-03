@@ -36,8 +36,10 @@ const Location = () => {
     <View style={styles.Container}>
       <View style={styles.row}>
         <TouchableOpacity
-          onPress={() => {
-            navigation.goBack();
+          // onPress={() => {
+          //   navigation.goBack();
+          onPress={()=>{
+            navigation.replace("MyDrawer")
           }}>
           <Image source={AppImage.back} style={styles.arrow} />
         </TouchableOpacity>
