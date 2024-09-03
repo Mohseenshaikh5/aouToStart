@@ -1,38 +1,5 @@
-// import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-// import React from 'react'
-// import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
-// import AppImage from '../../../Constant/AppImage'
-// import AppColors from '../../../Constant/AppColors'
-// import BottomTab from '../../../Components/BottomTab'
 
-// const Resident = () => {
-//   return (
-//     <View style={{flex:1,backgroundColor:'red'}}>
-//       <CustomeHeaderBack backgroundColor={AppColors.white} title={''}
-//   titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
-//   rightBtn={
-//     <TouchableOpacity
-//   // style={{backgroundColor:'burlywood'}}
-//     onPress={()=>{
-//       navigation.goBack()
-//     }}
-//     >
-//     <Image
-//     source={AppImage.Language}
-//     style={{height:15,width:17,marginRight:10,tintColor:AppColors.Blue}}
-//     />
-     
-//     </TouchableOpacity>
-//   }
-//   />
-  
-//     </View>
-//   )
-// }
 
-// export default Resident
-
-// const styles = StyleSheet.create({})
 import { StyleSheet, Text, View,TouchableOpacity, Image, FlatList } from 'react-native'
 import React, { useState } from 'react'
 
@@ -42,7 +9,7 @@ import BottomTab from '../../../../Components/BottomTab'
 import AppColors from '../../../../Constant/AppColors'
   
     const ResidentUAE= ({navigation}) => {
-        const ResidentUAE=[
+        const residentUAEList=[
             {
                 title:'Home Country Driving License',
                 id:1,
@@ -60,58 +27,73 @@ import AppColors from '../../../../Constant/AppColors'
             }
         ]
 
-        const GCCNational=[
-            {
-                title:'GCCNationalHome country Driving License',
-                id:1,
-                nav:'GCCDrivingLicense'
-            },
-            {
-                title:'GCCNationalUAE Driving License',
-                id:2,
-                nav:'GCCDrivingLicense'
-            },
-            {
-                title:'GCCNationalEmirates ID',
-                id:3,
-                nav:'Gccid'
-            }
-        ]
-        const OtherNational=[
-            {
-                title:'Home Country Driving License',
-                id:1,
-                nav:'HomeCountryDrivingLicense'
-            }, 
+        const gccNationalList=[
+           
             {
                 title:'Passport',
-                id:2,
+                id:1,
                 nav:'Passport'
             },
             {
                 title:'Entry Stamp',
-                id:3,
+                id:2,
                 nav:'EntryStamp'
             },
             {
                 title:'International Driving permit',
-                id:1,
+                id:3,
                 nav:'InternationalDrivingPermit'
             },
             {
-                title:'Translation Of DL',
-                id:2,
-                nav:'TranslationOfDL'
-
-            },
-            {
-                title:'Tourist Visa',
-                id:3,
-                nav:'TouristVisa'
-
-            },
+              title:'GCC Driving Licence',
+              id:4,
+              nav:'GCC Driving Licence'
+          },
+          {
+               title:'GCC ID',
+              id:5,
+              nav:'GCC ID'
+           }
+         
+           
 
         ] 
+        const  otherNationalList=[
+          {
+            title:'Home Country Driving License',
+            id:1,
+            nav:'HomeCountryDrivingLicense'
+        },
+        {
+          title:'Passport',
+          id:2,
+          nav:'Passport'
+      },
+      {
+          title:'Entry Stamp',
+          id:3,
+          nav:'EntryStamp'
+      },
+      {
+        title:'International Driving permit',
+        id:4,
+        nav:'InternationalDrivingPermit'
+    },
+          {
+            title:'Translation Of DL',
+            id:5,
+            nav:'TranslationOfDL'
+
+        },
+        {
+            title:'Tourist Visa',
+            id:6,
+            nav:'TouristVisa'
+
+        },
+      
+
+        ]
        const [isActiveTab,setIsActiveTab]=useState(1)
       return (
         <View style={{flex:1,alignItems:'center',backgroundColor:AppColors.offwhite}}>
@@ -149,7 +131,7 @@ import AppColors from '../../../../Constant/AppColors'
     <FlatList
     //  data={isActiveTab==1?ResidentUAE:GCCNational}
     style={{marginTop:10}}
-    data={isActiveTab == 1 ? ResidentUAE : isActiveTab == 2 ? GCCNational: isActiveTab == 3?  OtherNational:[]}
+    data={isActiveTab == 1 ? residentUAEList : isActiveTab == 2 ? gccNationalList : otherNationalList}
     extraData={isActiveTab}
     renderItem={({item})=>{
         return(

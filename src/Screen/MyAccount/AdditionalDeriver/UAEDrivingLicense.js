@@ -29,7 +29,7 @@ const UAEDrivingLicense = ({navigation}) => {
       />
       <View style={styles.BlueBox}>
         <View style={styles.heading}>
-          <Text style={styles.headingText}>UAE Driving </Text>
+          <Text style={styles.headingText}>UAE Driving Licence </Text>
         </View>
         <View
           style={{

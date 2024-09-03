@@ -1,3 +1,4 @@
+import { Dropdown } from "react-native-element-dropdown";
 
 const AppColors={
    blue:"#1B3D6B",
@@ -26,7 +27,8 @@ const AppColors={
   coupon:"#BCDCF2",
   line:'#425979',
   Line:'#E7E7E9',
-  pink:'#FF69B4'
+  pink:'#FF69B4',
+  Dropdown:'#E8E8E8'
  
 }
 

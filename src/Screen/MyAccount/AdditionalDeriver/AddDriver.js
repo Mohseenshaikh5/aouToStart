@@ -72,13 +72,14 @@ const styles = StyleSheet.create({
     backgroundColor:AppColors.offwhite
   },
   blueView: {
-    height: 139,
+    height: 153,
     width: 300,
     backgroundColor: AppColors.shineblue,
     // justifyContent: 'center',
     //  alignSelf:'flex-end'
     borderRadius:20,
-    marginBottom:30
+    marginBottom:30,
+    
   },
   redView: {
     width: 20,
