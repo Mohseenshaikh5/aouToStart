@@ -309,8 +309,8 @@ const EditBilling = ({ navigation }) => {
               </View>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.loginButton,{paddingLeft:5}]} 
-            // onPress={() => 
-            //   navigation.navigate('Billing')}
+             onPress={() => 
+               navigation.navigate('BillingAddress')}
               > 
               <View style={[styles.loginButtonContent,{backgroundColor:AppColors.lightblue}]}>
                 <Text style={[styles.loginButtonText,{color:AppColors.white}]}>Cancel</Text>

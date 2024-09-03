@@ -628,9 +628,9 @@ console.log(country)
             </View>
           </View> 
           {/* <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 }}> */}
-          <View style={{ marginTop: 5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+          <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
-            <View style={{ margin: 5 }}>
+            <View style={{ margin:5 }}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Email ID</Text>
             </View>
             {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue
@@ -695,7 +695,7 @@ console.log(country)
 </View>
 
 
-           <View style={{ marginTop: 10, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+           <View style={{ marginTop:17, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
 
             <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>

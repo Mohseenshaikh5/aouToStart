@@ -450,7 +450,7 @@ export default function DropDown({ DropDownvalue, setDropDownValue, DropDownitem
                     <TouchableOpacity
                         style={[
                             styles.itemContainer,
-                            { backgroundColor: DropDownvalue === item.value ? AppColors.blue : AppColors.Line }
+                            { backgroundColor: DropDownvalue === item.value ? AppColors.blue : AppColors.Dropdown }
                         ]}
                         onPress={() => {
                             setDropDownValue(item.value);

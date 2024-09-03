@@ -284,7 +284,7 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
               />
             {/* </View> */}
          
-     <View style={{flexDirection:'row',top:15,justifyContent:'space-between'}}>      
+     <View style={{flexDirection:'row',marginTop:15,justifyContent:'space-between'}}>      
    <View style={{marginLeft:5}}>
   <Text style={styles.text}>Select Gender</Text>
 
@@ -319,7 +319,7 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
 </View>
 </View>
 
-           <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10 }}>
+           <View style={{ marginTop:5, marginLeft: 10, justifyContent: 'center', marginEnd: 10 ,width: '100%',paddingHorizontal:10}}>
 
             <View style={{ margin:5}}>
               <Text style={{ color: AppColors.shineblue, fontWeight: '500', fontSize: 10 }}>Nationality*</Text>
@@ -371,12 +371,12 @@ style={{width:8,height:4,resizeMode:'contain',marginLeft:15}}
             </TouchableOpacity>
             <TouchableOpacity   
                 style={[styles.loginButton,{paddingLeft:5}]} 
-            
+                onPress={() => navigation.navigate('PersonalDetails')}
             // onPress={() => 
             //   navigation.navigate('Billing')}
               > 
               <View style={[styles.loginButtonContent,{backgroundColor:'white',borderColor:AppColors.shineblue,borderWidth:1}]}>
-                <Text style={[styles.loginButtonText,{color:AppColors.Iebony}]}>Cancle Edit</Text>
+                <Text style={[styles.loginButtonText,{color:AppColors.Iebony}]}>Cancel Edit</Text>
               </View>
             </TouchableOpacity>
             </View>
