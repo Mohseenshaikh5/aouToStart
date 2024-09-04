@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
   loginButton: {
     width: '50%',
     alignSelf: 'center',
-    // justifyContent:'space-evenly',
+    
     marginBottom: 25,
     marginTop: 5,
   },
@@ -400,5 +400,5 @@ const styles = StyleSheet.create({
     color: AppColors.blue,
   },
 });
-////////////////////////////////////////
+
 
