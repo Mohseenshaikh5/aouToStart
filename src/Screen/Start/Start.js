@@ -3,6 +3,7 @@ import React from 'react';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import AppColors from '../../Constant/AppColors';
 import AppImage from '../../Constant/AppImage';
+import AppFonts from '../../Constant/AppFonts';
 
 const Ready = ({ navigation }) => {
   return (
@@ -93,13 +94,14 @@ const styles = StyleSheet.create({
   },
   title: {
     color: AppColors.white,
-    fontSize: 20,
-    fontWeight: 'bold',
+    fontSize: 24,
+    fontFamily:AppFonts.RubikSemiBold
+    
   },
   description: {
     color: AppColors.white,
     marginTop: 8,
-    fontWeight: '500',
+  fontFamily:AppFonts.RubikMedium,
     fontSize: 14,
     lineHeight: 22, 
    

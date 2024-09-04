@@ -1,16 +1,17 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   View,
   Text,
   TouchableOpacity,
   FlatList,
   StyleSheet,
-  Image,
+  Dimensions,
 } from 'react-native';
-import AppImage from '../../../Constant/AppImage';
 import AppColors from '../../../Constant/AppColors';
 import AppFonts from '../../../Constant/AppFonts';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
+
+const { width, height } = Dimensions.get('window'); // Get screen width and height
 
 const categories = [
   'Free Delivery to your location, Abu Dhabi',
@@ -27,7 +28,7 @@ const Dropp = () => {
   const [selectedCategory, setSelectedCategory] = useState(
     'Choose Drop-off Location',
   );
-  const [pressedItem, setPressedItem] = useState(null); // New state for pressed item
+  const [pressedItem, setPressedItem] = useState(null);
   const navigation = useNavigation();
 
   const handleSelect = category => {
@@ -39,31 +40,36 @@ const Dropp = () => {
     if (!isDropdownVisible) return null;
 
     return (
-      <View style={styles.dropdown}>
-    <FlatList
-  data={categories}
-  renderItem={({ item, index }) => (
-    <TouchableOpacity
-      onPressIn={() => setPressedItem(item)} // Set pressed item
-      onPressOut={() => setPressedItem(null)} // Reset pressed item when released
-      onPress={() => handleSelect(item)}
-      style={[
-        styles.optionButton,
-        pressedItem === item && styles.pressedOptionButton, // Apply pressed style
-        index === categories.length - 1 && {
-          borderBottomEndRadius: 15,
-          borderBottomStartRadius: 15,
-        }, // Apply border radius to the last item
-      ]}
-    >
-      <Text style={styles.optionText}>{item}</Text>
-    </TouchableOpacity>
-  )}
-  keyExtractor={(item) => item}
-  showsVerticalScrollIndicator={false} // Hides the scroll indicator
-  style={{ maxHeight: 411 }} // Set maximum height for the dropdown
-/>
-
+      <View style={styles.dropdownContainer}>
+        <FlatList
+          data={categories}
+          renderItem={({ item, index }) => (
+            <TouchableOpacity
+              onPressIn={() => setPressedItem(item)}
+              onPressOut={() => setPressedItem(null)}
+              onPress={() => handleSelect(item)}
+              activeOpacity={1}  // Prevents dimming
+              style={[
+                styles.optionButton,
+                pressedItem === item && styles.pressedOptionButton,
+                index === categories.length - 1 && {
+                  borderBottomEndRadius: 15,
+                  borderBottomStartRadius: 15,
+                },
+              ]}>
+              <Text
+                style={[
+                  styles.optionText,
+                  pressedItem === item && { color: 'white' },
+                ]}>
+                {item}
+              </Text>
+            </TouchableOpacity>
+          )}
+          keyExtractor={item => item}
+          showsVerticalScrollIndicator={false} // Hides the scroll indicator
+          style={styles.list} // Apply border radius to the list container
+        />
       </View>
     );
   };
@@ -71,43 +77,13 @@ const Dropp = () => {
   return (
     <View style={styles.container}>
       <View
-        style={{
-          marginBottom: 5,
-          borderColor: AppColors.blue,
-          borderWidth: 1,
-          borderTopLeftRadius: 20,
-          borderTopRightRadius: 20,
-          borderRadius:12,
-          borderBottomLeftRadius: isDropdownVisible ? 0 : 20,
-          borderBottomRightRadius: isDropdownVisible ? 0 : 20,
-          paddingHorizontal: 20,
-        }}>
-      
-        {/* <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            marginTop: 10,
-          }}>
-          <Image
-            source={AppImage.locationn}
-            style={{width: 11, height: 14}}
-            resizeMode="contain"
-          />
-          <Text style={styles.label}>Drop-off Location</Text>
-        </View> */}
-
+        style={[
+          styles.dropdownHeader,
+          isDropdownVisible && styles.dropdownHeaderActive, // Adjust border radius based on visibility
+        ]}>
         <TouchableOpacity
           onPress={() => setDropdownVisible(!isDropdownVisible)}
-          style={[
-            styles.dropdownButton,
-            // !isDropdownVisible && {borderRadius: 20}, 
-          ]}>
-             {/* <Image
-            source={AppImage.locationn}
-            style={{width: 11, height: 14,marginRight:2}}
-            resizeMode="contain"
-          /> */}
+          style={styles.dropdownButton}>
           <Text style={styles.selectedText}>{selectedCategory}</Text>
         </TouchableOpacity>
       </View>
@@ -119,79 +95,62 @@ const Dropp = () => {
 
 const styles = StyleSheet.create({
   container: {},
+  dropdownHeader: {
+    borderColor: AppColors.blue,
+    borderWidth: 1,
+    borderRadius: 20,
+    paddingHorizontal: 20,
+    height: 40,
+    justifyContent: 'center',
+  },
+  dropdownHeaderActive: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+  },
   dropdownButton: {
-     padding: 10,
-    // borderTopLeftRadius: 20,
-    // borderTopRightRadius: 20,
-    borderRadius:30,
-    flexDirection:"row",
-    alignItems:"center",
-
-    paddingLeft:0
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: 0,
   },
   selectedText: {
     fontSize: 12,
     color: AppColors.Tab,
     fontFamily: AppFonts.RubikMedium,
   },
-  dropdownImage: {
-    width: 24,
-    height: 21,
-    marginLeft: 10,
-    resizeMode: 'contain',
-  },
-  dropdown: {
+  dropdownContainer: {
     backgroundColor: '#E8E8E8',
     borderColor: '#1B3D6B',
-    borderWidth: 1,
-    borderRadius: 5,
+    borderBottomWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
     width: '100%',
     position: 'absolute',
     top: 40,
     zIndex: 1000,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
-    height: 151,
+  },
+  list: {
+    maxHeight: 411,
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    overflow: 'hidden', // Ensures the borders are respected during scroll
   },
   optionButton: {
     padding: 10,
     borderBottomColor: '#1B3D6B',
     borderBottomWidth: 1,
-
   },
   pressedOptionButton: {
-    backgroundColor: AppColors.blue
+    backgroundColor: AppColors.Blue, // Set background color to blue when pressed
   },
   optionText: {
     fontSize: 12,
     color: AppColors.Tab,
     fontFamily: AppFonts.RubikMedium,
   },
-  icon: {
-    width: 17,
-    height: 15,
-    resizeMode: 'contain',
-  },
-  inputContainer: {
-    marginBottom: 5,
-    borderColor: AppColors.blue,
-    borderWidth: 1,
-    borderRadius: 12,
-    paddingHorizontal: 20,
-  },
-  inputContainerCoupen: {
-    marginBottom: 5,
-    borderColor: AppColors.blue,
-    borderWidth: 1,
-    borderRadius: 50,
-    paddingHorizontal: 20,
-    height: 34,
-  },
-  label: {
-    fontSize: 10,
-    color: AppColors.Blue,
-    fontFamily: AppFonts.RubikRegular,
-    paddingLeft: 3,
+  pressedOptionText: {
+    color: 'white', // Set text color to white when pressed
   },
 });
 
