@@ -42,7 +42,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>First Name*</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter your First Name"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -52,7 +52,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Last Name*</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter your Last Name"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -70,6 +70,8 @@ const QuotationRequest = ({navigation}) => {
                     paddingHorizontal: 15,
                     backgroundColor: AppColors.white,
                     borderRadius: 20,
+                    borderColor:"#1B3D6B",
+    borderWidth:1
                   }}>
                   <CountryPicker
                     {...{
@@ -100,7 +102,7 @@ const QuotationRequest = ({navigation}) => {
                 </View>
                 <TextInput
                   style={[styles.input, styles.phoneInput]}
-                  placeholder="Enter your text here"
+                  placeholder="Enter your Phone No"
                   placeholderTextColor={AppColors.gray}
                 />
               </View>
@@ -111,7 +113,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Email ID</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter your EmailID"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -121,7 +123,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Emirates*</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter your Emirates"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -131,7 +133,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Enquiry Type*</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter  Enquiry Type"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -141,7 +143,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Duration*</Text>
               <TextInput
                 style={styles.input}
-                placeholder="Enter your text here"
+                placeholder="Enter Duration"
                 placeholderTextColor={AppColors.gray}
               />
             </View>
@@ -151,7 +153,7 @@ const QuotationRequest = ({navigation}) => {
               <Text style={styles.label}>Additional Comments*</Text>
               <TextInput
                 style={[styles.input,{height:97}]}
-                placeholder="Enter your text here"
+                placeholder="Enter Additional Comments"
                 placeholderTextColor={AppColors.gray}
                 textAlignVertical="top"
               />
@@ -184,7 +186,7 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     width: '90%',
-    backgroundColor: "#1F366C",
+    // backgroundColor: "#1F366C",
     borderRadius: 20,
     alignItems: 'center',
     padding: 20,
@@ -195,14 +197,14 @@ const styles = StyleSheet.create({
   headingText: {
     fontSize: 16,
     fontFamily: AppFonts.RubikSemiBold,
-    color: AppColors.white,
+    color: "#1F366C",
   },
   inputGroup: {
     marginBottom: 5,
     width: '100%',
   },
   label: {
-    color: AppColors.white,
+    color: AppColors.blue,
     fontFamily: AppFonts.RubikMedium,
     fontSize: 10,
     marginBottom: 5,
@@ -213,6 +215,8 @@ const styles = StyleSheet.create({
     backgroundColor: AppColors.white,
     borderRadius: 20,
     fontFamily: AppFonts.RubikRegular,
+    borderColor:"#1B3D6B",
+    borderWidth:1
   },
   phoneInputContainer: {
     flexDirection: 'row',
@@ -237,10 +241,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     height: 35,
     borderRadius: 20,
-    backgroundColor: AppColors.golden,
+    backgroundColor: AppColors.lightblue,
   },
   submitButtonText: {
-    color: AppColors.Loginblack,
+    color: AppColors.white,
     fontSize: 14,
     fontFamily: AppFonts.RubikSemiBold,
   },
