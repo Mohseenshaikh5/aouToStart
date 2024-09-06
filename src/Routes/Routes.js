@@ -67,6 +67,7 @@ import importScreennew from '../Screen/MyAccount/AdditionalDeriver/importScreenn
 import TranslationOfDLimport from '../Screen/MyAccount/Document/OtherNational/TranslationOfDLimport';
 import TouristVisaimportnew from '../Screen/MyAccount/Document/OtherNational/TouristVisaimportnew';
 import EmiratesIDImportnew from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDImportnew';
+import Companyandlegal from '../Screen/CompanyandLegal/Companyandlegal';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -392,6 +393,11 @@ const Routes = () => {
             <Stack.Screen
           name="EmiratesIDImportnew"
           component={EmiratesIDImportnew}
+          options={{headerShown: false}}
+        />
+             <Stack.Screen
+          name="Companyandlegal"
+          component={Companyandlegal}
           options={{headerShown: false}}
         />
       </Stack.Navigator>
