@@ -5,6 +5,7 @@ import AppImage from '../../../Constant/AppImage';
 import AppColors from '../../../Constant/AppColors';
 import MapView from 'react-native-maps';
 import BottomTab from '../../../Components/BottomTab';
+import Bot from '../../Bottamtab/Bot';
 
 const LocationDetailsScreen = ({navigation}) => {
    
@@ -106,7 +107,8 @@ const LocationDetailsScreen = ({navigation}) => {
           
          </View>
         </View>
-         <BottomTab/>
+          <BottomTab isSelectedTitle={"Location"}/> 
+         
         </View> 
         
   );

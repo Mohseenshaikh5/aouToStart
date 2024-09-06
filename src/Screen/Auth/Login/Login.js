@@ -65,9 +65,11 @@ const Login = ({navigation}) => {
           </View>
         </View>
 
-        <View style={styles.forgotPasswordContainer}>
+        <TouchableOpacity 
+        onPress={() => navigation.navigate("ResetPassword")}
+         style={styles.forgotPasswordContainer}>
           <Text style={styles.forgotPasswordText}>Forget Password</Text>
-        </View>
+        </TouchableOpacity>
 
         <TouchableOpacity
           style={styles.loginButton}
@@ -305,7 +307,7 @@ const styles = StyleSheet.create({
     margin: 5,
   },
   forgotPasswordText: {
-    color: AppColors.Blue,
+    color: AppColors.white,
    fontFamily:AppFonts.RubikRegular,
     fontSize: 10,
   },

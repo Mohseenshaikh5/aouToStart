@@ -3,7 +3,7 @@ import { View, FlatList, Image, TouchableOpacity, StyleSheet } from 'react-nativ
 import AppImage from '../../Constant/AppImage';
 
 const carImages = [
-  { id: 1, src: AppImage.Carlistingcar },
+   { id: 1, src: AppImage.Carlistingcar },
   { id: 2, src: AppImage.Carlistingcar },
   { id: 3, src: AppImage.Carlistingcar },
 ];

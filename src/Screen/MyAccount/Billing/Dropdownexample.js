@@ -24,7 +24,7 @@ const DropdownComponent = ({ data, placeholder, onSelect }) => {
     if (!isDropdownVisible) return null;
 
     return (
-      <View style={styles.dropdown}>
+      <View style={styles.dropdownContainer}>
         <FlatList
           data={data}
           renderItem={({ item, index }) => (
@@ -32,6 +32,7 @@ const DropdownComponent = ({ data, placeholder, onSelect }) => {
               onPressIn={() => setPressedItem(item)}
               onPressOut={() => setPressedItem(null)}
               onPress={() => handleSelect(item)}
+              activeOpacity={1}  // Prevents dimming
               style={[
                 styles.optionButton,
                 pressedItem === item && styles.pressedOptionButton,
@@ -39,70 +40,91 @@ const DropdownComponent = ({ data, placeholder, onSelect }) => {
                   borderBottomEndRadius: 15,
                   borderBottomStartRadius: 15,
                 },
-              ]}
-            >
-              <Text style={styles.optionText}>{item}</Text>
+              ]}>
+              <Text
+                style={[
+                  styles.optionText,
+                  pressedItem === item && styles.pressedOptionText,
+                ]}>
+                {item}
+              </Text>
             </TouchableOpacity>
           )}
           keyExtractor={(item) => item}
           showsVerticalScrollIndicator={false}
-          style={{ maxHeight: 200 }} // Adjust height if necessary
+          style={styles.list} // Apply border radius to the list container
         />
       </View>
     );
   };
 
   return (
-    <View style={{ marginBottom: 0 }}>
+    <View style={styles.container}>
       <View
         style={[
-          styles.inputContainer,
-          isDropdownVisible && { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 },
-        ]}
-      >
+          styles.dropdownHeader,
+          isDropdownVisible && styles.dropdownHeaderActive, // Adjust border radius based on visibility
+        ]}>
         <TouchableOpacity
           onPress={() => setDropdownVisible(!isDropdownVisible)}
-          style={styles.dropdownButton}
-        >
+          style={styles.dropdownButton}>
           <Text
             style={[
               styles.selectedText,
               selectedItem === placeholder && { color: AppColors.grey },
-            ]}
-          >
+            ]}>
             {selectedItem}
           </Text>
         </TouchableOpacity>
       </View>
+
       {renderDropdown()}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {},
+  dropdownHeader: {
+    borderColor: AppColors.blue,
+    borderWidth: 1,
+    borderRadius: 20,
+    paddingHorizontal: 20,
+    height: 40,
+    justifyContent: 'center',
+  },
+  dropdownHeaderActive: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0,
+  },
   dropdownButton: {
-    height: 35,
-    borderRadius: 30,
     flexDirection: 'row',
     alignItems: 'center',
+    paddingLeft: 0,
   },
   selectedText: {
     fontSize: 12,
     color: AppColors.Tab,
     fontFamily: AppFonts.RubikMedium,
   },
-  dropdown: {
+  dropdownContainer: {
     backgroundColor: '#E8E8E8',
     borderColor: '#1B3D6B',
-    borderWidth: 1,
-    borderRadius: 5,
+    borderBottomWidth: 1,
+    borderLeftWidth: 1,
+    borderRightWidth: 1,
     width: '100%',
     position: 'absolute',
-    top: 35,
+    top: 40,
     zIndex: 1000,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
-    maxHeight: 200, // Adjust as necessary
+  },
+  list: {
+    maxHeight: 200, // Adjust height if necessary
+    borderBottomLeftRadius: 20,
+    borderBottomRightRadius: 20,
+    overflow: 'hidden', // Ensures the borders are respected during scroll
   },
   optionButton: {
     padding: 10,
@@ -110,18 +132,15 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   pressedOptionButton: {
-    backgroundColor: AppColors.blue,
+    backgroundColor: AppColors.blue, // Set background color to blue when pressed
   },
   optionText: {
     fontSize: 12,
     color: AppColors.Tab,
     fontFamily: AppFonts.RubikMedium,
   },
-  inputContainer: {
-    borderColor: AppColors.blue,
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 20,
+  pressedOptionText: {
+    color: 'white', // Set text color to white when pressed
   },
 });
 

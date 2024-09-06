@@ -13,17 +13,19 @@ import AppColors from '../../../../Constant/AppColors'
             {
                 title:'Home Country Driving License',
                 id:1,
-                nav:'HomeCountryDrivingLicense'
+                nav:'HomeCountryDrivingLicense',
+                
             },
             {
                 title:'UAE Driving License',
                 id:2,
-                nav:'UAEDrivingLicense'
+                nav:'UAEDrivingLicense',
+                
             },
             {
                 title:'Emirates ID',
                 id:3,
-                nav:'EmiratesID'
+                nav:'EmiratesID',
             }
         ]
 
@@ -96,7 +98,8 @@ import AppColors from '../../../../Constant/AppColors'
         ]
        const [isActiveTab,setIsActiveTab]=useState(1)
       return (
-        <View style={{flex:1,alignItems:'center',backgroundColor:AppColors.offwhite}}>
+        <View style={{flex:1,alignItems:'center'}}>
+        {/* <View style={{flex:1,alignItems:'center',backgroundColor:AppColors.offwhite}}> */}
          <CustomeHeaderBack backgroundColor={AppColors.white} title={''}
   titleColor={AppColors.white} titlestyle={{fontWeight:600,fontSize:16}}
   rightBtn={
@@ -129,13 +132,13 @@ import AppColors from '../../../../Constant/AppColors'
     </View>
    
     <FlatList
-    //  data={isActiveTab==1?ResidentUAE:GCCNational}
-    style={{marginTop:10}}
+    style={{marginTop:15}}
     data={isActiveTab == 1 ? residentUAEList : isActiveTab == 2 ? gccNationalList : otherNationalList}
     extraData={isActiveTab}
     renderItem={({item})=>{
         return(
           <TouchableOpacity
+          // style={{ backgroundColor:'yellow'}}
           onPress={() => {
               if (item.nav) {
                   navigation.navigate(item.nav);
@@ -145,9 +148,11 @@ import AppColors from '../../../../Constant/AppColors'
             <View> 
 
             
-            <View style={{flexDirection:'row',width:'100%',justifyContent:'space-between',marginVertical:15}} >
+            <View style={{flexDirection:'row',width:'100%',justifyContent:'space-between',marginVertical:10}} >
             <View style={styles.textWrapper}>
-                  <Text style={styles.text}>{item?.title}</Text>
+                   <Text style={styles.text}>{item?.title}</Text> 
+                  {/* <Text style={[styles.text, { backgroundColor:'red' }]}>{item?.title}</Text> */}
+
                 </View>
                 <View style={styles.caretstyle}>
                 <Image
@@ -157,7 +162,7 @@ import AppColors from '../../../../Constant/AppColors'
                 />
                 </View>
               </View>
-              <View style={{height:0.48,width:'70%',backgroundColor:AppColors.Line,alignSelf:'center'}}>
+              <View style={{height:0.48,width:'70%',backgroundColor:AppColors.Line,alignSelf:'center',marginVertical:10}}>
             
             </View>
               </View>
@@ -207,7 +212,7 @@ import AppColors from '../../../../Constant/AppColors'
               />
               </View>
             </View> */}
-            <View style={{height:0.48,width:244,backgroundColor:AppColors.line,marginRight:30}}>
+            <View style={{height:0.48,width:244,backgroundColor:AppColors.red,marginRight:30}}>
             
             </View>
             <BottomTab/>
@@ -218,7 +223,6 @@ import AppColors from '../../../../Constant/AppColors'
     export default ResidentUAE 
     const styles = StyleSheet.create({
       text:{
-       
         fontWeight:'500',
         fontSize:14,
         color:AppColors.Tab
@@ -226,7 +230,7 @@ import AppColors from '../../../../Constant/AppColors'
       textWrapper: {
 
        
-     flexDirection: 'row',
+     flxDirection: 'row',
      marginLeft:35
     
         

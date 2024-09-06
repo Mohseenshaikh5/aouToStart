@@ -4,7 +4,7 @@ import AppImage from '../Constant/AppImage'
 import AppColors from '../Constant/AppColors'
 import { useNavigation } from '@react-navigation/native'
 
-const BottomTab = () => {
+const BottomTab = ({isSelectedTitle}) => {
   const navigation=useNavigation()
   const Screen=[{
     title:'Location',
@@ -16,7 +16,7 @@ const BottomTab = () => {
     title:'Our Fleet',
     image: AppImage.Fleet,
     selected:false,
-    nav:'OurFleet'
+    nav:'Fleet'
   },
   {
     title:'Home',
@@ -32,12 +32,19 @@ const BottomTab = () => {
   },
   {
     title:'My Account',
-    image: AppImage.Accountwhite,
-    selected:true,
-    nav:'Account'
+    image:isSelectedTitle?AppImage?.AccountActive: AppImage.Accountwhite,
+    selected:isSelectedTitle?false:true, 
+    nav:'MyAccount'
   }
 ]
 
+Screen?.map(i=>{
+  if(isSelectedTitle==i?.title)
+  {
+    i.selected=true
+  }
+  return i
+})
   return (
     <View style={{width:'100%',height:80,backgroundColor:'white',flexDirection:'row',paddingTop:10,position:'absolute',bottom:0}}>
       <FlatList
@@ -49,7 +56,13 @@ const BottomTab = () => {
          <TouchableOpacity
          onPress={()=>{
           if(item?.nav){
-            navigation.navigate(item?.nav)
+            navigation.navigate('MyDrawer', {
+              screen: 'Home',
+              params: {
+                screen: item?.nav,
+              },
+            });
+            // navigation.navigate("MyDrawer",{screen:"Home",{screen:"Home"}})
           }
          }}
          
@@ -58,7 +71,7 @@ const BottomTab = () => {
           {/* <View style={{width:'85%',height:60,backgroundColor:item?.selected?AppColors?.Blue:'white',alignItems:'center',justifyContent:'center',borderRadius:10}}> */}
          <Image
        source={item?.image}
-       style={styles.icon}
+       style={[styles.icon,{tintColor:item?.selected?AppColors.white:AppColors.black}]}
        />
        <View style={styles.bottomtext}>
          <Text style={{fontSize:12,fontWeight:500,color:item?.selected?AppColors?.white:AppColors.Tab}}

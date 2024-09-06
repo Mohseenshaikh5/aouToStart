@@ -87,5 +87,11 @@ export default AppImages = {
   locationwhite: require('../assest/Images/locationwhite.png'),
   whitefleet: require('../assest/Images/fleetwhite.png'),
   back: require('../assest/Images/back.png'),
-  homeinactive: require('../assest/Images/homeinactive.png')
+  homeinactive: require('../assest/Images/homeinactive.png'),
+  Car1:require('../assest/Images/Car1.png'),
+  Car2:require('../assest/Images/Car2.png'),
+  Car3:require('../assest/Images/Car3.png'),
+  Car4:require('../assest/Images/Car4.png'),
+  
+
 };
