@@ -90,5 +90,10 @@ export default AppImages = {
   homeinactive: require('../assest/Images/homeinactive.png'),
 Dropdown: require('../assest/Images/Dropdownblack.png'),
 Companyandlegal: require('../assest/Images/companyandlegal.png'),
+  Car1:require('../assest/Images/Car1.png'),
+  Car2:require('../assest/Images/Car2.png'),
+  Car3:require('../assest/Images/Car3.png'),
+  Car4:require('../assest/Images/Car4.png'),
+  
 
 };

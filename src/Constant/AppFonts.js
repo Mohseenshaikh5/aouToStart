@@ -34,4 +34,5 @@ export default {
   MontserratSemiBoldItalic: 'Montserrat-SemiBoldItalic',
   MontserratThin: 'Montserrat-Thin',
   MontserratThinItalic: 'Montserrat-ThinItalic',
+  
 };

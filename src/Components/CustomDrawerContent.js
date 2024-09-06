@@ -1,120 +1,136 @@
-import { Image, ScrollView, StyleSheet, Text, View,TouchableOpacity } from 'react-native';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+} from 'react-native';
 import React from 'react';
 import AppColors from '../Constant/AppColors';
 import AppImage from '../Constant/AppImage';
 
-import { FlatList } from 'react-native-gesture-handler';
+import {FlatList} from 'react-native-gesture-handler';
+import AppFonts from '../Constant/AppFonts';
 
-const CustomDrawerContent = (props) => {
-const CustomScreen=[{
-  title:'Home',
-  image: AppImage.House,
-  nav: 'Home'
-},{
-  title:'BOOK A CAR',
-  image: AppImage.car,
-  nav: 'BookCar'
-},
+const CustomDrawerContent = props => {
+  const CustomScreen = [
+    {
+      title: 'Home',
+      image: AppImage.House,
+      nav: 'Home',
+    },
+    {
+      title: 'BOOK A CAR',
+      image: AppImage.car,
+      nav: 'BookCar',
+    },
 
-{
-  title:'MY ACCOUNT',
-  image: AppImage.account,
-  nav: 'MyAccount'
-  // nav: 'Account'
-},
-{
-  title:'MY BOOKING',
-  image: AppImage.booking,
-  nav: 'MY BOOKING'
-},
-{
-  title:'OUR LOCATION',
-  image: AppImage.location,
-  nav: 'Location'
-},
-// {
-//   title:"FAQ'S SELF DRIVE",
-//   image: AppImage.FAQ,
-//   nav: "FAQ"
-// },
-{
-  title:'SUPPORT',
-  image: AppImage.support,
-  nav: 'Support'
-},
-// {
-//   title:'SHARE',
-//   image: AppImage.share,
-//   nav: 'SHARE'
-// },
-// {
-//   title:'NOTIFICATION',
-//   image: AppImage.notification,
-//   nav: 'Notification'
-// },
-{
-  title:'OFFERS',
-  image: AppImage.discount,
-  nav: 'Offers'
-},
-// {
-//   title:'REFERS & EARN',
-//   image: AppImage.earn,
-//   nav: 'earn'
-// },
-// {
-//   title:'RATE US',
-//   image: AppImage.rate,
-//   nav: 'RateUs'
-// }
+    {
+      title: 'MY ACCOUNT',
+      image: AppImage.account,
+      nav: 'MyAccount',
+      // nav: 'Account'
+    },
+    {
+      title: 'MY BOOKING',
+      image: AppImage.booking,
+      nav: 'MY BOOKING',
+    },
+    {
+      title: 'OUR LOCATION',
+      image: AppImage.location,
+      nav: 'Location',
+    },
+    // {
+    //   title:"FAQ'S SELF DRIVE",
+    //   image: AppImage.FAQ,
+    //   nav: "FAQ"
+    // },
+    {
+      title: 'SUPPORT',
+      image: AppImage.support,
+      nav: 'Support',
+    },
+    // {
+    //   title:'SHARE',
+    //   image: AppImage.share,
+    //   nav: 'SHARE'
+    // },
+    // {
+    //   title:'NOTIFICATION',
+    //   image: AppImage.notification,
+    //   nav: 'Notification'
+    // },
+    {
+      title: 'OFFERS',
+      image: AppImage.discount,
+      nav: 'Offers',
+    },
 
-]
+    {
+      title: 'Company And Legal',
+      image: AppImage.Companyandlegal,
+      nav: 'Companyandlegal',
+    },
+    // {
+    //   title:'REFERS & EARN',
+    //   image: AppImage.earn,
+    //   nav: 'earn'
+    // },
+    // {
+    //   title:'RATE US',
+    //   image: AppImage.rate,
+    //   nav: 'RateUs'
+    // }
+  ];
 
   return (
-    <ScrollView
-    style={{backgroundColor:AppColors.shineblue}}> 
+    <ScrollView style={{backgroundColor: AppColors.shineblue}}>
       <View style={styles.container}>
-        <View style={{justifyContent:'center',alignItems:'center'}}>
-        <View style={styles.header}>
-          <Image
-            source={AppImage.Logo}
-            style={styles.image}
-          />
-          <View style={styles.textcontainer}>
-            <Text style={styles.text}>autostrad</Text>
+        <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={styles.header}>
+            <Image source={AppImage.Logo} style={styles.image} />
+            <View style={styles.textcontainer}>
+              <Text style={styles.text}>autostrad</Text>
+            </View>
           </View>
         </View>
       </View>
-      </View>
       <FlatList
-      data={CustomScreen}
-      renderItem={({item})=>{
-        return(
-      <View style={{backgroundColor:AppColors.Blue}}>
-        {/* dont give hight to drawer */}
-       
-      <View style={{width:'100%'}}>
-        <View style={{flexDirection:'row'}}>
-          
-        <Image
-       source={item?.image}
-       style={styles.Image}
-            />
-       
-      <View style={styles.design}>
-      <Text style={styles.textdesign} onPress={()=>{props.navigation.navigate(item?.nav)}}>{item?.title}</Text>
-   
-       </View>
-     
-        </View>
-        <View style={{height:0.48,width:'93%',backgroundColor:AppColors.line,marginLeft:10}}>
-        </View>
-        </View>
-        </View>
-       
-      )}
-      }/>
-        {/* <View style={{height:0.5,width:'92%',backgroundColor:AppColors.line,marginLeft:10}}>
+        data={CustomScreen}
+        renderItem={({item}) => {
+          return (
+            <View style={{backgroundColor: AppColors.Blue}}>
+              {/* dont give hight to drawer */}
+
+              <View style={{width: '100%'}}>
+                <View style={{flexDirection: 'row'}}>
+                  <Image source={item?.image} style={styles.Image} />
+
+                  <View style={styles.design}>
+                    <Text
+                      style={styles.textdesign}
+                      onPress={() => {
+                        props.navigation.navigate(item?.nav);
+                      }}>
+                      {item?.title}
+                    </Text>
+                  </View>
+                </View>
+                <View
+                  style={{
+                    height: 0.48,
+                    width: '93%',
+                    backgroundColor: AppColors.line,
+                    marginLeft: 10,
+                  }}></View>
+              </View>
+            </View>
+          );
+        }}
+      />
+      {/* <View style={{height:0.5,width:'92%',backgroundColor:AppColors.line,marginLeft:10}}>
         </View>
         <View style={{flexDirection:'row'}}>
        <Image
@@ -237,43 +253,36 @@ const CustomScreen=[{
       <Text style={styles.textdesign} onPress={()=>{props.navigation.navigate('RateUs')}}>RATE US</Text>
        </View>
        </View> */}
-       
-      
-      
-   <TouchableOpacity style={styles.logoutButton} onPress={() =>{props.navigation.navigate('Login')}}> 
-              <View style={styles.logoutButtonContent}>
-              <Image
-                source={AppImage.logout}
-                style={styles.logout}
-                />
-                <Text style={styles.loginButtonText}>Logout</Text>
-                
-              </View>
-            </TouchableOpacity>
-         {/* </View>
+
+      <TouchableOpacity
+        style={styles.logoutButton}
+        onPress={() => {
+          props.navigation.navigate('Login');
+        }}>
+        <View style={styles.logoutButtonContent}>
+          <Image source={AppImage.logout} style={styles.logout} />
+          <Text style={styles.loginButtonText}>Logout</Text>
+        </View>
+      </TouchableOpacity>
+      {/* </View>
          </View> */}
-       
     </ScrollView>
   );
 };
 
 export default CustomDrawerContent;
 
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    
-    
   },
   header: {
     width: '100%',
-    height:100,
+    height: 100,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingTop:25,
-   
+    paddingTop: 25,
   },
   image: {
     width: 24,
@@ -294,9 +303,10 @@ const styles = StyleSheet.create({
     width: 28,
     margin: 10,
     marginLeft: 10,
+    resizeMode:"contain"
   },
   textdesign: {
-    fontWeight: '500',
+   fontFamily:AppFonts.RubikMedium,
     fontSize: 14,
     color: AppColors.white,
     marginLeft: 5,
@@ -314,7 +324,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     // justifyContent:'center',
     // alignItems:'center'
-
   },
   loginButtonText: {
     color: AppColors.blue,
@@ -325,8 +334,7 @@ const styles = StyleSheet.create({
   logout: {
     width: 23,
     height: 25,
-    marginLeft:25
-    
+    marginLeft: 25,
   },
   locationIcon: {
     width: 20,
@@ -361,5 +369,4 @@ const styles = StyleSheet.create({
     marginLeft: 15,
   },
 });
-
 
