@@ -1,9 +1,6 @@
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import { Button, View, StyleSheet, Share } from 'react-native';
-
-
-
 import BookCar from '../Dashboard/BookCar/BookCar';
 import Home from '../Dashboard/HOME/Home';
 import Account from '../Dashboard/Account/Account';
@@ -35,7 +32,7 @@ const MyDrawer = ({ navigation }) => {
         <Drawer.Screen name="Support" component={Support}/>
         <Drawer.Screen name="SHARE" component={SHARE}/>
         <Drawer.Screen name="Notification" component={Notification}/>
-        <Drawer.Screen name="Offers" component={Offers}/>
+        <Drawer.Screen name="Offers" component={Offers}  options={{headerShown:false}}/>
         <Drawer.Screen name="RateUs" component={RateUs}/>
 
       </Drawer.Navigator>

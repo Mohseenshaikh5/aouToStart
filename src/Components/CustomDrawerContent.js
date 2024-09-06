@@ -38,51 +38,51 @@ const CustomDrawerContent = props => {
       nav: 'MY BOOKING',
     },
     {
-      title: 'FAQ',
+      title: 'Our Location',
       image: AppImage.location,
+      nav: 'Location',
+    },
+    {
+      title: 'FAQ',
+      image: AppImage.faq,
       nav: 'FaqScreen',
     },
-    // {
-    //   title:"FAQ'S SELF DRIVE",
-    //   image: AppImage.FAQ,
-    //   nav: "FAQ"
-    // },
+
     {
       title: 'Support',
       image: AppImage.support,
       nav: 'Support',
     },
-    // {
-    //   title:'SHARE',
-    //   image: AppImage.share,
-    //   nav: 'SHARE'
-    // },
-    // {
-    //   title:'NOTIFICATION',
-    //   image: AppImage.notification,
-    //   nav: 'Notification'
-    // },
     {
-      title: 'Offres',
+      title: 'Share',
+      image: AppImage.share,
+      nav: 'SHARE',
+    },
+    {
+      title: 'Notification',
+      image: AppImage.notification,
+      nav: 'Notification',
+    },
+    {
+      title: 'Offers',
       image: AppImage.discount,
       nav: 'Offers',
     },
-
+    {
+      title: 'Refers & Earn',
+      image: AppImage.earn,
+      nav: 'earn',
+    },
+    {
+      title: 'Rate Us',
+      image: AppImage.rate,
+      nav: 'RateUs',
+    },
     {
       title: 'Company And Legal',
       image: AppImage.Companyandlegal,
       nav: 'Companyandlegal',
     },
-    // {
-    //   title:'REFERS & EARN',
-    //   image: AppImage.earn,
-    //   nav: 'earn'
-    // },
-    // {
-    //   title:'RATE US',
-    //   image: AppImage.rate,
-    //   nav: 'RateUs'
-    // }
   ];
 
   return (
@@ -303,10 +303,9 @@ const styles = StyleSheet.create({
     width: 28,
     margin: 10,
     marginLeft: 10,
-    resizeMode:"contain"
   },
   textdesign: {
-   fontFamily:AppFonts.RubikMedium,
+  fontFamily:AppFonts.RubikMedium,
     fontSize: 14,
     color: AppColors.white,
     marginLeft: 5,
@@ -328,7 +327,7 @@ const styles = StyleSheet.create({
   loginButtonText: {
     color: AppColors.blue,
     fontSize: 12,
-    fontWeight: '600',
+   fontFamily:AppFonts.RubikSemiBold,
     marginLeft: 15,
   },
   logout: {
@@ -369,4 +368,3 @@ const styles = StyleSheet.create({
     marginLeft: 15,
   },
 });
-

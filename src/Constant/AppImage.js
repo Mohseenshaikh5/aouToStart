@@ -98,5 +98,9 @@ BusDriver:require('../assest/Images/BusDriver.png'),
 plusblue:require('../assest/Images/plusblue.png'),
 clossblue:require('../assest/Images/clossblue.png'),
 
+  dailycomute:require('../assest/Images/dailycomute.png'),
+ 
+  faq:require('../assest/Images/FAQ.png')
+  
 
 };
