@@ -69,6 +69,8 @@ import TouristVisaimportnew from '../Screen/MyAccount/Document/OtherNational/Tou
 import EmiratesIDImportnew from '../Screen/MyAccount/Document/EmiratesID/EmiratesIDImportnew';
 import SpecialOffers from '../Screen/Dashboard/Offers/SpacialOffer';
 import Companyandlegal from '../Screen/CompanyandLegal/Companyandlegal';
+import Contactus from '../Screen/CompanyandLegal/Contactus';
+import Career from '../Screen/CompanyandLegal/Career';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -406,6 +408,17 @@ const Routes = () => {
           component={SpecialOffers}
           options={{headerShown: false}}
         />
+         <Stack.Screen
+          name="Contactus"
+          component={Contactus}
+          options={{headerShown: false}}
+        /> 
+        
+        <Stack.Screen
+        name="Career"
+        component={Career}
+        options={{headerShown: false}}
+      />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -12,6 +12,7 @@ import AppImage from '../../Constant/AppImage';
 import AppFonts from '../../Constant/AppFonts';
 import AppColors from '../../Constant/AppColors';
 import CustomCarousel from './CustomCarousel';
+import BottomTab from '../../Components/BottomTab';
 
 const CarDetails = ({navigation}) => {
   const features = [
@@ -75,6 +76,9 @@ const CarDetails = ({navigation}) => {
             backgroundColor: 'white',
             borderColor: '#E7E7E9',
             borderRadius: 10,
+            margin:20,
+            elevation:1,
+            marginBottom:90
           }}>
           <Text style={styles.carName}>Mitsubishi Attrage</Text>
           <View >
@@ -188,6 +192,7 @@ const CarDetails = ({navigation}) => {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      <BottomTab isSelectedTitle={'Our Fleet'}  />
     </View>
   );
 };
@@ -195,7 +200,7 @@ const CarDetails = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
+   
     backgroundColor: '#f4f4f4',
   },
   carImage: {
@@ -293,6 +298,7 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     flexDirection: 'row',
+    padding:20,
     alignItems: 'center',
     justifyContent: 'space-between', // Evenly distribute space between elements
     height: 56, // Height of the header

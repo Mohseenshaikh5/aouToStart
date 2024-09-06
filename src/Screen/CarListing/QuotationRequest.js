@@ -13,6 +13,7 @@ import AppColors from '../../Constant/AppColors';
 import CountryPicker from 'react-native-country-picker-modal';
 import AppFonts from '../../Constant/AppFonts';
 import AppImage from '../../Constant/AppImage';
+import BottomTab from '../../Components/BottomTab';
 const QuotationRequest = ({navigation}) => {
   const [countryCode, setCountryCode] = useState('IN');
   const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
@@ -168,6 +169,8 @@ const QuotationRequest = ({navigation}) => {
           </View>
         </View>
       </ScrollView>
+      <BottomTab isSelectedTitle={'Our Fleet'}  />
+
     </View>
   );
 };
@@ -179,10 +182,13 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   outerContainer: {
-    backgroundColor: 'white',
+  
     justifyContent: 'center',
     alignItems: 'center',
     paddingBottom: 80,
+   
+    marginBottom:80,
+    
   },
   innerContainer: {
     width: '90%',

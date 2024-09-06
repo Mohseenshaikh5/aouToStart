@@ -21,24 +21,24 @@ const CustomDrawerContent = props => {
       nav: 'Home',
     },
     {
-      title: 'BOOK A CAR',
+      title: 'Book A Car',
       image: AppImage.car,
       nav: 'BookCar',
     },
 
     {
-      title: 'MY ACCOUNT',
+      title: 'My Account',
       image: AppImage.account,
       nav: 'MyAccount',
       // nav: 'Account'
     },
     {
-      title: 'MY BOOKING',
+      title: 'My Booking',
       image: AppImage.booking,
       nav: 'MY BOOKING',
     },
     {
-      title: 'OUR LOCATION',
+      title: 'Our Location',
       image: AppImage.location,
       nav: 'Location',
     },
@@ -48,7 +48,7 @@ const CustomDrawerContent = props => {
     //   nav: "FAQ"
     // },
     {
-      title: 'SUPPORT',
+      title: 'Support',
       image: AppImage.support,
       nav: 'Support',
     },
@@ -63,7 +63,7 @@ const CustomDrawerContent = props => {
     //   nav: 'Notification'
     // },
     {
-      title: 'OFFERS',
+      title: 'Offres',
       image: AppImage.discount,
       nav: 'Offers',
     },
