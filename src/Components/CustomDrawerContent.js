@@ -32,41 +32,41 @@ const CustomScreen=[{
   image: AppImage.location,
   nav: 'Location'
 },
-// {
-//   title:"FAQ'S SELF DRIVE",
-//   image: AppImage.FAQ,
-//   nav: "FAQ"
-// },
+{
+  title:"FAQ'S SELF DRIVE",
+  image: AppImage.FAQ,
+  nav: "FAQ"
+},
 {
   title:'SUPPORT',
   image: AppImage.support,
   nav: 'Support'
 },
-// {
-//   title:'SHARE',
-//   image: AppImage.share,
-//   nav: 'SHARE'
-// },
-// {
-//   title:'NOTIFICATION',
-//   image: AppImage.notification,
-//   nav: 'Notification'
-// },
+{
+  title:'SHARE',
+  image: AppImage.share,
+  nav: 'SHARE'
+},
+{
+  title:'NOTIFICATION',
+  image: AppImage.notification,
+  nav: 'Notification'
+},
 {
   title:'OFFERS',
   image: AppImage.discount,
   nav: 'Offers'
 },
-// {
-//   title:'REFERS & EARN',
-//   image: AppImage.earn,
-//   nav: 'earn'
-// },
-// {
-//   title:'RATE US',
-//   image: AppImage.rate,
-//   nav: 'RateUs'
-// }
+{
+  title:'REFERS & EARN',
+  image: AppImage.earn,
+  nav: 'earn'
+},
+{
+  title:'RATE US',
+  image: AppImage.rate,
+  nav: 'RateUs'
+}
 
 ]
 

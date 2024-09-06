@@ -92,6 +92,9 @@ export default AppImages = {
   Car2:require('../assest/Images/Car2.png'),
   Car3:require('../assest/Images/Car3.png'),
   Car4:require('../assest/Images/Car4.png'),
+  dailycomute:require('../assest/Images/dailycomute.png')
+ 
+  
   
 
 };
