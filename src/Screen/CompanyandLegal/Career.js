@@ -11,6 +11,7 @@ import {
 import AppImage from '../../Constant/AppImage';
 import AppFonts from '../../Constant/AppFonts';
 import AppColors from '../../Constant/AppColors';
+import BottomTab from '../../Components/BottomTab';
 
 const CarDetails = ({navigation}) => {
   const features = [
@@ -216,6 +217,8 @@ Don't miss out! Share this post with anyone who might be interested!            
         
         </View>
       </ScrollView>
+      <BottomTab isSelectedTitle={"Home"}/>
+
     </View>
   );
 };
@@ -225,6 +228,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 20,
     backgroundColor: '#f4f4f4',
+    paddingBottom:90
   },
   carImage: {
     width: 300,

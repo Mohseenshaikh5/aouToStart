@@ -70,16 +70,16 @@ const App = () => {
            <Drop/>
           <ScrollView showsVerticalScrollIndicator={false}>
       <FlatList
-        horizontal
+        // horizontal
         data={cars}
         renderItem={({ item }) => <CarItem car={item} />}
         keyExtractor={(item) => item.id}
         style={styles.flatList}
         showsHorizontalScrollIndicator={false}
-      ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
-      ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
+      // ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
+      // ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       />
-      <FlatList
+      {/* <FlatList
         horizontal
         data={cars}
         renderItem={({ item }) => <CarItem car={item} />}
@@ -88,7 +88,7 @@ const App = () => {
         showsHorizontalScrollIndicator={false}
         ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
         ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
-      />
+      /> */}
     </ScrollView>
     </View>
     
@@ -99,6 +99,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#E7E7E9',
+    paddingHorizontal:20
    
    
   },
@@ -112,13 +113,14 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     marginHorizontal: 5,
-    width: 300,
+   
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowOffset: { width: 0, height: 2 },
     shadowRadius: 8,
     elevation: 5,
-    marginBottom:10
+    marginBottom:10,
+    alignItems:"center",
     // marginVertical:10
   },
   carImage: {
@@ -165,7 +167,9 @@ const styles = StyleSheet.create({
     justifyContent:"flex-end",
     paddingHorizontal:10,
     flexDirection:"row",
-    alignItems:"center"
+    alignItems:"center",
+    width:"70%"
+
   },
   enquireText: {
     color: '#fff',
@@ -181,7 +185,8 @@ const styles = StyleSheet.create({
     marginTop: 10,
     height:30,
     alignItems:"center",
-    justifyContent:"center"
+    justifyContent:"center",
+    width:"70%"
   },
   moreText: {
     color: AppColors.Tab,

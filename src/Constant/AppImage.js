@@ -95,6 +95,8 @@ Companyandlegal: require('../assest/Images/companyandlegal.png'),
   Car3:require('../assest/Images/Car3.png'),
   Car4:require('../assest/Images/Car4.png'),
 BusDriver:require('../assest/Images/BusDriver.png'),
+plusblue:require('../assest/Images/plusblue.png'),
+clossblue:require('../assest/Images/clossblue.png'),
 
 
 };

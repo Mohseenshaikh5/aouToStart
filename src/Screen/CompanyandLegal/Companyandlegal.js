@@ -10,6 +10,7 @@ import {
 import AppFonts from '../../Constant/AppFonts';
 import AppColors from '../../Constant/AppColors';
 import AppImage from '../../Constant/AppImage';
+import BottomTab from '../../Components/BottomTab';
 
 const data = [
   {id: '1', title: 'Contact Us',nav:"Contactus"},
@@ -42,6 +43,8 @@ const Compantandlegel = ({navigation}) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
+            <BottomTab isSelectedTitle={"Home"}/>
+
     </View>
   );
 };

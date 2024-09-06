@@ -141,7 +141,7 @@ const LocationDetailsScreen = ({navigation}) => {
           </View> */}
         </View>
       </View>
-      {/* <BottomTab isSelectedTitle={'Location'} /> */}
+      <BottomTab isSelectedTitle={"Home"}/>
     </View>
   );
 };
