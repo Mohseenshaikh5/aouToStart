@@ -1,10 +1,11 @@
-import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Dimensions, FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppImage from '../../../Constant/AppImage'
 import AppColors from '../../../Constant/AppColors'
 import AppFonts from '../../../Constant/AppFonts'
 // import AppFonts from '../../../Constant/AppFonts'
+const {width,height}=Dimensions?.get('window')
 
 const SpecialOffers = ({navigation}) => {
 
@@ -99,7 +100,9 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikBold
   },
   OffersContainer: {
-    width: '90%',
+    // width: '90%',
+    width: width*0.96,
+
     backgroundColor: 'white',
     padding: 10,
     // margin: 20,
@@ -108,6 +111,7 @@ const styles = StyleSheet.create({
   carimage: {
     height: 165,
     width: 327,
+    //width: width*0.85,
     borderRadius: 12,
     resizeMode: 'contain',
   },

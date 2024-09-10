@@ -149,6 +149,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     flexDirection: "row",
   },
+
   enquireText: {
     color: '#fff',
     textAlign: 'center',
@@ -156,7 +157,8 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikMedium
   },
   more: {
-    backgroundColor: '#FFCE8B',
+    backgroundColor: '#349FD8',
+
     borderRadius: 50,
     marginTop: 10,
     height: 35,
@@ -165,7 +167,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   moreText: {
-    color: AppColors.Tab,
+    color: AppColors.white,
     textAlign: 'center',
     fontSize: 10,
     fontFamily: AppFonts.RubikMedium

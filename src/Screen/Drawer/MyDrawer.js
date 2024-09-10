@@ -6,7 +6,7 @@ import Home from '../Dashboard/HOME/Home';
 import Account from '../Dashboard/Account/Account';
 // import Booking from '../Dashboard/Booking/Booking';
 import Earn from '../Dashboard/Earn/Earn';
-import FAQ from '../Dashboard/FAQ/FAQ';
+import FAQ from '../Dashboard/FAQ/Courousel';
 import Support from '../Dashboard/Support/Support';
 import Notification from '../Dashboard/Notification/Notification';
 import Offers from '../Dashboard/Offers/Offers';

@@ -71,7 +71,7 @@ import SpecialOffers from '../Screen/Dashboard/Offers/SpacialOffer';
 import Companyandlegal from '../Screen/CompanyandLegal/Companyandlegal';
 import Contactus from '../Screen/CompanyandLegal/Contactus';
 import Career from '../Screen/CompanyandLegal/Career';
-import FAQ from '../Screen/Dashboard/FAQ/FAQ';
+import FAQ from '../Screen/Dashboard/FAQ/Courousel';
 import FaqScreen from '../Screen/FAQ/FaqScreen';
 import General from '../General/General';
 import LostAndFound from '../General/LostAndFound';
@@ -445,6 +445,11 @@ const Routes = () => {
         component={CustomerFeedback}
         options={{headerShown: false}}
       />
+       {/* <Stack.Screen
+        name="FaqScreen"
+        component={FaqScreen}
+        options={{headerShown: false}}
+      /> */}
       </Stack.Navigator>
     </NavigationContainer>
   );

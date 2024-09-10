@@ -53,36 +53,36 @@ const CustomDrawerContent = props => {
       nav: 'FaqScreen',
     },
 
-    {
-      title: 'Support',
-      image: AppImage.support,
-      nav: 'Support',
-    },
-    {
-      title: 'Share',
-      image: AppImage.share,
-      nav: 'SHARE',
-    },
-    {
-      title: 'Notification',
-      image: AppImage.notification,
-      nav: 'Notification',
-    },
+    // {
+    //   title: 'Support',
+    //   image: AppImage.support,
+    //   nav: 'Support',
+    // },
+    // {
+    //   title: 'Share',
+    //   image: AppImage.share,
+    //   nav: 'SHARE',
+    // },
+    // {
+    //   title: 'Notification',
+    //   image: AppImage.notification,
+    //   nav: 'Notification',
+    // },
     {
       title: 'Offers',
       image: AppImage.discount,
       nav: 'Offers',
     },
-    {
-      title: 'Refers & Earn',
-      image: AppImage.earn,
-      nav: 'earn',
-    },
-    {
-      title: 'Rate Us',
-      image: AppImage.rate,
-      nav: 'RateUs',
-    },
+    // {
+    //   title: 'Refers & Earn',
+    //   image: AppImage.earn,
+    //   nav: 'earn',
+    // },
+    // {
+    //   title: 'Rate Us',
+    //   image: AppImage.rate,
+    //   nav: 'RateUs',
+    // },
     {
       title: 'Company And Legal',
       image: AppImage.Companyandlegal,

@@ -179,8 +179,7 @@ const styles = StyleSheet.create({
 
   },
   more: {
-    backgroundColor: '#FFCE8B',
-    
+    backgroundColor: '#349FD8',
     borderRadius: 50,
     marginTop: 10,
     height:30,
@@ -189,7 +188,7 @@ const styles = StyleSheet.create({
     width:"70%"
   },
   moreText: {
-    color: AppColors.Tab,
+    color: AppColors.white,
     textAlign: 'center',
     fontSize: 10,
     fontFamily:AppFonts.RubikMedium

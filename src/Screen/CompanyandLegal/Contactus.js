@@ -43,7 +43,7 @@ const LocationDetailsScreen = ({navigation}) => {
                 longitude: -122.4324,
                 latitudeDelta: 0.0922,
                 longitudeDelta: 0.0421,
-              }}
+              }} 
             />
           </View>
           <View style={{marginTop: 9}}>
