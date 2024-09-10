@@ -21,11 +21,20 @@ const CustomDrawerContent = props => {
       nav: 'Home',
     },
     {
+      title: 'General',
+      image: AppImage.General,
+      nav: 'General',
+    },
+    {
       title: 'Book A Car',
       image: AppImage.car,
       nav: 'BookCar',
     },
-
+    {
+      title: 'Leasing',
+      image: AppImage.leasing,
+      nav: 'Leasing',
+    },
     {
       title: 'My Account',
       image: AppImage.account,
@@ -68,11 +77,7 @@ const CustomDrawerContent = props => {
       image: AppImage.discount,
       nav: 'Offers',
     },
-    // {
-    //   title: 'Refers & Earn',
-    //   image: AppImage.earn,
-    //   nav: 'earn',
-    // },
+   
     // {
     //   title: 'Rate Us',
     //   image: AppImage.rate,
@@ -303,6 +308,7 @@ const styles = StyleSheet.create({
     width: 28,
     margin: 10,
     marginLeft: 10,
+    resizeMode:"contain"
   },
   textdesign: {
   fontFamily:AppFonts.RubikMedium,

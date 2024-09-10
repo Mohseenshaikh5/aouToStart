@@ -110,4 +110,9 @@ export default AppImages = {
   Porsche:require('../assest/Images/Porsche.png'),
   mercedes:require('../assest/Images/mercedes.png'),
   Renault:require('../assest/Images/Renault.png'),
+ leasing:require('../assest/Images/leasing.png'),
+ bgleasing:require('../assest/Images/bgleasing.png'),
+  
+  General:require('../assest/Images/General.png')
+
 };

@@ -169,8 +169,6 @@
 //             </View>
 //           </View>
 
-          
-
 //           {/* <View style={styles.inputContainer}>
 //             <View
 //               style={{
@@ -185,7 +183,6 @@
 //               />
 //               <Text style={styles.label}>Drop-off Location</Text>
 //             </View>
-         
 
 //             <TextInput
 //               style={styles.input}
@@ -543,11 +540,11 @@
 //           <TouchableOpacity style={styles.button}>
 //             <Text style={styles.buttonText}>Find My Car</Text>
 //           </TouchableOpacity>
-          
+
 //         </View>
-        
+
 //       );
-    
+
 //     }
 //   };
 
@@ -883,39 +880,39 @@ const CarBookingScreen = () => {
       id: '1',
       image: AppImage.Car1,
       title: "Nissan X-Terra - Teacher's Offers",
-      text: 'Offer Valid Till 30th September 2024'
+      text: 'Offer Valid Till 30th September 2024',
     },
     {
       id: '2',
       image: AppImage.Car2,
-      title: "Toyota Camry - Special Discount",
-      text: 'Offer Valid Till 15th October 2024'
+      title: 'Toyota Camry - Special Discount',
+      text: 'Offer Valid Till 15th October 2024',
     },
     {
       id: '3',
       image: AppImage.Car3,
-      title: "Honda Civic - Summer Offer",
-      text: 'Offer Valid Till 31st August 2024'
+      title: 'Honda Civic - Summer Offer',
+      text: 'Offer Valid Till 31st August 2024',
     },
     {
       id: '4',
       image: AppImage.Car4,
-      title: "Honda Civic - Summer Offer",
-      text: 'Offer Valid Till 31st August 2024'
-    }
-  ]
-  const Ride=[
+      title: 'Honda Civic - Summer Offer',
+      text: 'Offer Valid Till 31st August 2024',
+    },
+  ];
+  const Ride = [
     {
       id: '1',
       image: AppImage.dailycomute,
-      title: "Daily Commute",
-      text: 'Worried about heading to work safely? We help you unlock comfort, safety and peace of mind with our hygienic, well-sanitized and affordable car rentals. Make your daily commute a breeze in a car rental that is safe inside and stylish outside!'
+      title: 'Daily Commute',
+      text: 'Worried about heading to work safely? We help you unlock comfort, safety and peace of mind with our hygienic, well-sanitized and affordable car rentals. Make your daily commute a breeze in a car rental that is safe inside and stylish outside!',
     },
     {
       id: '2',
       image: AppImage.dailycomute,
-      title: "Daily Commute",
-      text: 'Worried about heading to work safely? We help you unlock comfort, safety and peace of mind with our hygienic, well-sanitized and affordable car rentals. Make your daily commute a breeze in a car rental that is safe inside and stylish outside!'
+      title: 'Daily Commute',
+      text: 'Worried about heading to work safely? We help you unlock comfort, safety and peace of mind with our hygienic, well-sanitized and affordable car rentals. Make your daily commute a breeze in a car rental that is safe inside and stylish outside!',
     },
     {
       id: '3',
@@ -1013,7 +1010,7 @@ const CarBookingScreen = () => {
   const renderTabContent = () => {
     if (selectedTab === 'Daily Rental') {
       return (
-        <View style={{flex: 1,paddingHorizontal:20}}>
+        <View style={{flex: 1, paddingHorizontal: 20}}>
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
             <View
@@ -1040,15 +1037,15 @@ const CarBookingScreen = () => {
             />
           </View>
           <Text style={styles.subheader}>Deliver to me?</Text>
-          <View style={[styles.containerr,{marginBottom:10}]}>
+          <View style={[styles.containerr, {marginBottom: 10}]}>
             <Text
               style={{
                 color: AppColors.shineblue,
                 fontFamily: AppFonts.RubikBold,
                 fontSize: 10,
-                width:"50%"
+                width: '50%',
               }}>
-            Diffrent Drop-off Location?
+              Diffrent Drop-off Location?
             </Text>
             <View style={styles.toggleContainer}>
               <TouchableOpacity
@@ -1083,8 +1080,6 @@ const CarBookingScreen = () => {
             </View>
           </View>
 
-          
-
           {/* <View style={styles.inputContainer}>
             <View
               style={{
@@ -1110,7 +1105,7 @@ const CarBookingScreen = () => {
               onChangeText={Drop => setDrop(Drop)}
             />
           </View> */}
-          <Dropp/>
+          <Dropp />
           <Text style={styles.subheader}>Collect from me?</Text>
 
           <View style={styles.dateTimeContainer}>
@@ -1251,13 +1246,11 @@ const CarBookingScreen = () => {
           <TouchableOpacity style={styles.button}>
             <Text style={styles.buttonText}>Find My Car</Text>
           </TouchableOpacity>
-    
-
         </View>
       );
     } else if (selectedTab === 'Monthly Subscription') {
       return (
-        <View style={{flex: 1,paddingHorizontal:20}}>
+        <View style={{flex: 1, paddingHorizontal: 20}}>
           {/* Content specific to Daily Rental tab */}
           <View style={styles.inputContainer}>
             <View
@@ -1308,7 +1301,7 @@ const CarBookingScreen = () => {
               // onChangeText={(newText) => setText(newText)}
             />
           </View> */}
-          <DropTwo/>
+          <DropTwo />
           <Text style={styles.subheader}>Collect from me?</Text>
 
           <View>
@@ -1459,11 +1452,8 @@ const CarBookingScreen = () => {
           <TouchableOpacity style={styles.button}>
             <Text style={styles.buttonText}>Find My Car</Text>
           </TouchableOpacity>
-         
         </View>
-        
       );
-    
     }
   };
 
@@ -1498,34 +1488,61 @@ const CarBookingScreen = () => {
           </TouchableOpacity>
         </View>
       </View>
-    )
-    const renderRideItem = ({ item }) => (
-      <View style={styles.RideContainer}>
-        <Image
-          source={item.image}
-          style={styles.dailycomute}
-        />
-        <View style={{ marginTop: 5 }}>
-          <Text style={styles.title}>{item.title}</Text>
-        </View>
-        <View style={{marginVertical:5}}>
-          <Text style={styles.Text}>{item.text}</Text>
-        </View>
-  
-        {/* Center both buttons */}
-        <View style={styles.buttonContainer}>
-          {/* <TouchableOpacity style={styles.more} onPress={() => navigation.navigate("SpecialOffer")} >
+      // <View>
+      //   <Text style={styles.Text}>{item.text}</Text>
+      // </View>
+
+    //   <View style={styles.buttonContainer}>
+    //     <TouchableOpacity
+    //       style={styles.more}
+    //       onPress={() => navigation.navigate('SpecialOffer')}>
+    //       <Text style={styles.moreText}>View More Details</Text>
+    //     </TouchableOpacity>
+
+    //     <TouchableOpacity
+    //       style={styles.enquireButton}
+    //       onPress={() => navigation.navigate('QuotationRequest')}>
+    //       <View>
+    //         <Text style={styles.enquireText}>Enquire Now</Text>
+    //       </View>
+    //       <Image source={AppImage.threerightarrow} style={styles.arrowImages} />
+    //       <Image
+    //         source={AppImage.rightarrowwhiteback}
+    //         style={styles.arrowImage}
+    //       />
+    //     </TouchableOpacity>
+    //   </View>
+    // </View>
+  );
+  const renderRideItem = ({item}) => (
+    <View style={styles.RideContainer}>
+      <Image source={item.image} style={styles.dailycomute} />
+      <View style={{marginTop: 5}}>
+        <Text style={styles.title}>{item.title}</Text>
+      </View>
+      <View style={{marginVertical: 5}}>
+        <Text style={styles.Text}>{item.text}</Text>
+      </View>
+
+      {/* Center both buttons */}
+      <View style={styles.buttonContainer}>
+        {/* <TouchableOpacity style={styles.more} onPress={() => navigation.navigate("SpecialOffer")} >
             <Text style={styles.moreText}>View More Details</Text>
           </TouchableOpacity>
    */}
-          <TouchableOpacity style={styles.enquireButtonn} onPress={() => navigation.navigate("QuotationRequest")}>
-            <View>
-              <Text style={styles.enquireTextt}>Enquire Now</Text>
-            </View>
-            <Image source={AppImage.threerightarrow} style={styles.arrowImages} />
-            <Image source={AppImage.rightarrowwhiteback} style={styles.arrowImage} />
-          </TouchableOpacity>
-        </View>
+        <TouchableOpacity
+          style={styles.enquireButtonn}
+          onPress={() => navigation.navigate('QuotationRequest')}>
+          <View>
+            <Text style={styles.enquireTextt}>Enquire Now</Text>
+          </View>
+          <Image source={AppImage.threerightarrow} style={styles.arrowImages} />
+          <Image
+            source={AppImage.rightarrowwhiteback}
+            style={styles.arrowImage}
+          />
+        </TouchableOpacity>
+      </View>
       </View>
     )
     const renderLogoItem = ({ item }) => (
@@ -1637,7 +1654,6 @@ const CarBookingScreen = () => {
             <View style={{margin:10, width: '80%'}}>
               <Text style={styles.normaltext}>Experience world-class safety with our unique 4 Point Safety program</Text>
             </View>
-            
           </View>
         </View>
       );
@@ -1759,7 +1775,7 @@ color:'#1B3D6B'
   },
   headerContainer: {
     flexDirection: 'row',
-    paddingHorizontal:20,
+    paddingHorizontal: 20,
     alignItems: 'center',
     justifyContent: 'space-between', // Evenly distribute space between elements
     height: 56, // Height of the header
@@ -1794,7 +1810,7 @@ color:'#1B3D6B'
   },
   tabContainert: {
     flexDirection: 'row',
-    marginHorizontal:20,
+    marginHorizontal: 20,
     marginBottom: 16,
     backgroundColor: AppColors.Blue,
     borderRadius: 50,
@@ -1944,7 +1960,7 @@ color:'#1B3D6B'
     borderColor: '#003366', // Border color to match active state
     borderRadius: 25,
     overflow: 'hidden',
-    width: "50%", // Adjust width as needed
+    width: '50%', // Adjust width as needed
     backgroundColor: '#003366',
     padding: 3,
     height: 30,
@@ -1978,16 +1994,13 @@ color:'#1B3D6B'
     width:347,
     backgroundColor: 'white',
     padding: 10,
-    marginBottom: 10,  // Add spacing between cards
+    marginBottom: 10, // Add spacing between cards
     borderRadius: 12,
-     marginLeft:10,
-    marginTop:10,
+    marginLeft: 10,
+    marginTop: 10,
     // marginRight:5
-    borderWidth:1,
-    borderColor:AppColors.Line,
-   
-    
-    
+    borderWidth: 1,
+    borderColor: AppColors.Line,
   },
   carimage: {
     height: 165,
@@ -2014,8 +2027,8 @@ color:'#1B3D6B'
     fontFamily: AppFonts.MontserratRegular,
   },
   buttonContainer: {
-    alignItems: 'center',  // Center horizontally
-    justifyContent: 'center',  // Center vertically
+    alignItems: 'center', // Center horizontally
+    justifyContent: 'center', // Center vertically
     marginTop: 10,
   },
   enquireButton: {
@@ -2024,16 +2037,16 @@ color:'#1B3D6B'
     width: width*0.55,
     borderRadius: 50,
     marginTop: 10,
-    alignItems: "center",
+    alignItems: 'center',
     justifyContent: 'flex-end',
     paddingHorizontal: 10,
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   enquireText: {
     color: '#fff',
     textAlign: 'center',
     fontSize: 10,
-    fontFamily: AppFonts.RubikMedium
+    fontFamily: AppFonts.RubikMedium,
   },
   more: {
     backgroundColor: '#349FD8',
@@ -2054,27 +2067,26 @@ color:'#1B3D6B'
   arrowImages: {
     width: 25,
     height: 12,
-    resizeMode: "contain",
+    resizeMode: 'contain',
     marginLeft: 20,
   },
   arrowImage: {
     width: 36,
     height: 20,
-    resizeMode: "contain",
+    resizeMode: 'contain',
     marginLeft: 20,
   },
   RideContainer: {
-   
-    width: width*0.77,
+    width: width * 0.77,
     // height:height*0.50,
     backgroundColor: 'white',
     padding: 10,
-     marginBottom: 10,  // Add spacing between cards
+    marginBottom: 10, // Add spacing between cards
     borderRadius: 12,
-    marginLeft:8,
-    marginTop:12,
-    borderWidth:1,
-    borderColor:AppColors.Line
+    marginLeft: 8,
+    marginTop: 12,
+    borderWidth: 1,
+    borderColor: AppColors.Line,
   },
   dailycomute:{
     height:159,
@@ -2090,26 +2102,23 @@ color:'#1B3D6B'
     width: width*0.55,
     borderRadius: 50,
     // marginTop: 10,
-    alignItems: "center",
+    alignItems: 'center',
     justifyContent: 'flex-end',
     paddingHorizontal: 10,
-    flexDirection: "row",
-   
+    flexDirection: 'row',
   },
   enquireTextt: {
     color: '#fff',
     textAlign: 'center',
     fontSize: 10,
-    fontFamily: AppFonts.RubikMedium
+    fontFamily: AppFonts.RubikMedium,
   },
-  
-  normaltext:{
-    colour:'#000000',
-    fontWeight:'600',
-    fontSize:12
-  
+
+  normaltext: {
+    colour: '#000000',
+    fontWeight: '600',
+    fontSize: 12,
   },
-  
 });
 
 export default CarBookingScreen;

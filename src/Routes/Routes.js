@@ -73,6 +73,12 @@ import Contactus from '../Screen/CompanyandLegal/Contactus';
 import Career from '../Screen/CompanyandLegal/Career';
 import FAQ from '../Screen/Dashboard/FAQ/Courousel';
 import FaqScreen from '../Screen/FAQ/FaqScreen';
+import General from '../General/General';
+import LostAndFound from '../General/LostAndFound';
+import CustomerFeedback from '../General/CustomerFeedback';
+import Leasing from '../Screen/Dashboard/Leasing/Leasing';
+import CorporateLeasing from '../Screen/Dashboard/Leasing/CorporateLeasing';
+import BusesandCommercialVehicles from '../Screen/Dashboard/Leasing/BusesandCommercialVehicles';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -432,6 +438,37 @@ const Routes = () => {
         component={FaqScreen}
         options={{headerShown: false}}
       /> */}
+          <Stack.Screen
+        name="General"
+        component={General}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name="LostAndFound"
+        component={LostAndFound}
+        options={{headerShown: false}}
+      />
+          <Stack.Screen
+        name="CustomerFeedback"
+        component={CustomerFeedback}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name="Leasing"
+        component={Leasing}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="CorporateLeasing"
+        component={CorporateLeasing}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="BusesandCommercialVehicles"
+        component={BusesandCommercialVehicles}
+        options={{headerShown: false}}
+      />
+      
       </Stack.Navigator>
     </NavigationContainer>
   );
