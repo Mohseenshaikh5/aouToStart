@@ -21,6 +21,11 @@ const CustomDrawerContent = props => {
       nav: 'Home',
     },
     {
+      title: 'General',
+      image: AppImage.General,
+      nav: 'General',
+    },
+    {
       title: 'Book A Car',
       image: AppImage.car,
       nav: 'BookCar',
@@ -303,6 +308,7 @@ const styles = StyleSheet.create({
     width: 28,
     margin: 10,
     marginLeft: 10,
+    resizeMode:"contain"
   },
   textdesign: {
   fontFamily:AppFonts.RubikMedium,

@@ -100,7 +100,8 @@ clossblue:require('../assest/Images/clossblue.png'),
 
   dailycomute:require('../assest/Images/dailycomute.png'),
  
-  faq:require('../assest/Images/FAQ.png')
+  faq:require('../assest/Images/FAQ.png'),
   
+  General:require('../assest/Images/General.png')
 
 };

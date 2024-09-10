@@ -73,6 +73,9 @@ import Contactus from '../Screen/CompanyandLegal/Contactus';
 import Career from '../Screen/CompanyandLegal/Career';
 import FAQ from '../Screen/Dashboard/FAQ/FAQ';
 import FaqScreen from '../Screen/FAQ/FaqScreen';
+import General from '../General/General';
+import LostAndFound from '../General/LostAndFound';
+import CustomerFeedback from '../General/CustomerFeedback';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -425,6 +428,21 @@ const Routes = () => {
            <Stack.Screen
         name="FaqScreen"
         component={FaqScreen}
+        options={{headerShown: false}}
+      />
+          <Stack.Screen
+        name="General"
+        component={General}
+        options={{headerShown: false}}
+      />
+       <Stack.Screen
+        name="LostAndFound"
+        component={LostAndFound}
+        options={{headerShown: false}}
+      />
+          <Stack.Screen
+        name="CustomerFeedback"
+        component={CustomerFeedback}
         options={{headerShown: false}}
       />
       </Stack.Navigator>
