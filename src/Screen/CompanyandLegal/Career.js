@@ -74,7 +74,7 @@ const CarDetails = ({navigation}) => {
             elevation:1,
             paddingBottom:10
           }}>
-          <Text style={styles.carName}>Mitsubishi Attrage</Text>
+          <Text style={styles.carName}>School Bus Drivers</Text>
           <View>
             {/* Image Slider */}
             {/* <FlatList

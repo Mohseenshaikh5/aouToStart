@@ -88,6 +88,11 @@ const CustomDrawerContent = props => {
       image: AppImage.Companyandlegal,
       nav: 'Companyandlegal',
     },
+    {
+      title: 'Blogs',
+      image: AppImage.Blog,
+      nav: 'Blogs',
+    },
   ];
 
   return (

@@ -76,6 +76,11 @@ import FaqScreen from '../Screen/FAQ/FaqScreen';
 import General from '../General/General';
 import LostAndFound from '../General/LostAndFound';
 import CustomerFeedback from '../General/CustomerFeedback';
+import Blogs from '../Screen/Blogs/Blogs';
+import AboutUAE from '../Screen/Blogs/AboutUAE';
+import AllBlogs from '../Screen/Blogs/AllBlogs';
+import OtherBlogs from '../Screen/Blogs/OtherBlogs';
+import DetailedBlog from '../Screen/Blogs/DetailedBlog';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -443,6 +448,33 @@ const Routes = () => {
           <Stack.Screen
         name="CustomerFeedback"
         component={CustomerFeedback}
+        options={{headerShown: false}}
+      />
+        <Stack.Screen
+        name="Blogs"
+        component={Blogs}
+        options={{headerShown: false}}
+      />
+
+<Stack.Screen
+        name="AboutUAE"
+        component={AboutUAE}
+        options={{headerShown: false}}
+      />
+   
+      <Stack.Screen
+        name="AllBlogs"
+        component={AllBlogs}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="OtherBlogs"
+        component={OtherBlogs}
+        options={{headerShown: false}}
+      />
+        <Stack.Screen
+        name="DetailedBlog"
+        component={DetailedBlog}
         options={{headerShown: false}}
       />
        {/* <Stack.Screen
