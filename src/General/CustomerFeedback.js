@@ -13,6 +13,7 @@ import {
   import AppFonts from '../Constant/AppFonts';
   import AppImage from '../Constant/AppImage';
   import BottomTab from '../Components/BottomTab';
+import Radiobutton from './Radiobutton';
   const QuotationRequest = ({navigation}) => {
     const [countryCode, setCountryCode] = useState('IN');
     const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
@@ -32,42 +33,19 @@ import {
         </View>
         <ScrollView>
           <View style={styles.outerContainer}>
-            <View style={styles.heading}>
-              <Text style={styles.headingText}>Lost And Found</Text>
-            </View>
+           
   
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: AppFonts.MontserratMedium,
-                color: '#212529',
-                marginHorizontal: 20,
-              }}>
-              Important: Responsibility for Your Belongings
-            </Text>
-            <Text
-              style={{
-                fontSize: 12,
-                color: '#212529',
-                fontFamily: AppFonts.MontserratRegular,
-                marginHorizontal: 20,
-              }}>
-              While renting from Autostrad Rent a Car, it is important to know
-              that you are responsible for your belongings. However, we recognize
-              that there would still be times that you or your family may
-              accidentally lose your belongings in one of our rentals. In such
-              cases, you can be rest assured, that our team will do their best in
-              assisting you with their recovery!
-            </Text>
+       
+      
   
             <View style={styles.innerContainer}>
               <View style={styles.heading}>
                 <Text style={styles.headingText}>
-                  Get started by filling this form:
+                Cutomer Feedback
                 </Text>
               </View>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>  Emirates*</Text>
+                <Text style={styles.label}> How did you know about Autostrad Rent a Car?</Text>
                 <TextInput
                   style={styles.input}
                   placeholder="Enter Emirates"
@@ -76,7 +54,7 @@ import {
                 
               </View>
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>Brief Description of the Lost or Forgotten Item *</Text>
+                <Text style={styles.label}>Please choose the category of the service</Text>
                 <TextInput
                   style={styles.input}
                   placeholder="Enter Brief Description of the Lost or Forgotten Item"
@@ -85,7 +63,59 @@ import {
               </View>
               {/* First Name */}
               <View style={styles.inputGroup}>
-                <Text style={styles.label}>First Name*</Text>
+                <Text style={styles.label}>Please tell us the location of your rental</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter your First Name"
+                  placeholderTextColor={AppColors.gray}
+                />
+              </View>
+
+
+
+
+
+<Radiobutton/>
+
+
+
+
+
+
+              {/* Emirates */}
+              <View style={styles.inputGroup}>
+                <Text style={styles.label}>How would you rate Autostrad Rent A Car compared to other car rental companies?</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter Rental Agreement Number/Vehicle .."
+                  placeholderTextColor={AppColors.gray}
+                />
+              </View>
+
+              {/* Emirates */}
+              <View style={styles.inputGroup}>
+                <Text style={styles.label}>How likely you would rent again from Autostrad Rent A Car?</Text>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Enter Rental Agreement Number/Vehicle .."
+                  placeholderTextColor={AppColors.gray}
+                />
+              </View>
+
+              {/* Emirates */}
+              <View style={styles.inputGroup}>
+                <Text style={styles.label}>Any suggestion on how could we improve your experience next time?</Text>
+                <TextInput
+                  style={[styles.input,{height:87}]}
+                  placeholder="Enter Rental Agreement Number/Vehicle .."
+                  placeholderTextColor={AppColors.gray}
+                  textAlignVertical='top'
+                />
+              </View>
+
+
+              <View style={styles.inputGroup}>
+                <Text style={[styles.label,{marginTop:5}]}>First Name*</Text>
                 <TextInput
                   style={styles.input}
                   placeholder="Enter your First Name"
@@ -164,15 +194,6 @@ import {
                 />
               </View>
   
-              {/* Emirates */}
-              <View style={styles.inputGroup}>
-                <Text style={styles.label}>Rental Agreement Number/Vehicle Plate Number</Text>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Enter Rental Agreement Number/Vehicle .."
-                  placeholderTextColor={AppColors.gray}
-                />
-              </View>
   
          
               {/* Submit Button */}
@@ -204,7 +225,7 @@ import {
       width: '99%',
       // backgroundColor: "#1F366C",
       borderRadius: 20,
-      alignItems: 'center',
+   
       padding: 20,
       alignSelf: 'center',
     },
@@ -253,7 +274,8 @@ import {
     submitButton: {
       width: '60%',
       height: 30,
-      marginTop:10
+      marginTop:10,
+      alignSelf:"center"
     },
     submitButtonContent: {
       justifyContent: 'center',
@@ -298,4 +320,4 @@ import {
       resizeMode: 'contain',
     },
   });
-  
+   
