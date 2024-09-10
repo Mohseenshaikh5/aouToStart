@@ -81,6 +81,9 @@ import AboutUAE from '../Screen/Blogs/AboutUAE';
 import AllBlogs from '../Screen/Blogs/AllBlogs';
 import OtherBlogs from '../Screen/Blogs/OtherBlogs';
 import DetailedBlog from '../Screen/Blogs/DetailedBlog';
+import Leasing from '../Screen/Dashboard/Leasing/Leasing';
+import CorporateLeasing from '../Screen/Dashboard/Leasing/CorporateLeasing';
+import BusesandCommercialVehicles from '../Screen/Dashboard/Leasing/BusesandCommercialVehicles';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -435,6 +438,11 @@ const Routes = () => {
         component={FaqScreen}
         options={{headerShown: false}}
       />
+       {/* <Stack.Screen
+        name="FaqScreen"
+        component={FaqScreen}
+        options={{headerShown: false}}
+      /> */}
           <Stack.Screen
         name="General"
         component={General}
@@ -482,6 +490,22 @@ const Routes = () => {
         component={FaqScreen}
         options={{headerShown: false}}
       /> */}
+       <Stack.Screen
+        name="Leasing"
+        component={Leasing}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="CorporateLeasing"
+        component={CorporateLeasing}
+        options={{headerShown: false}}
+      />
+      <Stack.Screen
+        name="BusesandCommercialVehicles"
+        component={BusesandCommercialVehicles}
+        options={{headerShown: false}}
+      />
+      
       </Stack.Navigator>
     </NavigationContainer>
   );

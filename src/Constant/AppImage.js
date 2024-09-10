@@ -123,5 +123,9 @@ export default AppImages = {
  Blog5:require('../assest/Images/Blogfive.png'),
  Blog5:require('../assest/Images/Blogfive.png'),
 soon:require('../assest/Images/soon.png'),
+ leasing:require('../assest/Images/leasing.png'),
+ bgleasing:require('../assest/Images/bgleasing.png'),
+  
+  General:require('../assest/Images/General.png')
 
 };

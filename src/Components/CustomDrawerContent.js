@@ -34,6 +34,10 @@ const CustomDrawerContent = props => {
       title: 'Blogs',
       image: AppImage.Blog,
       nav: 'Blogs',
+    },{
+      title: 'Leasing',
+      image: AppImage.leasing,
+      nav: 'Leasing',
     },
     {
       title: 'My Account',
@@ -77,11 +81,7 @@ const CustomDrawerContent = props => {
       image: AppImage.discount,
       nav: 'Offers',
     },
-    // {
-    //   title: 'Refers & Earn',
-    //   image: AppImage.earn,
-    //   nav: 'earn',
-    // },
+   
     // {
     //   title: 'Rate Us',
     //   image: AppImage.rate,
