@@ -121,5 +121,7 @@ export default AppImages = {
  Blog3:require('../assest/Images/Blogthree.png'),
  Blog4:require('../assest/Images/Blogfour.png'),
  Blog5:require('../assest/Images/Blogfive.png'),
+ Blog5:require('../assest/Images/Blogfive.png'),
+soon:require('../assest/Images/soon.png'),
 
 };

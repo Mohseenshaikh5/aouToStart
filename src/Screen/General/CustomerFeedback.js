@@ -8,18 +8,56 @@ import {
   Image,
 } from 'react-native';
 import React, {useState} from 'react';
-import AppColors from '../Constant/AppColors';
+import AppColors from '../../Constant/AppColors';
 import CountryPicker from 'react-native-country-picker-modal';
-import AppFonts from '../Constant/AppFonts';
-import AppImage from '../Constant/AppImage';
-import BottomTab from '../Components/BottomTab';
-const QuotationRequest = ({navigation}) => {
+import AppFonts from '../../Constant/AppFonts';
+import AppImage from '../../Constant/AppImage';
+import BottomTab from '../../Components/BottomTab';
+import DropdownComponent from '../MyAccount/Billing/Dropdownexample'; 
+import Radiobutton from './Radiobuttontwo';
+
+const CustomerFeedback = ({navigation}) => {
   const [countryCode, setCountryCode] = useState('IN');
   const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
   const [phoneNum, setPhoneNum] = useState(null);
   const [countryphonenumIsVisible, setCountryPhoneNumIsVisible] =
     useState(false);
-
+  const [feedbackSourceItems] = useState([
+    {label: 'Newspaper', value: '1'},
+    {label: 'Magazine', value: '2'},
+    {label: 'Internet', value: '3'},
+    {label: 'Social Media', value: '4'},
+    {label: 'Friends & Colleagues', value: '5'},
+  ]);
+  const [feedbackServiceItems] = useState([
+    {label: 'Daily Rentals', value: '1'},
+    {label: 'Monthly Subscription', value: '2'},
+    {label: 'Long Term Leasing', value: '3'},
+    {label: 'Bus Transportation', value: '4'},
+  ]);
+  const [Location] = useState([
+    { label: 'Dubai', value: '1' },
+    { label: 'Abu Dhabi', value: '2' },
+    { label: 'Sharjah', value: '3' },
+    { label: 'Al Ain', value: '4' },
+    { label: 'Al Ruwais', value: '5' },
+    { label: 'Fujairah', value: '6' },
+    { label: 'Ras Al Khaimah', value: '7' },
+  ]);
+  const [DropDownRatingItems] = useState([
+    { label: 'Better', value: '1' },
+    { label: 'Same', value: '2' },
+    { label: 'Worse', value: '3' },
+    { label: "Don't Know", value: '4' },
+  ]);
+  
+  const [DropDownRentAgainItems] = useState([
+    { label: 'Very Likely', value: '1' },
+    { label: 'Likely', value: '2' },
+    { label: 'Some What Likely', value: '3' },
+    { label: 'Not Likely', value: '4' },
+  ]);
+  
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
@@ -32,60 +70,88 @@ const QuotationRequest = ({navigation}) => {
       </View>
       <ScrollView>
         <View style={styles.outerContainer}>
-          <View style={styles.heading}>
-            <Text style={styles.headingText}>Lost And Found</Text>
-          </View>
-
-          <Text
-            style={{
-              fontSize: 14,
-              fontFamily: AppFonts.MontserratMedium,
-              color: '#212529',
-              marginHorizontal: 20,
-            }}>
-            Important: Responsibility for Your Belongings
-          </Text>
-          <Text
-            style={{
-              fontSize: 12,
-              color: '#212529',
-              fontFamily: AppFonts.MontserratRegular,
-              marginHorizontal: 20,
-            }}>
-            While renting from Autostrad Rent a Car, it is important to know
-            that you are responsible for your belongings. However, we recognize
-            that there would still be times that you or your family may
-            accidentally lose your belongings in one of our rentals. In such
-            cases, you can be rest assured, that our team will do their best in
-            assisting you with their recovery!
-          </Text>
-
           <View style={styles.innerContainer}>
             <View style={styles.heading}>
-              <Text style={styles.headingText}>
-                Get started by filling this form:
+              <Text style={styles.headingText}>Cutomer Feek</Text>
+            </View>
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>
+               
+                How did you know about Autostrad Rent a Car?
               </Text>
-            </View>
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>  Emirates*</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter Emirates"
-                placeholderTextColor={AppColors.gray}
+              <DropdownComponent
+                data={feedbackSourceItems.map(item => item.label)} // Extract labels for display
+                placeholder="Select"
+                onSelect={selectedItem => console.log(selectedItem)} // Handle selection
               />
-              
+
+             
             </View>
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>Brief Description of the Lost or Forgotten Item *</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter Brief Description of the Lost or Forgotten Item"
-                placeholderTextColor={AppColors.gray}
+              <Text style={styles.label}>
+                Please choose the category of the service
+              </Text>
+              <DropdownComponent
+                data={feedbackServiceItems.map(item => item.label)} // Extract labels for display
+                placeholder="Select"
+                onSelect={selectedItem => console.log(selectedItem)} // Handle selection
               />
             </View>
             {/* First Name */}
             <View style={styles.inputGroup}>
-              <Text style={styles.label}>First Name*</Text>
+              <Text style={styles.label}>
+                Please tell us the location of your rental
+              </Text>
+              <DropdownComponent
+                data={Location.map(item => item.label)} // Extract labels for display
+                placeholder="Select"
+                onSelect={selectedItem => console.log(selectedItem)} // Handle selection
+              />
+            </View>
+
+            <Radiobutton />
+
+            {/* Emirates */}
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>
+                How would you rate Autostrad Rent A Car compared to other car
+                rental companies?
+              </Text>
+              <DropdownComponent
+                data={DropDownRatingItems.map(item => item.label)} // Extract labels for display
+                placeholder="Select"
+                onSelect={selectedItem => console.log(selectedItem)} // Handle selection
+              />
+            </View>
+
+            {/* Emirates */}
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>
+                How likely you would rent again from Autostrad Rent A Car?
+              </Text>
+              <DropdownComponent
+                data={DropDownRentAgainItems.map(item => item.label)} // Extract labels for display
+                placeholder="Select"
+                onSelect={selectedItem => console.log(selectedItem)} // Handle selection
+              />
+            </View>
+
+            {/* Emirates */}
+            <View style={styles.inputGroup}>
+              <Text style={styles.label}>
+                Any suggestion on how could we improve your experience next
+                time?
+              </Text>
+              <TextInput
+                style={[styles.input, {height: 87}]}
+                placeholder="Enter suggestion .."
+                placeholderTextColor={AppColors.gray}
+                textAlignVertical="top"
+              />
+            </View>
+
+            <View style={styles.inputGroup}>
+              <Text style={[styles.label, {marginTop: 5}]}>First Name*</Text>
               <TextInput
                 style={styles.input}
                 placeholder="Enter your First Name"
@@ -164,17 +230,6 @@ const QuotationRequest = ({navigation}) => {
               />
             </View>
 
-            {/* Emirates */}
-            <View style={styles.inputGroup}>
-              <Text style={styles.label}>Rental Agreement Number/Vehicle Plate Number</Text>
-              <TextInput
-                style={styles.input}
-                placeholder="Enter Rental Agreement Number/Vehicle .."
-                placeholderTextColor={AppColors.gray}
-              />
-            </View>
-
-       
             {/* Submit Button */}
             <TouchableOpacity style={styles.submitButton}>
               <View style={styles.submitButtonContent}>
@@ -189,7 +244,7 @@ const QuotationRequest = ({navigation}) => {
   );
 };
 
-export default QuotationRequest;
+export default CustomerFeedback;
 
 const styles = StyleSheet.create({
   container: {
@@ -204,7 +259,7 @@ const styles = StyleSheet.create({
     width: '99%',
     // backgroundColor: "#1F366C",
     borderRadius: 20,
-    alignItems: 'center',
+
     padding: 20,
     alignSelf: 'center',
   },
@@ -253,7 +308,8 @@ const styles = StyleSheet.create({
   submitButton: {
     width: '60%',
     height: 30,
-    marginTop:10
+    marginTop: 10,
+    alignSelf: 'center',
   },
   submitButtonContent: {
     justifyContent: 'center',

@@ -7,10 +7,10 @@ import {
   StyleSheet,
   Image,
 } from 'react-native';
-import AppFonts from '../Constant/AppFonts';
-import AppColors from '../Constant/AppColors';
-import AppImage from '../Constant/AppImage';
-import BottomTab from '../Components/BottomTab';
+import AppFonts from '../../Constant/AppFonts';
+import AppColors from '../../Constant/AppColors';
+import AppImage from '../../Constant/AppImage';
+import BottomTab from '../../Components/BottomTab';
 
 const data = [
   {id: '1', title: 'Need Any Help',nav:"LostAndFound"},
@@ -19,7 +19,7 @@ const data = [
   
 ];
 
-const Compantandlegel = ({navigation}) => {
+const General = ({navigation}) => {
   const renderItem = ({item}) => (
     <TouchableOpacity style={styles.item} onPress={()=>navigation.navigate(item.nav)}>
       <Text style={styles.title}>{item.title}</Text>
@@ -103,4 +103,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Compantandlegel;
+export default General;

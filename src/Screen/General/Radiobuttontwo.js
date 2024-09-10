@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Alert, ScrollView, StyleSheet } from 'react-native';
-import AppImage from '../Constant/AppImage';
-import AppFonts from '../Constant/AppFonts';
+import AppImage from '../../Constant/AppImage';
+import AppFonts from '../../Constant/AppFonts';
 const Radiobutton = () => {
   const [productKnowledge, setProductKnowledge] = useState(null);
   const [professionalism, setProfessionalism] = useState(null);
@@ -41,7 +41,7 @@ const Radiobutton = () => {
 
   return (
     <ScrollView style={{ }}>
-      <Text style={styles.title}>What are your thoughts about the representative who attended you?</Text>
+      <Text style={styles.title}>What are your thoughts about the representative who attended you? He/She has:</Text>
 
       {/* Product Knowledge */}
       <Text style={styles.label}>Product Knowledge</Text>
@@ -76,8 +76,9 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 12,
     fontFamily:AppFonts.RubikSemiBold,
-    marginBottom: 5,
-    color:"#1B3D6B"
+   
+    color:"#1B3D6B",
+    marginLeft:5
   },
   label: {
     marginTop: 10,
@@ -119,7 +120,7 @@ textAlign:"center"
     backgroundColor: '#1F366C',
   },
   radioLabel: {
-    marginLeft: 8,
+   
     fontSize: 10,
     color:"#1F366C",
     fontFamily:AppFonts.RubikMedium,

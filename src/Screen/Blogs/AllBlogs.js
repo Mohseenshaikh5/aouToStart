@@ -41,7 +41,7 @@ const cars = [
 const App = () => {
     const navigation =useNavigation()
     const CarItem = ({ car }) => (
-        <TouchableOpacity style={styles.carCard} onPress={()=>navigation.navigate("DetailedBlog")}>
+        <View style={styles.carCard}>
           <Image source={ car.image } style={styles.carImage} />
          
         
@@ -49,12 +49,12 @@ const App = () => {
           <Text style={styles.carPrice}>Electrifying Travel: The UAE's Shift to Sustainable Rental Cars</Text>
       
           <TouchableOpacity style={styles.more}
-        //    onPress={()=> navigation.navigate("CarDetails")}
+        onPress={()=>navigation.navigate("DetailedBlog")}
             >
             <Text style={styles.moreText}> View More Details</Text>
           </TouchableOpacity>
         
-        </TouchableOpacity>
+        </View>
       );
   return ( 
   

@@ -13,19 +13,32 @@ import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
 
 const data = [
-  {id: '1', title: 'All Blogs',nav:"AllBlogs"},
-  {id: '2', title: 'About UAE' ,nav:"AboutUAE"},
-  {id: '3', title: 'Other Blogs',nav:"OtherBlogs"},
-  {id: '4', title: 'News & Events',nav:"Career"},
-  {id: '6', title: 'Video / Photo Gallery ',soon:"coming soon!"},
+  {id: '1', title: 'All Blogs', nav: "AllBlogs"},
+  {id: '2', title: 'About UAE', nav: "AboutUAE"},
+  {id: '3', title: 'Other Blogs', nav: "OtherBlogs"},
+  {id: '4', title: 'News & Events', soon: "coming soon!"},
+  {id: '5', title: 'Video / Photo Gallery', soon: "coming soon!"}, // Updated 'id' key to be sequential
 ];
 
-const Blogs = ({navigation}) => {
-  const renderItem = ({item}) => (
-    <TouchableOpacity style={styles.item} onPress={()=>navigation.navigate(item.nav)}>
-      <Text style={styles.title}>{item.title}</Text>
-    </TouchableOpacity>
-  );
+const Blogs = ({ navigation }) => {
+  const renderItem = ({ item }) => {
+    // If the item has 'nav' (meaning it's clickable), render TouchableOpacity
+    if (item.nav) {
+      return (
+        <TouchableOpacity style={styles.item} onPress={() => navigation.navigate(item.nav)}>
+          <Text style={styles.title}>{item.title}</Text>
+        </TouchableOpacity>
+      );
+    }
+    // If the item doesn't have 'nav', render a non-clickable view with a "coming soon" message
+    return (
+      <View style={styles.itemDisabled}>
+        <Text style={styles.title}>{item.title}</Text>
+        <Image source={AppImage.soon} style={{width:25,height:24,resizeMode:"contain",marginHorizontal:10}}/>
+        {item.soon && <Text style={styles.soonText}>{item.soon}</Text>} 
+      </View>
+    );
+  };
 
   return (
     <View style={styles.container}>
@@ -42,8 +55,7 @@ const Blogs = ({navigation}) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
-            <BottomTab isSelectedTitle={"Home"}/>
-
+      <BottomTab isSelectedTitle={"Home"} />
     </View>
   );
 };
@@ -65,17 +77,37 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E7E7E9',
   },
+  itemDisabled: {
+    backgroundColor: '#FFFFFF',
+    height: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 5,
+    marginHorizontal: 20,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#E7E7E9',
+    flexDirection:"row",
+    alignItems:"center"
+  },
   title: {
     fontSize: 14,
     color: '#000000',
     fontFamily: AppFonts.MontserratSemiBold,
     textAlign: 'center',
   },
+  soonText: {
+    fontSize: 10,
+    color: '#1F366C', // Red color for "coming soon!" text
+    fontFamily: AppFonts.MontserratBold,
+    textAlign: 'center',
+    marginTop: 5,
+  },
   headerContainer: {
     flexDirection: 'row',
     paddingHorizontal: 20,
     alignItems: 'center',
-    marginBottom:20,
+    marginBottom: 20,
     justifyContent: 'space-between', // Evenly distribute space between elements
     height: 56, // Height of the header
   },
@@ -89,7 +121,6 @@ const styles = StyleSheet.create({
     height: 24,
     resizeMode: 'contain',
   },
-
   headerText: {
     fontSize: 14,
     fontFamily: AppFonts.RubikMedium,

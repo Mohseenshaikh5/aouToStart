@@ -48,7 +48,7 @@ const App = () => {
           <Text  style={styles.featureIcontext}>12.01.2024</Text>
           <Text style={styles.carPrice}>Electrifying Travel: The UAE's Shift to Sustainable Rental Cars</Text>
       
-          <TouchableOpacity style={styles.more} onPress={()=> navigation.navigate("CarDetails")} >
+          <TouchableOpacity style={styles.more} onPress={()=>navigation.navigate("DetailedBlog")} >
             <Text style={styles.moreText}> View More Details</Text>
           </TouchableOpacity>
         

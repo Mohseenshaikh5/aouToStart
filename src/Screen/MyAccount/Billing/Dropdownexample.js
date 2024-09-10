@@ -5,9 +5,11 @@ import {
   TouchableOpacity,
   FlatList,
   StyleSheet,
+  Image,
 } from 'react-native';
 import AppColors from '../../../Constant/AppColors';
 import AppFonts from '../../../Constant/AppFonts';
+import AppImage from '../../../Constant/AppImage';
 
 const DropdownComponent = ({ data, placeholder, onSelect }) => {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
@@ -32,7 +34,7 @@ const DropdownComponent = ({ data, placeholder, onSelect }) => {
               onPressIn={() => setPressedItem(item)}
               onPressOut={() => setPressedItem(null)}
               onPress={() => handleSelect(item)}
-              activeOpacity={1}  // Prevents dimming
+              activeOpacity={1} // Prevents dimming
               style={[
                 styles.optionButton,
                 pressedItem === item && styles.pressedOptionButton,
@@ -75,6 +77,14 @@ const DropdownComponent = ({ data, placeholder, onSelect }) => {
             ]}>
             {selectedItem}
           </Text>
+          {/* Add rotation style based on dropdown visibility */}
+          <Image
+            source={AppImage.Dropdown}
+            style={[
+              styles.dropdownIcon,
+              isDropdownVisible && { transform: [{ rotate: '180deg' }] },
+            ]}
+          />
         </TouchableOpacity>
       </View>
 
@@ -92,6 +102,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     height: 40,
     justifyContent: 'center',
+    backgroundColor:"white"
+
   },
   dropdownHeaderActive: {
     borderBottomLeftRadius: 0,
@@ -101,11 +113,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingLeft: 0,
+    justifyContent: 'space-between',
   },
   selectedText: {
     fontSize: 12,
     color: AppColors.Tab,
     fontFamily: AppFonts.RubikMedium,
+  },
+  dropdownIcon: {
+    width: 10,
+    height: 6,
+    resizeMode: 'contain',
+    transition: 'transform 0.2s', // Optional: Adds a smooth transition when rotating the icon
   },
   dropdownContainer: {
     backgroundColor: '#E8E8E8',
@@ -121,7 +140,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: 20,
   },
   list: {
-    maxHeight: 200, // Adjust height if necessary
+    
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 20,
     overflow: 'hidden', // Ensures the borders are respected during scroll

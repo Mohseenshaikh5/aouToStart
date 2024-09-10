@@ -58,7 +58,7 @@ const App = () => {
 
       <TouchableOpacity
         style={styles.more}
-        onPress={() => navigation.navigate('CarDetails')}>
+        onPress={()=>navigation.navigate("DetailedBlog")}>
         <Text style={styles.moreText}> View More Details</Text>
       </TouchableOpacity>
     </View>
