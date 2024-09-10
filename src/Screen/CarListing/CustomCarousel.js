@@ -3,7 +3,7 @@ import { View, FlatList, Image, TouchableOpacity, StyleSheet } from 'react-nativ
 import AppImage from '../../Constant/AppImage';
 
 const carImages = [
-   { id: 1, src: AppImage.Carlistingcar },
+    { id: 1, src: AppImage.Carlistingcar },
   { id: 2, src: AppImage.Carlistingcar },
   { id: 3, src: AppImage.Carlistingcar },
 ];
@@ -51,7 +51,7 @@ const CustomCarousel = () => {
         showsHorizontalScrollIndicator={false}
         pagingEnabled={true} // Ensures one item is shown at a time
         onScroll={handleScroll} // Update the index on drag
-        scrollEventThrottle={16} // Controls how often the onScroll event is fired
+          scrollEventThrottle={16} // Controls how often the onScroll event is fired
       />
 
       <TouchableOpacity 

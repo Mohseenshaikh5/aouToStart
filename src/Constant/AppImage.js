@@ -88,19 +88,26 @@ export default AppImages = {
   whitefleet: require('../assest/Images/fleetwhite.png'),
   back: require('../assest/Images/back.png'),
   homeinactive: require('../assest/Images/homeinactive.png'),
-Dropdown: require('../assest/Images/Dropdownblack.png'),
-Companyandlegal: require('../assest/Images/companyandlegal.png'),
+  Dropdown: require('../assest/Images/Dropdownblack.png'),
+  Companyandlegal: require('../assest/Images/companyandlegal.png'),
   Car1:require('../assest/Images/Car1.png'),
   Car2:require('../assest/Images/Car2.png'),
   Car3:require('../assest/Images/Car3.png'),
   Car4:require('../assest/Images/Car4.png'),
-BusDriver:require('../assest/Images/BusDriver.png'),
-plusblue:require('../assest/Images/plusblue.png'),
-clossblue:require('../assest/Images/clossblue.png'),
-
+  BusDriver:require('../assest/Images/BusDriver.png'),
+  plusblue:require('../assest/Images/plusblue.png'),
+  clossblue:require('../assest/Images/clossblue.png'),
   dailycomute:require('../assest/Images/dailycomute.png'),
- 
-  faq:require('../assest/Images/FAQ.png')
-  
-
+  faq:require('../assest/Images/FAQ.png'),
+  Carousel1:require('../assest/Images/Carousel1.png'),
+  Carousel2:require('../assest/Images/Carousel2.png'),
+  Carousel3:require('../assest/Images/Carousel3.png'),
+  Carousel4:require('../assest/Images/Carousel4.png'),
+  Carousel5:require('../assest/Images/Carousel5.png'),
+  Carousel6:require('../assest/Images/Carousel6.png'),
+  Carousel7:require('../assest/Images/Carousel7.png'),
+  BMW:require('../assest/Images/BMW.png'),
+  Porsche:require('../assest/Images/Porsche.png'),
+  mercedes:require('../assest/Images/mercedes.png'),
+  Renault:require('../assest/Images/Renault.png'),
 };
