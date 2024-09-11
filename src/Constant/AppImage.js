@@ -125,7 +125,22 @@ export default AppImages = {
 soon:require('../assest/Images/soon.png'),
  leasing:require('../assest/Images/leasing.png'),
  bgleasing:require('../assest/Images/bgleasing.png'),
-  
+ bgbus:require('../assest/Images/bgbus.png'),
+ bus:require('../assest/Images/bus.png'),
+ surveillance:require('../assest/Images/surveillance.png'),
+ fire:require('../assest/Images/fire.png'),
+ door:require('../assest/Images/door.png'),
+ seat:require('../assest/Images/seat.png'),
+ exit:require('../assest/Images/exit.png'),
+ bgimg:require('../assest/Images/bgimg.png'),
+ fule:require('../assest/Images/fule.png'),
+ maintenance:require('../assest/Images/maintenance.png'),
+ trip:require('../assest/Images/trip.png'),
+ Sterilization:require('../assest/Images/Sterilization.png'),
+ Replacement:require('../assest/Images/Replacement.png'),
+ busfront:require('../assest/Images/busfront.png'),
+ businterior:require('../assest/Images/businterior.png'),
+ busside:require('../assest/Images/busside.png'),
   General:require('../assest/Images/General.png')
 
 };

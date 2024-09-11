@@ -1,33 +1,16 @@
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, ImageBackground, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import AppImage from '../../../Constant/AppImage'
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppColors from '../../../Constant/AppColors'
-
-
-
-const data=[
-  {
-    id: '1',
-    title: "Who is it right for?",
-    discription1:'At Autostrad Rent A Car we make leasing as easy as we can with minimal paperwork. After receiving an initial sales inquiry, we set up a meeting to assess your requirements and understand any further needs that you may have as we believe in providing tailor-made solutions to suit our client’s needs. Based on this we then present to you a solution proposal. Upon agreement to this proposal, we only require a few documents',
-    list: [
-      'A valid trade license copy',
-      'A valid tax certificate copy',
-      'A valid copy of passport, VISA, EID of the authorized signatory and his power of attorney'
-    ],
-    discription2:'The above is then submitted for document verification and approval. Once cleared, all we require is a signature from the Hirer on the VLC (Vehicle Leasing Contract) and you’re good to go!',
-    discription3:'The above is then submitted for document verification and approval. Once cleared, all we require is a signature from the Hirer on the VLC (Vehicle Leasing Contract) and you’re good to go!'
-
-  }]
-  
-
-
-
+import LeasingData from './LeasingData'
+import AppFonts from '../../../Constant/AppFonts'
+import { CorporateLeasingFleetManagementData } from '../../../Components/Data'
+import BottomTab from '../../../Components/BottomTab'
 const CorporateLeasing = () => {
 
   return (
-    <View>
+    <View style={{flex:1}}>
       <CustomeHeaderBack
         backgroundColor={AppColors.white}
         title={''}
@@ -42,15 +25,128 @@ const CorporateLeasing = () => {
           </TouchableOpacity>
         }
       />
-      <View>
-        <Text>CORPORATE LEASING & FLEET MANAGEMENT</Text>
+      
+      <ScrollView contentContainerStyle={[styles.scrollViewContainer]}>
+      <View style={styles.textContainer}>
+        <Text style={styles.mainheading}>CORPORATE LEASING & FLEET MANAGEMENT</Text>
       </View>
       
-
+      
+        {/* <FlatList
+        data={CorporateLeasingFleetManagementData}
+      
+      /> */}
+        
+        <LeasingData item={CorporateLeasingFleetManagementData[0]}/> 
+          <View style={{marginTop:10,marginBottom:10}}>
+          <ImageBackground
+      source={AppImage.bgleasing} 
+      style={styles.backgroundImage}
+    >
+      <View style={styles.textContainer}>
+      <Text style={styles.mainText}>Why choose Autostrad Rent A Car?</Text>
+      </View>
+      <View style={{width:'90%',marginTop:10}}>
+        <Text style={styles.descriptionText}>Autostrad Rent A Car has become one of the leading transport solution providers in the UAE market for corporate leasing and fleet management solutions. We provide our services with proven expertise and experience in managing lease operations.</Text>
+      </View>
+    </ImageBackground>
+          </View>
+        <LeasingData item={CorporateLeasingFleetManagementData[1]}/> 
+        <View style={{height:200,width:100}}></View>
+        <LeasingData item={CorporateLeasingFleetManagementData[2]}/> 
+        </ScrollView>
+        <BottomTab isSelectedTitle={"dfgggg"}/>
     </View>
+
   )
 }
 
 export default CorporateLeasing
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  mainheading:{
+    fontSize: 16,
+    color:'#1B3D6B',
+    fontWeight:'700',
+    fontFamily:AppFonts.RubikBold
+  },
+  
+  textContainer: {
+    alignItems: 'center', 
+    marginTop:5
+  },
+  backgroundImage:{
+    width:'100%',
+     height:311,
+    resizeMode:'cover',
+  
+    justifyContent: 'center', // Vertically center the content
+    alignItems: 'center', 
+  },
+  descriptionText: {
+    fontSize: 12,
+    fontWeight: '500',
+   
+ 
+    color:AppColors.white, // You can change the color as needed
+  },
+  mainText:{
+    fontSize: 16,
+    fontWeight: '800',
+    color:AppColors.white,
+
+  }, scrollViewContainer: {
+    paddingBottom:220
+  },
+  
+})
+
+
+
+// const CorporateLeasing = () => {
+
+//   return (
+//     <View styels={[styles.Container,{}]}>
+//       <CustomeHeaderBack
+//         backgroundColor={AppColors.white}
+//         title={''}
+//         titleColor={AppColors.white}
+//         titlestyle={{ fontWeight: '600', fontSize: 16 }}
+//         rightBtn={
+//           <TouchableOpacity>
+//             <Image
+//               source={AppImage.Language}
+//               style={{ height: 15, width: 17, marginRight: 10, tintColor: AppColors.shineblue }}
+//             />
+//           </TouchableOpacity>
+//         }
+//       />
+//       <View styles={{alignSelf:'center'}}>
+//         <Text style={styles.mainheading}>CORPORATE LEASING & FLEET MANAGEMENT</Text>
+//       </View>
+      
+//         {/* <FlatList
+//         data={CorporateLeasingFleetManagementData}
+      
+//       /> */}
+        
+//         <LeasingData/> 
+//     </View>
+//   )
+// }
+
+// export default CorporateLeasing
+
+// const styles = StyleSheet.create({
+//   mainheading:{
+
+//     fontSize:16,
+//     color:AppColors.blue
+//   },
+  
+//     Container:{
+//       flex: 1, // Ensure the container takes full space
+       
+//       }
+  
+// })

@@ -89,7 +89,9 @@ const Routes = () => {
   const Stack = createNativeStackNavigator();
   return (
     <NavigationContainer>
-      <Stack.Navigator headerMode="none" initialRouteName="Splash">
+      {/* <Stack.Navigator headerMode="none" initialRouteName="Splash"> */}
+      <Stack.Navigator headerMode="none" initialRouteName=" BusesandCommercialVehicles">
+
         <Stack.Screen
           name="Splash"
           component={Splash}

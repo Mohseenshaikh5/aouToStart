@@ -24,6 +24,7 @@ const App = () => {
       {/* <CustomHeader/> */}
       {/* <SliderInfo/> */}
       <Routes/> 
+      
       {/* <FAQ/> */}
       {/* <View style={{zIndex:1,position:'absolute',backgroundColor:'red',width:'100%',top:55}}>
       <CustomeDropDown/>
