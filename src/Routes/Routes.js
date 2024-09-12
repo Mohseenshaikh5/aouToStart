@@ -84,13 +84,18 @@ import DetailedBlog from '../Screen/Blogs/DetailedBlog';
 import Leasing from '../Screen/Dashboard/Leasing/Leasing';
 import CorporateLeasing from '../Screen/Dashboard/Leasing/CorporateLeasing';
 import BusesandCommercialVehicles from '../Screen/Dashboard/Leasing/BusesandCommercialVehicles';
+import Bookings from '../Screen/Dashboard/Booking/Bookings';
+import UpcomingReservation from '../Screen/Dashboard/Booking/UpcomingReservation';
+import CurrentReservation from '../Screen/Dashboard/Booking/CurrentReservation';
+import PastReservation from '../Screen/Dashboard/Booking/PastReservation';
+import CancelledReservation from '../Screen/Dashboard/Booking/CancelledReservation';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
   return (
     <NavigationContainer>
-      {/* <Stack.Navigator headerMode="none" initialRouteName="Splash"> */}
-      <Stack.Navigator headerMode="none" initialRouteName=" BusesandCommercialVehicles">
+      <Stack.Navigator headerMode="none" initialRouteName="Splash">
+      {/* <Stack.Navigator headerMode="none" initialRouteName=" BusesandCommercialVehicles"> */}
 
         <Stack.Screen
           name="Splash"
@@ -507,7 +512,31 @@ const Routes = () => {
         component={BusesandCommercialVehicles}
         options={{headerShown: false}}
       />
-      
+       <Stack.Screen
+        name="Bookings"
+        component={Bookings}
+        options={{headerShown:false}}
+      />
+       <Stack.Screen
+        name="UpcomingReservation"
+        component={UpcomingReservation}
+        options={{headerShown:false}}
+      />
+       <Stack.Screen
+        name="CurrentReservation"
+        component={CurrentReservation}
+        options={{headerShown:false}}
+      />
+       <Stack.Screen
+        name="PastReservation"
+        component={PastReservation}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="CancelledReservation"
+        component={CancelledReservation}
+        options={{headerShown:false}}
+      />
       </Stack.Navigator>
     </NavigationContainer>
   );
