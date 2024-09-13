@@ -36,7 +36,7 @@ function CarouselCar() {
             justifyContent: 'center',
            alignItems: 'center',
             // height: '100%' ,
-            backgroundColor:'red'}}>
+           }}>
             {/* <Text> {item?.title}</Text> */}
             <Image
             source={item?.image}

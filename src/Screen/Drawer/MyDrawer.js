@@ -12,7 +12,7 @@ import Notification from '../Dashboard/Notification/Notification';
 import Offers from '../Dashboard/Offers/Offers';
 import SHARE from '../Dashboard/SHARE/SHARE';
 import RateUs from '../Dashboard/RateUs/RateUs';
-import Booking from '../Dashboard/Booking/Booking';
+import Booking from '../Dashboard/Booking/Bookings';
 import CustomDrawerContent from '../../Components/CustomDrawerContent';
 import Bot from '../Bottamtab/Bot';
 

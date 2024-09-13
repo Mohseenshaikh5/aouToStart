@@ -12,18 +12,12 @@ import AppImage from '../../../Constant/AppImage';
 import AppFonts from '../../../Constant/AppFonts';
 import AppColors from '../../../Constant/AppColors';
 import BottomTab from '../../../Components/BottomTab';
-// import AppFonts from '../../Constant/AppFonts';
-// import AppColors from '../../Constant/AppColors';
-// import AppImage from '../../Constant/AppImage';
-// import BottomTab from '../../Components/BottomTab';
+
 
 const data = [
   {id: '1', title: 'Request a Quote',nav:"QuotationRequest"},
   {id: '2', title: 'Corporate Leasing',nav:'CorporateLeasing'},
   {id: '3', title: 'Buses and Commercial Vehicles',nav:'BusesandCommercialVehicles'},
-//   {id: '4', title: 'Careers',nav:"Career"},
-//   {id: '5', title: 'Privacy Policy'},
-//   {id: '6', title: 'Terms and Conditions'},
 ];
 
 const Leasing = ({navigation}) => {

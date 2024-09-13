@@ -8,7 +8,7 @@ import Login from './src/Screen/Auth/Login/Login'
 import BottomTab from './src/Components/BottomTab'
 import CustomHeader from './src/Components/CustomHeader'
 import Offers from './src/Screen/Dashboard/Offers/Offers';
-import Booking from './src/Screen/Dashboard/Booking/Booking';
+import Booking from './src/Screen/Dashboard/Booking/Bookings';
 import PersonalDetails from './src/Screen/Dashboard/PersonalDetails/PersonalDetails';
 import Country from './src/Screen/Country/Country';
 import Billing from './src/Screen/MyAccount/Billing/BillingAddress';
@@ -24,6 +24,7 @@ const App = () => {
       {/* <CustomHeader/> */}
       {/* <SliderInfo/> */}
       <Routes/> 
+      
       {/* <FAQ/> */}
       {/* <View style={{zIndex:1,position:'absolute',backgroundColor:'red',width:'100%',top:55}}>
       <CustomeDropDown/>
