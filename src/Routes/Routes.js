@@ -84,6 +84,9 @@ import DetailedBlog from '../Screen/Blogs/DetailedBlog';
 import Leasing from '../Screen/Dashboard/Leasing/Leasing';
 import CorporateLeasing from '../Screen/Dashboard/Leasing/CorporateLeasing';
 import BusesandCommercialVehicles from '../Screen/Dashboard/Leasing/BusesandCommercialVehicles';
+import Booking from '../Screen/Dashboard/Booking/Booking';
+import BookingCar from '../Screen/Booking/BookingCar';
+import Filter from '../Screen/Booking/Filter';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -505,7 +508,17 @@ const Routes = () => {
         component={BusesandCommercialVehicles}
         options={{headerShown: false}}
       />
-      
+        <Stack.Screen
+        name="BookingCar"
+        component={BookingCar}
+        options={{headerShown: false}}
+      />
+
+<Stack.Screen
+        name="Filter"
+        component={Filter}
+        options={{headerShown: false}}
+      />
       </Stack.Navigator>
     </NavigationContainer>
   );

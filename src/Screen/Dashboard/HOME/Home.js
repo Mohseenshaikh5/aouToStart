@@ -1244,7 +1244,7 @@ const CarBookingScreen = () => {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.button}>
+          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("BookingCar")}>
             <Text style={styles.buttonText}>Find My Car</Text>
           </TouchableOpacity>
         </View>

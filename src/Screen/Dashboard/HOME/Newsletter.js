@@ -7,6 +7,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import AppFonts from '../../../Constant/AppFonts';
+import AppColors from '../../../Constant/AppColors';
 
 const NewsletterSubscription = () => {
   const [email, setEmail] = useState('');
@@ -43,6 +44,8 @@ const NewsletterSubscription = () => {
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
+          placeholderTextColor={"#CBCBCB"}
+
         />
 
         <TouchableOpacity style={styles.button} onPress={handleSubscribe}>
@@ -80,7 +83,7 @@ const styles = StyleSheet.create({
   input: {
     width: '70%', // Make input field full width
     fontFamily: AppFonts.RubikRegular,
-    color: '#CBCBCB',
+    color: AppColors.Tab,
     paddingLeft: 10,
     paddingVertical: 3,
   },

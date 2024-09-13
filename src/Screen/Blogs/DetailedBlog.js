@@ -82,7 +82,7 @@ const DetailedBlog = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
+    
     backgroundColor: '#f4f4f4',
     paddingBottom: 90,
   },
@@ -91,6 +91,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     height: 56,
+    paddingHorizontal:29
   },
   icon: {
     width: 17,
@@ -114,6 +115,7 @@ const styles = StyleSheet.create({
     elevation: 1,
     paddingBottom: 10,
     paddingHorizontal: 10,
+    marginHorizontal:20
   },
   blogImage: {
     height: 156,

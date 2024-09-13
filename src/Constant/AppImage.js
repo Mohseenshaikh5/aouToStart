@@ -1,3 +1,5 @@
+import { close } from 'fs';
+
 export default AppImages = {
   autostradlogo: require('../assest/Images/autostradlogo.png'),
   NavCar: require('../assest/Images/NavCar.png'),
@@ -126,6 +128,13 @@ soon:require('../assest/Images/soon.png'),
  leasing:require('../assest/Images/leasing.png'),
  bgleasing:require('../assest/Images/bgleasing.png'),
   
-  General:require('../assest/Images/General.png')
+  General:require('../assest/Images/General.png'),
+  filter:require('../assest/Images/filterr.png'),
+  
+  sort:require('../assest/Images/sort.png'),
+  checkTick:require('../assest/Images/CheckTick.png'),
+  Plus:require('../assest/Images/Pluss.png'),
+
+  close:require('../assest/Images/closs.png')
 
 };
