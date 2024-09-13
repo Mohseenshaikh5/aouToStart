@@ -109,7 +109,7 @@ const Routes = () => {
           name="WellCome"
           component={WellCome}
           options={{headerShown: false}}
-        />
+        /> 
         <Stack.Screen
           name="RentACar"
           component={RentACar}
