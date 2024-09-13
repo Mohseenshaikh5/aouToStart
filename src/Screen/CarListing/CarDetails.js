@@ -159,7 +159,7 @@ const CarDetails = ({navigation}) => {
             keyExtractor={(item, index) => index.toString()}
           />
           <Text style={[styles.sectionTitle, {marginTop: 10}]}>
-            Safty Features:
+            Safty Features: 
           </Text>
           <FlatList
             data={safetyFeatures}

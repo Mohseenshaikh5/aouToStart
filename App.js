@@ -15,6 +15,7 @@ import Billing from './src/Screen/MyAccount/Billing/BillingAddress';
 import MyDrawer from './src/Screen/Drawer/MyDrawer';
 import CustomeDropDown from './src/Screen/MyAccount/Billing/CustomeDropDown';
 import FAQ from './src/Screen/Dashboard/FAQ/Courousel';
+import BookingAfter from './src/Screen/Booking/BookingAfter';
 
 
 

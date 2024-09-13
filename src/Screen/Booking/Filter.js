@@ -10,7 +10,7 @@ import {
 import AppFonts from '../../Constant/AppFonts';
 import {Dimensions} from 'react-native';
 import AppImage from '../../Constant/AppImage';
-import { useNavigation } from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 const {width, height} = Dimensions.get('window');
 const initialFilterData = [
   {
@@ -19,27 +19,31 @@ const initialFilterData = [
       {id: '1', label: 'D1', checked: false},
       {id: '2', label: 'D2', checked: false},
       {id: '3', label: 'D3', checked: false},
-
-     
-     
     ],
   },
 
   {category: 'Passengers', options: [{id: 'B1', label: 'B1', checked: false}]},
   {category: 'Doors', options: [{id: 'C', label: 'C', checked: false}]},
   {category: 'Suitcase', options: [{id: 'C1', label: 'C1', checked: false}]},
-  {category: 'Transmission', options: [{id: 'D', label: 'D', checked: false}]},
+  {
+    category: 'Transmission',
+    options: [
+      {id: 'D', label: 'Automatic', checked: false},
+      {id: 'D', label: 'Manual', checked: false},
+    ],
+  },
   {
     category: 'Fuel Type',
     options: [
-      {id: 'D1', label: 'D1', checked: false},
-     
+      {id: 'D1', label: 'Petrol', checked: false},
+      {id: 'D1', label: 'Diesel', checked: false},
+      {id: 'D1', label: 'Electric', checked: false},
     ],
   },
 ];
 
 const FilterScreen = () => {
-  const navigation  = useNavigation()
+  const navigation = useNavigation();
 
   const [filters, setFilters] = useState(initialFilterData);
   const [selectedCategoryIndex, setSelectedCategoryIndex] = useState(0); // Track which tab is selected
@@ -118,29 +122,30 @@ const FilterScreen = () => {
         {renderTabs()}
 
         <FlatList
-  data={filters[selectedCategoryIndex].options}
-  renderItem={({ item, index }) => (
-    <View style={styles.optionRow}>
-      <TouchableOpacity
-        style={styles.customCheckbox}
-        onPress={() => toggleCheckbox(index)}>
-        {item.checked && (
-          <Image
-            source={AppImage.checkTick}
-            style={{ width: 18, height: 16, resizeMode: 'contain' }}
-          />
-        )}
-      </TouchableOpacity>
-      <Text style={styles.optionText}>{item.label}</Text>
-    </View>
-  )}
-  keyExtractor={item => item.id}
-  style={styles.flatList}
-/>
-
+          data={filters[selectedCategoryIndex].options}
+          renderItem={({item, index}) => (
+            <View style={styles.optionRow}>
+              <TouchableOpacity
+                style={styles.customCheckbox}
+                onPress={() => toggleCheckbox(index)}>
+                {item.checked && (
+                  <Image
+                    source={AppImage.checkTick}
+                    style={{width: 18, height: 16, resizeMode: 'contain'}}
+                  />
+                )}
+              </TouchableOpacity>
+              <Text style={styles.optionText}>{item.label}</Text>
+            </View>
+          )}
+          keyExtractor={item => item.id}
+          style={styles.flatList}
+        />
       </View>
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.closeButton} onPress={()=>navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.closeButton}
+          onPress={() => navigation.goBack()}>
           <Text style={styles.closeButtonText}>Close</Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.applyButton}>
@@ -209,7 +214,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     height: 40,
-paddingLeft:30,
+    paddingLeft: 30,
     borderBottomWidth: 1,
     borderBottomColor: '#E7E7E9',
   },

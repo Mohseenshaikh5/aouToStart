@@ -152,6 +152,18 @@ soon:require('../assest/Images/soon.png'),
  busfront:require('../assest/Images/busfront.png'),
  businterior:require('../assest/Images/businterior.png'),
  busside:require('../assest/Images/busside.png'),
-  General:require('../assest/Images/General.png')
+  General:require('../assest/Images/General.png'),
+Greatchoice:require('../assest/Images/GReatChoice.png'),
+
+
+
+CollisionDamage:require('../assest/Images/CollisionDamage.png'),
+scdw:require('../assest/Images/scdw.png'),
+gps:require('../assest/Images/gps.png'),
+baby_seat:require('../assest/Images/baby_seat.png'),
+ pai:require('../assest/Images/pai.png'),
+ driverr:require('../assest/Images/driverr.png'),
+DropWhite:require('../assest/Images/Dropwhite.png'),
+
 
 };

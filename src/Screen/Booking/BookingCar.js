@@ -124,7 +124,7 @@ const BookingCar = () => {
 
       <TouchableOpacity
         style={styles.enquireButton}
-        onPress={() => navigation.navigate('QuotationRequest')}>
+        onPress={() => navigation.navigate('BookingAfter')}>
         <Text style={styles.enquireText}>PAY NOW AED 75</Text>
         <Image
           source={AppImage.threerightarrow}
@@ -145,7 +145,7 @@ const BookingCar = () => {
       </TouchableOpacity>
       <TouchableOpacity
         style={styles.enquireButton}
-        onPress={() => navigation.navigate('QuotationRequest')}>
+        onPress={() => navigation.navigate('BookingAfter')}>
         <Text style={styles.enquireText}>PAY LATER AED 79</Text>
         <Image
           source={AppImage.threerightarrow}
@@ -186,6 +186,17 @@ const BookingCar = () => {
       <Text style={styles.optionText}>{item.label}</Text>
     </TouchableOpacity>
   );
+
+  const [isModalVisiblethree, setModalVisiblethree] = useState(false);
+
+  const openModalthree = () => {
+    setModalVisiblethree(true);
+  };
+
+  const closeModalthree = () => {
+    setModalVisiblethree(false);
+  };
+
   const [isModalVisibletwo, setModalVisibletwo] = useState(false);
 
   const openModaltwo = () => {
@@ -208,6 +219,16 @@ const BookingCar = () => {
     console.log('Selected sort option:', sortOption);
     closeModal(); // Close modal after selection
   };
+  const safetyFeatures = [
+    'The vehicles shown are examples. Specific make/model within a car class may vary in availability and features such as passenger seating, luggage capacity, equipment and mileage.',
+    'For vehicles with 3rd row seating, the luggage capacity will vary when the 3rd row is upright and/or folded down.',
+    'For 15-passenger vehicles, the luggage capacity may be limited compared to 12-passenger vehicles.',
+  ];
+  const renderSaftyFeatureItem = ({item}) => (
+    <View style={styles.keyFeatureItem}>
+      <Text style={styles.keyFeatureText}>• {item}</Text>
+    </View>
+  );
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
@@ -269,15 +290,22 @@ const BookingCar = () => {
         transparent={true}
         visible={isModalVisibletwo}
         onRequestClose={closeModaltwo}>
-        <TouchableOpacity style={styles.modalContainer} onPress={closeModaltwo}>
-          <View style={styles.carCardtwo}>
-           
-           
-          <View style={{flexDirection: 'row', alignItems: 'center',justifyContent:"space-between"}}>
-            <Text style={styles.carName}>Car Features</Text>
-            
-              
-              <Image source={AppImage.close} style={{width:21,height:20,resizeMode:"contain"}}/>
+        <TouchableOpacity
+          style={styles.modalContainertwo}
+          onPress={closeModaltwo}>
+          <View style={[styles.carCardtwo, {padding: 20}]}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.carName}>Car Features</Text>
+
+              <Image
+                source={AppImage.close}
+                style={{width: 21, height: 20, resizeMode: 'contain'}}
+              />
             </View>
             {/* <Image source={e} style={styles.carImage} /> */}
 
@@ -294,7 +322,7 @@ const BookingCar = () => {
                   source={AppImage.petrol}
                   style={{width: 26, height: 24, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>kkkk</Text>
+                <Text style={styles.featureIcontext}>Petrol</Text>
               </View>
               <View style={styles.featureContainer}>
                 <Image
@@ -324,7 +352,7 @@ const BookingCar = () => {
                   source={AppImage.Seat}
                   style={{width: 17, height: 23, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>,,s</Text>
+                <Text style={styles.featureIcontext}>5s</Text>
               </View>
             </View>
             <View style={styles.carInfo}>
@@ -340,24 +368,243 @@ const BookingCar = () => {
                   source={AppImage.Auto}
                   style={{width: 26, height: 24, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>kk</Text>
+                <Text style={styles.featureIcontext}>Auto</Text>
               </View>
               <View style={styles.featureContainer}>
                 <Image
                   source={AppImage.bluetooth}
                   style={{width: 17, height: 23, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>,,s</Text>
+                <Text style={styles.featureIcontext}>Bluetooth</Text>
               </View>
             </View>
             {/* <Text style={styles.carPrice}>{car.price}</Text> */}
-            <Text style={styles.featureIcontext}>4Doors</Text>
 
-            <Text style={styles.featureIcontext}>4Doors</Text>
-
+            <Text
+              style={[
+                {
+                  marginTop: 10,
+                  color: '#212529',
+                  fontSize: 12,
+                  fontFamily: AppFonts.RubikMedium,
+                },
+              ]}>
+              Please Note:
+            </Text>
+            <FlatList
+              data={safetyFeatures}
+              renderItem={renderSaftyFeatureItem}
+              keyExtractor={(item, index) => index.toString()}
+            />
           </View>
         </TouchableOpacity>
       </Modal>
+      <Modal
+        animationType="slide"
+        transparent={true}
+        visible={isModalVisiblethree}
+        onRequestClose={closeModalthree}>
+        <TouchableOpacity
+          style={[styles.modalContainertwo,]}
+          onPress={closeModalthree}>
+          <View
+            style={{
+              backgroundColor: '#fff',
+             
+              
+              marginHorizontal: 5,
+
+              shadowColor: '#000',
+              shadowOpacity: 0.1,
+              shadowOffset: {width: 0, height: 2},
+              shadowRadius: 8,
+              elevation: 5,
+              borderRadius:10
+             
+            }}>
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+              }}>
+              <View
+                style={{
+                  padding: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}>
+                <Text style={styles.carName}>Your Plan</Text>
+
+                <Image
+                  source={AppImage.close}
+                  style={{width: 21, height: 20, resizeMode: 'contain'}}
+                />
+              </View>
+            </View>
+            {/* <Image source={e} style={styles.carImage} /> */}
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+                marginHorizontal: 20,
+                paddingVertical: 10,
+              }}>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratMedium,
+                  color: '#212529',
+                  fontSize: 14,
+                }}>
+                Plan for 1 Days
+              </Text>
+            </View>
+
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+                marginHorizontal: 20,
+                paddingVertical: 5,
+              }}>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratSemiBold,
+                  color: '#212529',
+                  fontSize: 14,
+                }}>
+                Pick Up Location Time
+              </Text>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratMedium,
+                  color: '#212529',
+                  fontSize: 12,
+                  marginTop: 2,
+                }}>
+                Dubai South
+              </Text>
+            </View>
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+                marginHorizontal: 20,
+                paddingVertical: 5,
+              }}>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratSemiBold,
+                  color: '#212529',
+                  fontSize: 14,
+                }}>
+                Pick Up Location Time
+              </Text>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratMedium,
+                  color: '#212529',
+                  fontSize: 12,
+                  marginTop: 2,
+                }}>
+                Fri, 13 Jan, 2024 at 11:00
+              </Text>
+            </View>
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+                marginHorizontal: 20,
+                paddingVertical: 5,
+              }}>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratSemiBold,
+                  color: '#212529',
+                  fontSize: 14,
+                }}>
+                Return Location
+              </Text>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratMedium,
+                  color: '#212529',
+                  fontSize: 12,
+                  marginTop: 2,
+                }}>
+                Abu Dhabi International Airport - Meet & Greet
+              </Text>
+            </View>
+
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderBottomColor: '#E7E7E9',
+                marginHorizontal: 20,
+                paddingVertical: 10,
+              }}>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratSemiBold,
+                  color: '#212529',
+                  fontSize: 14,
+                }}>
+                Return Time
+              </Text>
+              <Text
+                style={{
+                  fontFamily: AppFonts.MontserratMedium,
+                  color: '#212529',
+                  fontSize: 12,
+                  marginTop: 2,
+                }}>
+                Fri, 14 Jan, 2024 at 11:00
+              </Text>
+            </View>
+
+            <TouchableOpacity
+              onPress={openModalthree}
+              activeOpacity={1}
+              style={{
+                backgroundColor: AppColors.lightblue,
+                height: 40,
+
+                width: '100%',
+              
+
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderBottomLeftRadius:10,
+                borderBottomRightRadius:10
+              
+              }}>
+              <Text style={[styles.moreText, {fontSize: 14}]}>
+              
+                View  Summary
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </TouchableOpacity>
+      </Modal>
+
+      <TouchableOpacity
+        onPress={openModalthree}
+        activeOpacity={1}
+        style={{
+          backgroundColor: AppColors.lightblue,
+          height: 40,
+          position: 'absolute',
+          bottom: 130,
+          width: '70%',
+          borderBottomWidth: 1,
+          borderBottomColor: '#E7E7E9',
+          borderRadius: 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+          alignSelf: 'center',
+        }}>
+        <Text style={[styles.moreText, {fontSize: 14}]}> View Plan Summary </Text>
+      </TouchableOpacity>
 
       <View
         style={{
@@ -427,7 +674,6 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 5,
     marginBottom: 10,
-    
   },
   carImage: {
     width: 250,
@@ -437,7 +683,7 @@ const styles = StyleSheet.create({
   carName: {
     fontSize: 16,
     fontFamily: AppFonts.RubikSemiBold,
-   
+
     color: AppColors.Tab,
     textAlign: 'center',
   },
@@ -556,6 +802,19 @@ const styles = StyleSheet.create({
     borderTopLeftRadius: 12,
     borderTopRightRadius: 12,
   },
+  modalContainertwo: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    padding: 20,
+  },
+  modalContentwo: {
+    backgroundColor: 'white',
+
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    padding: 20,
+  },
   headerText: {
     fontSize: 18,
     fontWeight: 'bold',
@@ -601,6 +860,15 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingLeft: 20,
     paddingBottom: 20,
+  },
+  keyFeatureItem: {
+    marginHorizontal: 10,
+  },
+  keyFeatureText: {
+    color: '#212529',
+    fontFamily: AppFonts.RubikMedium,
+    fontSize: 12,
+    lineHeight: 16,
   },
 });
 

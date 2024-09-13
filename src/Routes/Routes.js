@@ -91,6 +91,7 @@ import UpcomingReservation from '../Screen/Dashboard/Booking/UpcomingReservation
 import CurrentReservation from '../Screen/Dashboard/Booking/CurrentReservation';
 import PastReservation from '../Screen/Dashboard/Booking/PastReservation';
 import CancelledReservation from '../Screen/Dashboard/Booking/CancelledReservation';
+import BookingAfter from '../Screen/Booking/BookingAfter';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -548,6 +549,12 @@ const Routes = () => {
       <Stack.Screen
         name="CancelledReservation"
         component={CancelledReservation}
+        options={{headerShown:false}}
+      />
+
+<Stack.Screen
+        name="BookingAfter"
+        component={BookingAfter}
         options={{headerShown:false}}
       />
       </Stack.Navigator>
