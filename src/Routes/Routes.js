@@ -92,13 +92,14 @@ import CurrentReservation from '../Screen/Dashboard/Booking/CurrentReservation';
 import PastReservation from '../Screen/Dashboard/Booking/PastReservation';
 import CancelledReservation from '../Screen/Dashboard/Booking/CancelledReservation';
 import BookingAfter from '../Screen/Booking/BookingAfter';
+import Address from '../Screen/Address/Address';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
   return (
     <NavigationContainer>
       <Stack.Navigator headerMode="none" initialRouteName="Splash">
-      {/* <Stack.Navigator headerMode="none" initialRouteName=" BusesandCommercialVehicles"> */}
+        {/* <Stack.Navigator headerMode="none" initialRouteName=" BusesandCommercialVehicles"> */}
 
         <Stack.Screen
           name="Splash"
@@ -395,8 +396,8 @@ const Routes = () => {
           component={EditPersonalDetails}
           options={{headerShown: false}}
         />
-       
-       <Stack.Screen
+
+        <Stack.Screen
           name="Homeimportnew"
           component={Homeimportnew}
           options={{headerShown: false}}
@@ -406,157 +407,163 @@ const Routes = () => {
           component={importScreennew}
           options={{headerShown: false}}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="TranslationOfDLimport"
           component={TranslationOfDLimport}
           options={{headerShown: false}}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="TouristVisaimportnew"
           component={TouristVisaimportnew}
           options={{headerShown: false}}
         />
-            <Stack.Screen
+        <Stack.Screen
           name="EmiratesIDImportnew"
           component={EmiratesIDImportnew}
           options={{headerShown: false}}
         />
-             <Stack.Screen
+        <Stack.Screen
           name="Companyandlegal"
           component={Companyandlegal}
           options={{headerShown: false}}
-          />
-         <Stack.Screen
+        />
+        <Stack.Screen
           name="SpecialOffer"
           component={SpecialOffers}
           options={{headerShown: false}}
         />
-         <Stack.Screen
+        <Stack.Screen
           name="Contactus"
           component={Contactus}
           options={{headerShown: false}}
-        /> 
-        
-        <Stack.Screen
-        name="Career"
-        component={Career}
-        options={{headerShown: false}}
-      />
-           
-           <Stack.Screen
-        name="FaqScreen"
-        component={FaqScreen}
-        options={{headerShown: false}}
-      />
-       {/* <Stack.Screen
-        name="FaqScreen"
-        component={FaqScreen}
-        options={{headerShown: false}}
-      /> */}
-          <Stack.Screen
-        name="General"
-        component={General}
-        options={{headerShown: false}}
-      />
-       <Stack.Screen
-        name="LostAndFound"
-        component={LostAndFound}
-        options={{headerShown: false}}
-      />
-          <Stack.Screen
-        name="CustomerFeedback"
-        component={CustomerFeedback}
-        options={{headerShown: false}}
-      />
-        <Stack.Screen
-        name="Blogs"
-        component={Blogs}
-        options={{headerShown: false}}
-      />
-
-<Stack.Screen
-        name="AboutUAE"
-        component={AboutUAE}
-        options={{headerShown: false}}
-      />
-   
-      <Stack.Screen
-        name="AllBlogs"
-        component={AllBlogs}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name="OtherBlogs"
-        component={OtherBlogs}
-        options={{headerShown: false}}
-      />
-        <Stack.Screen
-        name="DetailedBlog"
-        component={DetailedBlog}
-        options={{headerShown: false}}
-      />
-       {/* <Stack.Screen
-        name="FaqScreen"
-        component={FaqScreen}
-        options={{headerShown: false}}
-      /> */}
-       <Stack.Screen
-        name="Leasing"
-        component={Leasing}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name="CorporateLeasing"
-        component={CorporateLeasing}
-        options={{headerShown: false}}
-      />
-      <Stack.Screen
-        name="BusesandCommercialVehicles"
-        component={BusesandCommercialVehicles}
-        options={{headerShown: false}}
-      />
-        <Stack.Screen
-        name="BookingCar"
-        component={BookingCar}
-        options={{headerShown: false}}
-      />
-
-<Stack.Screen
-        name="Filter"
-        component={Filter}
-        options={{headerShown: false}}
         />
-       <Stack.Screen
-        name="Bookings"
-        component={Bookings}
-        options={{headerShown:false}}
-      />
-       <Stack.Screen
-        name="UpcomingReservation"
-        component={UpcomingReservation}
-        options={{headerShown:false}}
-      />
-       <Stack.Screen
-        name="CurrentReservation"
-        component={CurrentReservation}
-        options={{headerShown:false}}
-      />
-       <Stack.Screen
-        name="PastReservation"
-        component={PastReservation}
-        options={{headerShown:false}}
-      />
-      <Stack.Screen
-        name="CancelledReservation"
-        component={CancelledReservation}
-        options={{headerShown:false}}
-      />
 
-<Stack.Screen
-        name="BookingAfter"
-        component={BookingAfter}
-        options={{headerShown:false}}
-      />
+        <Stack.Screen
+          name="Career"
+          component={Career}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="FaqScreen"
+          component={FaqScreen}
+          options={{headerShown: false}}
+        />
+        {/* <Stack.Screen
+        name="FaqScreen"
+        component={FaqScreen}
+        options={{headerShown: false}}
+      /> */}
+        <Stack.Screen
+          name="General"
+          component={General}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="LostAndFound"
+          component={LostAndFound}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="CustomerFeedback"
+          component={CustomerFeedback}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="Blogs"
+          component={Blogs}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="AboutUAE"
+          component={AboutUAE}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="AllBlogs"
+          component={AllBlogs}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="OtherBlogs"
+          component={OtherBlogs}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="DetailedBlog"
+          component={DetailedBlog}
+          options={{headerShown: false}}
+        />
+        {/* <Stack.Screen
+        name="FaqScreen"
+        component={FaqScreen}
+        options={{headerShown: false}}
+      /> */}
+        <Stack.Screen
+          name="Leasing"
+          component={Leasing}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="CorporateLeasing"
+          component={CorporateLeasing}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="BusesandCommercialVehicles"
+          component={BusesandCommercialVehicles}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="BookingCar"
+          component={BookingCar}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="Filter"
+          component={Filter}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="Bookings"
+          component={Bookings}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="UpcomingReservation"
+          component={UpcomingReservation}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="CurrentReservation"
+          component={CurrentReservation}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="PastReservation"
+          component={PastReservation}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="CancelledReservation"
+          component={CancelledReservation}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="BookingAfter"
+          component={BookingAfter}
+          options={{headerShown: false}}
+        />
+
+        <Stack.Screen
+          name="Address"
+          component={Address}
+          options={{headerShown: false}}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

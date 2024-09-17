@@ -543,7 +543,7 @@ const BookingCar = () => {
         </View>
         <TouchableOpacity
         style={styles.enquireButton}
-        // onPress={() => navigation.navigate('QuotationRequest')}
+         onPress={() => navigation.navigate('Address')}
         >
         <Text style={styles.enquireText}>Review and book</Text>
         <Image
