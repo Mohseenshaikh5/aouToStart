@@ -164,6 +164,10 @@ baby_seat:require('../assest/Images/baby_seat.png'),
  pai:require('../assest/Images/pai.png'),
  driverr:require('../assest/Images/driverr.png'),
 DropWhite:require('../assest/Images/Dropwhite.png'),
+GreenTick:require('../assest/Images/GreenTick.png'),
+Sucessful:require('../assest/Images/Success.png'),
+close:require('../assest/Images/close.png'),
+Error:require('../assest/Images/error.png'),
 
 
 };

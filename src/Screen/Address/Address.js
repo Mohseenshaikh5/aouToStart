@@ -7,6 +7,7 @@ import {
   Image,
   TextInput,
   ScrollView,
+  Modal,
 } from 'react-native';
 import AppImage from '../../Constant/AppImage';
 import AppFonts from '../../Constant/AppFonts';
@@ -566,13 +567,11 @@ const Address = ({navigation}) => {
             marginTop: 0,
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
-            paddingBottom:10,
-            marginBottom:80,
-            borderBottomLeftRadius:20,
-            borderBottomRightRadius:20,
-            marginTop:-10,
-        
-            
+            paddingBottom: 10,
+            marginBottom: 80,
+            borderBottomLeftRadius: 20,
+            borderBottomRightRadius: 20,
+            marginTop: -10,
           }}>
           {/* Rental Amount Section */}
           <View style={styles.rentalAmountContainer}>
@@ -629,7 +628,7 @@ const Address = ({navigation}) => {
 
           <TouchableOpacity
             style={styles.enquireButton}
-            onPress={() => navigation.navigate('Address')}>
+            onPress={() => navigation.navigate('PaymentGateway')}>
             <Text style={styles.enquireText}>Pay and confirm booking</Text>
             <Image
               source={AppImage.threerightarrow}
@@ -650,10 +649,10 @@ const Address = ({navigation}) => {
           </TouchableOpacity>
           {/* Confirm Button */}
         </View>
-        <View style={{marginTop:50}}/>
+        <View style={{marginTop: 50}} />
       </ScrollView>
       <TouchableOpacity
-      onPress={openModal}
+        onPress={openModal}
         activeOpacity={1}
         style={{
           backgroundColor: AppColors.lightblue,
@@ -668,7 +667,18 @@ const Address = ({navigation}) => {
           justifyContent: 'center',
           alignSelf: 'center',
         }}>
-        <Text style={[styles.moreText, {fontSize: 14,color:"white",fontFamily:AppFonts.MontserratSemiBold}]}> View Plan Summary </Text>
+        <Text
+          style={[
+            styles.moreText,
+            {
+              fontSize: 14,
+              color: 'white',
+              fontFamily: AppFonts.MontserratSemiBold,
+            },
+          ]}>
+         
+          View Plan Summary
+        </Text>
       </TouchableOpacity>
       <Modal
         animationType="slide"
@@ -676,13 +686,12 @@ const Address = ({navigation}) => {
         visible={isModalVisible}
         onRequestClose={closeModal}>
         <TouchableOpacity
-          style={[styles.modalContainertwo,]}
+          style={[styles.modalContainertwo]}
           onPress={closeModal}>
           <View
             style={{
               backgroundColor: '#fff',
-             
-              
+
               marginHorizontal: 5,
 
               shadowColor: '#000',
@@ -690,8 +699,7 @@ const Address = ({navigation}) => {
               shadowOffset: {width: 0, height: 2},
               shadowRadius: 8,
               elevation: 5,
-              borderRadius:10
-             
+              borderRadius: 10,
             }}>
             <View
               style={{
@@ -841,23 +849,20 @@ const Address = ({navigation}) => {
                 height: 40,
 
                 width: '100%',
-              
 
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderBottomLeftRadius:10,
-                borderBottomRightRadius:10
-              
+                borderBottomLeftRadius: 10,
+                borderBottomRightRadius: 10,
               }}>
               <Text style={[styles.moreText, {fontSize: 14}]}>
-              
-                View  Summary
+                View Summary
               </Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </Modal>
-      <BottomTab/>
+      <BottomTab />
     </View>
   );
 };
@@ -865,11 +870,10 @@ const Address = ({navigation}) => {
 const styles = StyleSheet.create({
   container: {
     paddingTop: 10,
-    flex:1
+    flex: 1,
   },
   faqItem: {
     paddingBottom: 10,
-   
   },
   faqItemWithBorder: {},
   questionContainer: {
@@ -994,7 +998,6 @@ const styles = StyleSheet.create({
     elevation: 3,
     margin: 20,
     marginTop: -20,
-    
   },
   priceSummaryTitle: {
     fontSize: 16,
@@ -1063,7 +1066,7 @@ const styles = StyleSheet.create({
   checkboxText: {
     fontSize: 12,
     color: '#1F366C',
-    fontFamily: AppFonts.MontserratSemiBold
+    fontFamily: AppFonts.MontserratSemiBold,
   },
   linkText: {
     color: '#1B8BD9',

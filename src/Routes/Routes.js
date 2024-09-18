@@ -93,6 +93,9 @@ import PastReservation from '../Screen/Dashboard/Booking/PastReservation';
 import CancelledReservation from '../Screen/Dashboard/Booking/CancelledReservation';
 import BookingAfter from '../Screen/Booking/BookingAfter';
 import Address from '../Screen/Address/Address';
+import PaymentGateway from '../Screen/Address/PaymentGateway';
+import BookingSuccesful from '../Screen/Address/BookingSuccesful';
+import Error from '../Screen/Address/Error';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -562,6 +565,21 @@ const Routes = () => {
         <Stack.Screen
           name="Address"
           component={Address}
+          options={{headerShown: false}}
+        />
+          <Stack.Screen
+          name="PaymentGateway"
+          component={PaymentGateway}
+          options={{headerShown: false}}
+        />
+        <Stack.Screen
+          name="BookingSuccesful"
+          component={BookingSuccesful}
+          options={{headerShown: false}}
+        />
+         <Stack.Screen
+          name="Error"
+          component={Error}
           options={{headerShown: false}}
         />
       </Stack.Navigator>

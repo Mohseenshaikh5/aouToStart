@@ -238,10 +238,17 @@ const BookingCar = () => {
     }));
     setDropdownVisible(null); // Close dropdown after selection
   };
-
+  const [babySeatCount, setBabySeatCount] = useState(1);
+  const [additionalDriverCount, setAdditionalDriverCount] = useState(1);
+  
   const renderExtra = ({item}) => {
     const isDropdownVisible = dropdownVisible === item.id; // Check if this item's dropdown is open
     const selectedValue = selectedValues[item.id] || '1';
+  
+    // Check if the item is "Baby Seat" or "Additional Driver"
+    const isBabySeat = item.label === 'Baby Seat';
+    const isAdditionalDriver = item.label === 'Additional Driver';
+  
     return (
       <View style={styles.optionRow}>
         <View style={{width: '12%'}}>
@@ -253,12 +260,12 @@ const BookingCar = () => {
             )}
           </TouchableOpacity>
         </View>
-
+  
         <Image
           source={item.img}
           style={{width: 32, height: 32, resizeMode: 'contain'}}
         />
-
+  
         <View style={styles.optionDetails}>
           <View style={{width: '35%', marginLeft: 10}}>
             <Text style={styles.optionLabel}>{item.label}</Text>
@@ -272,31 +279,66 @@ const BookingCar = () => {
               more
             </Text>
           </View>
-    {/* Custom dropdown (no Modal) */}
-    <View style={{marginTop: 10}}>
-            {/* Button to toggle dropdown visibility */}
-            <TouchableOpacity
-              style={styles.dropdownButton}
-              onPress={() =>
-                setDropdownVisible(isDropdownVisible ? null : item.id)
-              } // Toggle visibility for this specific item
-            >
-              <Text
-                style={{
-                  color: 'white',
-                  fontFamily: AppFonts.MontserratMedium,
-                  fontSize: 10,
-                }}>
-                {selectedValue}
-              </Text>
-              <Image
-                source={AppImage.DropWhite}
-                style={{width: 12, height: 12, resizeMode: 'contain'}}
-              />
-            </TouchableOpacity>
+  
+          {/* Render counter for Baby Seat and Additional Driver */}
+          {(isBabySeat || isAdditionalDriver) ? (
+            <View 
 
-            {/* Dropdown options visible if dropdownVisible is true */}
-          </View>
+            style={styles.dropdownButton}
+            
+            >
+             
+              <TouchableOpacity
+                style={styles.counterButton}
+                onPress={() => {
+                  if (isBabySeat && babySeatCount > 1) {
+                    setBabySeatCount(babySeatCount - 1);
+                  }
+                  if (isAdditionalDriver && additionalDriverCount > 1) {
+                    setAdditionalDriverCount(additionalDriverCount - 1);
+                  }
+                }}>
+                <Text style={styles.counterButtonText}>-</Text>
+              </TouchableOpacity>
+              <Text style={styles.counterButtonText}>
+                {isBabySeat ? babySeatCount : additionalDriverCount}
+              </Text>
+              <TouchableOpacity
+                style={styles.counterButton}
+                onPress={() => {
+                  if (isBabySeat) {
+                    setBabySeatCount(babySeatCount + 1);
+                  }
+                  if (isAdditionalDriver) {
+                    setAdditionalDriverCount(additionalDriverCount + 1);
+                  }
+                }}>
+                <Text style={styles.counterButtonText}>+</Text>
+              </TouchableOpacity>
+            </View>
+          ) : (
+            // Regular dropdown for other items
+            // <TouchableOpacity
+            //   style={styles.dropdownButton}
+            //   onPress={() =>
+            //     setDropdownVisible(isDropdownVisible ? null : item.id)
+            //   }>
+            //   <Text
+            //     style={{
+            //       color: 'white',
+            //       fontFamily: AppFonts.MontserratMedium,
+            //       fontSize: 10,
+            //     }}>
+            //     {selectedValue}
+            //   </Text>
+            //   <Image
+            //     source={AppImage.DropWhite}
+            //     style={{width: 12, height: 12, resizeMode: 'contain'}}
+            //   />
+            // </TouchableOpacity>
+            null
+          )}
+  
           <View>
             <Text style={styles.optionPrice}>{item.price}</Text>
             <Text
@@ -318,27 +360,24 @@ const BookingCar = () => {
               (Per item per rental)
             </Text>
           </View>
-
-      
-
-        
         </View>
-        {isDropdownVisible && (
-            <View style={styles.dropdown}>
-              {dropdownOptions.map(option => (
-                <TouchableOpacity
-                  key={option}
-                  style={styles.dropdownItem}
-                  onPress={() => handleDropdownSelect(item.id, option)} // Pass the item id and selected value
-                >
-                  <Text>{option}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          )}
+  
+        {isDropdownVisible && !isBabySeat && !isAdditionalDriver && (
+          <View style={styles.dropdown}>
+            {dropdownOptions.map(option => (
+              <TouchableOpacity
+                key={option}
+                style={styles.dropdownItem}
+                onPress={() => handleDropdownSelect(item.id, option)}>
+                <Text>{option}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
       </View>
     );
   };
+  
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
@@ -432,9 +471,11 @@ const BookingCar = () => {
         </View>
         {/* Price Summary */}
         <View style={styles.priceSummary}>
-        
           <View style={{flexDirection: 'row'}}>
-            <Image source={AppImage.Carlistingcar} style={{width:88,height:57,marginRight:20}} />
+            <Image
+              source={AppImage.Carlistingcar}
+              style={{width: 88, height: 57, marginRight: 20}}
+            />
 
             <View>
               <Text
@@ -451,7 +492,7 @@ const BookingCar = () => {
                   fontSize: 12,
                   fontFamily: AppFonts.RubikMedium,
                 }}>
-                Mitsubishi Attrage, 
+                Mitsubishi Attrage,
               </Text>
               <Text
                 style={{
@@ -464,110 +505,133 @@ const BookingCar = () => {
             </View>
           </View>
           <View style={styles.priceDetails}>
-          
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Car rate
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>Car rate</Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
             </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Inter emirates charges
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>Inter emirates charges</Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
             </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Super Collision Damage Waiver
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>
+                Super Collision Damage Waiver
+              </Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
             </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Collision Damage Waiver (CDW)
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
-            </View>
-
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Collision Damage Waiver (CDW)
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
-            </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            Navigation System
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
-            </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            VMD Charges
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
-            </View>
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={styles.priceDetailItem}>
-            VAT
-            </Text>
-            <Text style={styles.priceDetailItem}>
-               AED 15
-            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>
+                Collision Damage Waiver (CDW)
+              </Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
             </View>
 
-            <View style={{flexDirection:"row",alignItems:"center",justifyContent:"space-between"}}>
-            <Text style={[styles.priceDetailItem,{fontFamily:AppFonts.RubikSemiBold}]}>
-            Total
-            </Text>
-            <Text style={[styles.priceDetailItem,{fontFamily:AppFonts.RubikSemiBold}]}>
-            AED 165.45
-            </Text>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>
+                Collision Damage Waiver (CDW)
+              </Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>Navigation System</Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>VMD Charges</Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text style={styles.priceDetailItem}>VAT</Text>
+              <Text style={styles.priceDetailItem}>AED 15</Text>
+            </View>
+
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+              }}>
+              <Text
+                style={[
+                  styles.priceDetailItem,
+                  {fontFamily: AppFonts.RubikSemiBold},
+                ]}>
+                Total
+              </Text>
+              <Text
+                style={[
+                  styles.priceDetailItem,
+                  {fontFamily: AppFonts.RubikSemiBold},
+                ]}>
+                AED 165.45
+              </Text>
             </View>
           </View>
         </View>
         <TouchableOpacity
-        style={styles.enquireButton}
-         onPress={() => navigation.navigate('Address')}
-        >
-        <Text style={styles.enquireText}>Review and book</Text>
-        <Image
-          source={AppImage.threerightarrow}
-          style={{
-            width: 24,
-            height: 12,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-        <Image
-          source={AppImage.rightarrowwhiteback}
-          style={{
-            width: 30,
-            height: 20,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-      </TouchableOpacity>
-        <TouchableOpacity style={styles.more}  onPress={openModal}>
-        <Text style={styles.enquireText}>View Plan Summary </Text>
-      
-      </TouchableOpacity>
-     
+          style={styles.enquireButton}
+          onPress={() => navigation.navigate('Address')}>
+          <Text style={styles.enquireText}>Review and book</Text>
+          <Image
+            source={AppImage.threerightarrow}
+            style={{
+              width: 24,
+              height: 12,
+              resizeMode: 'contain',
+              marginLeft: 20,
+            }}></Image>
+          <Image
+            source={AppImage.rightarrowwhiteback}
+            style={{
+              width: 30,
+              height: 20,
+              resizeMode: 'contain',
+              marginLeft: 20,
+            }}></Image>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.more} onPress={openModal}>
+          <Text style={styles.enquireText}>View Plan Summary </Text>
+        </TouchableOpacity>
       </ScrollView>
       <Modal
         animationType="slide"
@@ -575,13 +639,12 @@ const BookingCar = () => {
         visible={isModalVisible}
         onRequestClose={closeModal}>
         <TouchableOpacity
-          style={[styles.modalContainertwo,]}
+          style={[styles.modalContainertwo]}
           onPress={closeModal}>
           <View
             style={{
               backgroundColor: '#fff',
-             
-              
+
               marginHorizontal: 5,
 
               shadowColor: '#000',
@@ -589,8 +652,7 @@ const BookingCar = () => {
               shadowOffset: {width: 0, height: 2},
               shadowRadius: 8,
               elevation: 5,
-              borderRadius:10
-             
+              borderRadius: 10,
             }}>
             <View
               style={{
@@ -740,23 +802,20 @@ const BookingCar = () => {
                 height: 40,
 
                 width: '100%',
-              
 
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderBottomLeftRadius:10,
-                borderBottomRightRadius:10
-              
+                borderBottomLeftRadius: 10,
+                borderBottomRightRadius: 10,
               }}>
               <Text style={[styles.moreText, {fontSize: 14}]}>
-              
-                View  Summary
+                View Summary
               </Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
       </Modal>
- 
+
       <BottomTab isSelectedTitle={'Home'} />
     </View>
   );
@@ -845,7 +904,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: '70%',
-   alignSelf:"center"
+    alignSelf: 'center',
   },
   enquireText: {
     color: '#fff',
@@ -862,8 +921,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: '80%',
     flexDirection: 'row',
-    alignSelf:"center",
-    marginBottom:120
+    alignSelf: 'center',
+    marginBottom: 120,
   },
   feature: {
     backgroundColor: '#349FD8',
@@ -1066,7 +1125,9 @@ const styles = StyleSheet.create({
     padding: 15,
     borderRadius: 8,
     elevation: 3,
-    margin:20,marginTop:0,marginBottom:40
+    margin: 20,
+    marginTop: 0,
+    marginBottom: 40,
   },
   priceSummaryTitle: {
     fontSize: 16,
@@ -1083,11 +1144,11 @@ const styles = StyleSheet.create({
     fontSize: 12,
     marginBottom: 5,
     color: '#000000',
-    fontFamily:AppFonts.RubikMedium
+    fontFamily: AppFonts.RubikMedium,
   },
   totalAmount: {
     fontSize: 12,
-    fontFamily:AppFonts.RubikBold,
+    fontFamily: AppFonts.RubikBold,
     marginTop: 10,
     color: '#000',
   },
@@ -1152,6 +1213,12 @@ const styles = StyleSheet.create({
     padding: 10,
     backgroundColor: '#f9f9f9',
   },
+  counterButtonText:{
+    color:"white",
+    fontFamily:AppFonts.RubikMedium,
+    fontSize:10
+  }
+
 });
 
 export default BookingCar;
