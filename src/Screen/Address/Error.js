@@ -360,7 +360,7 @@ const Error = () => {
           />
         </View>
         <TouchableOpacity
-              
+              onPress={()=>navigation.goBack()}
               activeOpacity={1}
               style={{
                 backgroundColor: "#1F366C",
