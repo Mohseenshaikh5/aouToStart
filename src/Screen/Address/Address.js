@@ -24,7 +24,13 @@ const Address = ({navigation}) => {
   const [selectedOptionstwo, setSelectedOptionstwo] = useState({1: 'no'});
   const [selectedOption, setSelectedOption] = useState('Abu Dhabi');
   const [dropdownVisible, setDropdownVisible] = useState(false);
+  // State to track if the checkbox is checked
+  const [isChecked, setIsChecked] = useState(false);
 
+  // Toggle checkbox state
+  const toggleCheckbox = () => {
+    setIsChecked(!isChecked);
+  };
   const options = ['Abu Dhabi', 'Dubai', 'Sharjah', 'Ajman'];
 
   const toggleDropdown = () => {
@@ -218,11 +224,24 @@ const Address = ({navigation}) => {
                         borderWidth: 1,
                         marginTop: 6,
                       }}>
-                      <Image
-                        style={{width: 16, height: 16}}
-                        source={AppImage.checkTick}
-                        resizeMode="contain"
-                      />
+                      <TouchableOpacity
+                        onPress={toggleCheckbox}
+                        style={{
+                          borderWidth: 1,
+                          height: 16,
+                          width: 16,
+                          borderColor: '#E7E7E9',
+                        }}>
+                          {
+                          isChecked
+                          ?
+                        <Image
+                          style={{width: 16, height: 16}}
+                          source={AppImage.checkTick}
+                          resizeMode="contain"
+                        />
+                        :null}
+                      </TouchableOpacity>
                     </View>
                     <Text
                       style={{
@@ -456,23 +475,25 @@ const Address = ({navigation}) => {
             </View>
           </View>
           <View style={styles.priceDetails}>
-          <View
+            <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderColor:"#E7E7E9",
-                borderBottomWidth:1
+                borderColor: '#E7E7E9',
+                borderBottomWidth: 1,
               }}>
-              <Text style={styles.priceDetailItem}>Payment Method: Pay Now</Text>
+              <Text style={styles.priceDetailItem}>
+                Payment Method: Pay Now
+              </Text>
             </View>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                borderColor:"#E7E7E9",
-                borderBottomWidth:1
+                borderColor: '#E7E7E9',
+                borderBottomWidth: 1,
               }}>
               <Text style={styles.priceDetailItem}>Included in the rates</Text>
             </View>
@@ -696,7 +717,6 @@ const Address = ({navigation}) => {
               fontFamily: AppFonts.MontserratSemiBold,
             },
           ]}>
-         
           View Plan Summary
         </Text>
       </TouchableOpacity>
@@ -875,7 +895,15 @@ const Address = ({navigation}) => {
                 borderBottomLeftRadius: 10,
                 borderBottomRightRadius: 10,
               }}>
-              <Text style={[styles.moreText, {fontSize: 12,color:"white",fontFamily:AppFonts.MontserratSemiBold}]}>
+              <Text
+                style={[
+                  styles.moreText,
+                  {
+                    fontSize: 12,
+                    color: 'white',
+                    fontFamily: AppFonts.MontserratSemiBold,
+                  },
+                ]}>
                 View Summary
               </Text>
             </TouchableOpacity>
@@ -1124,14 +1152,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: AppFonts.RubikMedium,
   },
-  modalContainertwo:{
-  
-    flex:1,
-    justifyContent:"flex-end",
-  
+  modalContainertwo: {
+    flex: 1,
+    justifyContent: 'flex-end',
+
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    padding:20
-  }
+    padding: 20,
+  },
 });
 
 export default Address;

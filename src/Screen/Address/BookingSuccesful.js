@@ -352,7 +352,7 @@ const BookingCar = () => {
             style={{width: 52, height: 52, resizeMode: 'contain'}}
           />
 
-          <Text style={styles.headerTitle}>WOW! Great Choice of Car</Text>
+          <Text style={styles.headerTitle}>Booking Successful</Text>
 
           <Image
             source={AppImage.Sucessful}
@@ -1066,7 +1066,7 @@ const styles = StyleSheet.create({
     elevation: 3,
     margin: 20,
     marginTop: 0,
-    marginBottom: 40,
+    marginBottom: 100,
   },
   priceSummaryTitle: {
     fontSize: 16,
