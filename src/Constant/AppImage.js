@@ -135,7 +135,7 @@ soon:require('../assest/Images/soon.png'),
   checkTick:require('../assest/Images/CheckTick.png'),
   Plus:require('../assest/Images/Pluss.png'),
 
-  close:require('../assest/Images/closs.png'),
+  closee:require('../assest/Images/closs.png'),
  bgbus:require('../assest/Images/bgbus.png'),
  bus:require('../assest/Images/bus.png'),
  surveillance:require('../assest/Images/surveillance.png'),

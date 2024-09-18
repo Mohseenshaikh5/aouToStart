@@ -16,7 +16,8 @@ import AppFonts from '../../Constant/AppFonts';
 import {useNavigation} from '@react-navigation/native';
 import BottomTab from '../../Components/BottomTab';
 
-const BookingCar = () => {
+const BookingCar = ({route}) => {
+  const { paymentMethod } = route.params;
   const navigation = useNavigation();
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
@@ -505,6 +506,27 @@ const BookingCar = () => {
             </View>
           </View>
           <View style={styles.priceDetails}>
+
+          <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderColor:"#E7E7E9",
+                borderBottomWidth:1
+              }}>
+              <Text style={styles.priceDetailItem}>Payment Method:  {paymentMethod}</Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderColor:"#E7E7E9",
+                borderBottomWidth:1
+              }}>
+              <Text style={styles.priceDetailItem}>Included in the rates</Text>
+            </View>
             <View
               style={{
                 flexDirection: 'row',
@@ -629,9 +651,8 @@ const BookingCar = () => {
               marginLeft: 20,
             }}></Image>
         </TouchableOpacity>
-        <TouchableOpacity style={styles.more} onPress={openModal}>
-          <Text style={styles.enquireText}>View Plan Summary </Text>
-        </TouchableOpacity>
+        <View style={{marginBottom:130}}></View>
+        
       </ScrollView>
       <Modal
         animationType="slide"
@@ -669,7 +690,7 @@ const BookingCar = () => {
                 <Text style={styles.carName}>Your Plan</Text>
 
                 <Image
-                  source={AppImage.close}
+                  source={AppImage.closee}
                   style={{width: 21, height: 20, resizeMode: 'contain'}}
                 />
               </View>
@@ -815,6 +836,24 @@ const BookingCar = () => {
           </View>
         </TouchableOpacity>
       </Modal>
+      <TouchableOpacity
+        onPress={openModal}
+        activeOpacity={1}
+        style={{
+          backgroundColor: AppColors.lightblue,
+          height: 30,
+          position: 'absolute',
+          bottom: 90,
+          width: '70%',
+          borderBottomWidth: 1,
+          borderBottomColor: '#E7E7E9',
+          borderRadius: 20,
+          alignItems: 'center',
+          justifyContent: 'center',
+          alignSelf: 'center',
+        }}>
+        <Text style={[styles.moreText, {fontSize: 14}]}> View Plan Summary </Text>
+      </TouchableOpacity>
 
       <BottomTab isSelectedTitle={'Home'} />
     </View>

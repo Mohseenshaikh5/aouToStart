@@ -14,13 +14,26 @@ import CountryPicker from 'react-native-country-picker-modal';
 import AppFonts from '../../Constant/AppFonts';
 import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
+import DatePicker from 'react-native-date-picker';
+
 const QuotationRequest = ({navigation}) => {
   const [countryCode, setCountryCode] = useState('IN');
   const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
   const [phoneNum, setPhoneNum] = useState(null);
   const [countryphonenumIsVisible, setCountryPhoneNumIsVisible] =
     useState(false);
+  const [date, setDate] = useState(new Date());
+  const [open, setOpen] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(false);
 
+  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
+  const formatDate = date => {
+    const options = {day: '2-digit', month: 'long', year: 'numeric'};
+    return date
+      .toLocaleDateString('en-GB', options)
+      .replace(',', '')
+      .replace(/ /g, '-');
+  };
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
@@ -41,7 +54,6 @@ const QuotationRequest = ({navigation}) => {
           margin: 20,
 
           borderRadius: 12,
-       
         }}>
         <View
           style={{
@@ -50,12 +62,19 @@ const QuotationRequest = ({navigation}) => {
             borderTopRightRadius: 20,
             borderTopLeftRadius: 20,
             alignItems: 'center',
-            justifyContent:"center"
+            justifyContent: 'center',
           }}>
-          <Text style={{color: 'white',fontFamily:AppFonts.MontserratSemiBold,fontSize:12}}>Payment Gateway</Text>
+          <Text
+            style={{
+              color: 'white',
+              fontFamily: AppFonts.MontserratSemiBold,
+              fontSize: 12,
+            }}>
+            Payment Gateway
+          </Text>
         </View>
         {/* First Name */}
-        <View style={[styles.inputGroup,{marginTop:10}]}>
+        <View style={[styles.inputGroup, {marginTop: 10}]}>
           <Text style={styles.label}>Card Holder’s Name</Text>
           <TextInput
             style={styles.input}
@@ -75,7 +94,7 @@ const QuotationRequest = ({navigation}) => {
         </View>
 
         {/* Phone No */}
-        <View style={styles.inputGroup}>
+        {/* <View style={styles.inputGroup}>
           <Text style={styles.label}>Expiration Date</Text>
 
           <View style={styles.phoneInputContainer}>
@@ -123,8 +142,49 @@ const QuotationRequest = ({navigation}) => {
               placeholderTextColor={AppColors.gray}
             />
           </View>
+        </View> */}
+         <View style={styles.inputGroup}>
+         <Text style={styles.label}>Expiration Date</Text>
+        <View
+          style={{
+            width: '100%',
+            backgroundColor: AppColors.white,
+            borderRadius: 20,
+            height: 35,
+            padding: 8,
+            paddingLeft: 15,
+            backgroundColor: AppColors.white,
+            borderRadius: 20,
+            borderWidth: 1,
+            borderColor: AppColors.blue,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingHorizontal:20
+          }}>
+          <TouchableOpacity
+            onPress={() => setOpen(true)}
+            style={styles.datePicker}>
+            <Text>{formatDate(date)}</Text>
+          </TouchableOpacity>
+          <DatePicker
+            modal
+            open={open}
+            date={date}
+            onConfirm={date => {
+              setOpen(false);
+              setDate(date);
+            }}
+            onCancel={() => {
+              setOpen(false);
+            }}
+          />
+          <Image
+            source={AppImage.upcarret}
+            style={{width: 8, height: 4, resizeMode: 'contain', marginLeft: 15}}
+          />
         </View>
-
+        </View>
         {/* Email ID */}
         <View style={styles.inputGroup}>
           <Text style={styles.label}>Card CVV</Text>
@@ -145,21 +205,22 @@ const QuotationRequest = ({navigation}) => {
           />
         </View>
 
-    
-
         {/* Submit Button */}
-     
       </View>
-      <TouchableOpacity style={styles.submitButton} onPress={()=>navigation.navigate("BookingSuccesful")}>
-          <View style={styles.submitButtonContent}>
-            <Text style={styles.submitButtonText}>Proceed Payment</Text>
-          </View>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.submitButtontwo} onPress={()=>navigation.navigate("Error")}>
-          <View style={styles.submitButtonContenttwo}>
-            <Text style={styles.submitButtonText}>Cancel Payment</Text>
-          </View>
-        </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.submitButton}
+        onPress={() => navigation.navigate('BookingSuccesful')}>
+        <View style={styles.submitButtonContent}>
+          <Text style={styles.submitButtonText}>Proceed Payment</Text>
+        </View>
+      </TouchableOpacity>
+      <TouchableOpacity
+        style={styles.submitButtontwo}
+        onPress={() => navigation.navigate('Error')}>
+        <View style={styles.submitButtonContenttwo}>
+          <Text style={styles.submitButtonText}>Cancel Payment</Text>
+        </View>
+      </TouchableOpacity>
       <BottomTab isSelectedTitle={'Our Fleet'} />
     </View>
   );
@@ -197,8 +258,7 @@ const styles = StyleSheet.create({
   inputGroup: {
     marginBottom: 5,
     width: '100%',
-    paddingHorizontal:20
-   
+    paddingHorizontal: 20,
   },
   label: {
     color: AppColors.blue,
@@ -207,16 +267,14 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   input: {
-   
     paddingHorizontal: 15,
     backgroundColor: AppColors.white,
     borderRadius: 20,
     fontFamily: AppFonts.RubikRegular,
     borderColor: '#1B3D6B',
     borderWidth: 1,
-    paddingVertical:2,
-    fontSize:12
-
+    paddingVertical: 2,
+    fontSize: 12,
   },
   phoneInputContainer: {
     flexDirection: 'row',
@@ -235,27 +293,27 @@ const styles = StyleSheet.create({
   submitButton: {
     width: '60%',
     height: 30,
-    alignSelf:"center"
+    alignSelf: 'center',
   },
   submitButtontwo: {
     width: '60%',
     height: 30,
-    alignSelf:"center"
+    alignSelf: 'center',
   },
   submitButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor:"#59C381",
+    backgroundColor: '#59C381',
   },
   submitButtonContenttwo: {
     justifyContent: 'center',
     alignItems: 'center',
     height: 30,
     borderRadius: 20,
-    backgroundColor:"#FF0101",
-    marginTop:10
+    backgroundColor: '#FF0101',
+    marginTop: 10,
   },
   submitButtonText: {
     color: AppColors.white,

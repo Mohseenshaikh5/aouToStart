@@ -456,6 +456,26 @@ const Address = ({navigation}) => {
             </View>
           </View>
           <View style={styles.priceDetails}>
+          <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderColor:"#E7E7E9",
+                borderBottomWidth:1
+              }}>
+              <Text style={styles.priceDetailItem}>Payment Method: Pay Now</Text>
+            </View>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                borderColor:"#E7E7E9",
+                borderBottomWidth:1
+              }}>
+              <Text style={styles.priceDetailItem}>Included in the rates</Text>
+            </View>
             <View
               style={{
                 flexDirection: 'row',
@@ -716,7 +736,7 @@ const Address = ({navigation}) => {
                 <Text style={styles.carName}>Your Plan</Text>
 
                 <Image
-                  source={AppImage.close}
+                  source={AppImage.closee}
                   style={{width: 21, height: 20, resizeMode: 'contain'}}
                 />
               </View>
@@ -855,7 +875,7 @@ const Address = ({navigation}) => {
                 borderBottomLeftRadius: 10,
                 borderBottomRightRadius: 10,
               }}>
-              <Text style={[styles.moreText, {fontSize: 14}]}>
+              <Text style={[styles.moreText, {fontSize: 12,color:"white",fontFamily:AppFonts.MontserratSemiBold}]}>
                 View Summary
               </Text>
             </TouchableOpacity>
@@ -1104,6 +1124,14 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: AppFonts.RubikMedium,
   },
+  modalContainertwo:{
+  
+    flex:1,
+    justifyContent:"flex-end",
+  
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    padding:20
+  }
 });
 
 export default Address;

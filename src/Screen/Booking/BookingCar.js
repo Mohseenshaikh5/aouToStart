@@ -123,47 +123,49 @@ const BookingCar = () => {
       {/* <Text style={styles.carPrice}>{car.price}</Text> */}
 
       <TouchableOpacity
-        style={styles.enquireButton}
-        onPress={() => navigation.navigate('BookingAfter')}>
-        <Text style={styles.enquireText}>PAY NOW AED 75</Text>
-        <Image
-          source={AppImage.threerightarrow}
-          style={{
-            width: 24,
-            height: 12,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-        <Image
-          source={AppImage.rightarrowwhiteback}
-          style={{
-            width: 30,
-            height: 20,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-      </TouchableOpacity>
-      <TouchableOpacity
-        style={styles.enquireButton}
-        onPress={() => navigation.navigate('BookingAfter')}>
-        <Text style={styles.enquireText}>PAY LATER AED 79</Text>
-        <Image
-          source={AppImage.threerightarrow}
-          style={{
-            width: 24,
-            height: 12,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-        <Image
-          source={AppImage.rightarrowwhiteback}
-          style={{
-            width: 30,
-            height: 20,
-            resizeMode: 'contain',
-            marginLeft: 20,
-          }}></Image>
-      </TouchableOpacity>
+  style={styles.enquireButton}
+  onPress={() => navigation.navigate('BookingAfter', { paymentMethod: 'Pay Now' })}>
+  <Text style={styles.enquireText}>PAY NOW AED 75</Text>
+  <Image
+    source={AppImage.threerightarrow}
+    style={{
+      width: 24,
+      height: 12,
+      resizeMode: 'contain',
+      marginLeft: 20,
+    }} />
+  <Image
+    source={AppImage.rightarrowwhiteback}
+    style={{
+      width: 30,
+      height: 20,
+      resizeMode: 'contain',
+      marginLeft: 20,
+    }} />
+</TouchableOpacity>
+
+<TouchableOpacity
+  style={styles.enquireButton}
+  onPress={() => navigation.navigate('BookingAfter', { paymentMethod: 'Pay Later' })}>
+  <Text style={styles.enquireText}>PAY LATER AED 79</Text>
+  <Image
+    source={AppImage.threerightarrow}
+    style={{
+      width: 24,
+      height: 12,
+      resizeMode: 'contain',
+      marginLeft: 20,
+    }} />
+  <Image
+    source={AppImage.rightarrowwhiteback}
+    style={{
+      width: 30,
+      height: 20,
+      resizeMode: 'contain',
+      marginLeft: 20,
+    }} />
+</TouchableOpacity>
+
       <TouchableOpacity style={styles.more} onPress={openModaltwo}>
         <Text style={styles.enquireText}>More Details </Text>
         <Image
@@ -247,7 +249,8 @@ const BookingCar = () => {
         keyExtractor={item => item.id}
         style={styles.flatList}
         showsHorizontalScrollIndicator={false}
-
+        ListFooterComponent={()=><View style={{marginBottom:150}}></View>}
+showsVerticalScrollIndicator={false}
         // ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
         // ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       />
@@ -303,7 +306,7 @@ const BookingCar = () => {
               <Text style={styles.carName}>Car Features</Text>
 
               <Image
-                source={AppImage.close}
+                source={AppImage.closee}
                 style={{width: 21, height: 20, resizeMode: 'contain'}}
               />
             </View>
@@ -437,7 +440,7 @@ const BookingCar = () => {
                 <Text style={styles.carName}>Your Plan</Text>
 
                 <Image
-                  source={AppImage.close}
+                  source={AppImage.closee}
                   style={{width: 21, height: 20, resizeMode: 'contain'}}
                 />
               </View>
@@ -498,7 +501,7 @@ const BookingCar = () => {
                   color: '#212529',
                   fontSize: 14,
                 }}>
-                Pick Up Location Time
+                Pick Up Location 
               </Text>
               <Text
                 style={{
@@ -592,7 +595,7 @@ const BookingCar = () => {
         activeOpacity={1}
         style={{
           backgroundColor: AppColors.lightblue,
-          height: 40,
+          height: 30,
           position: 'absolute',
           bottom: 130,
           width: '70%',
@@ -645,7 +648,7 @@ const styles = StyleSheet.create({
   },
   flatList: {
     paddingHorizontal: 20,
-    marginBottom: 120,
+   
   },
   carCard: {
     backgroundColor: '#fff',
