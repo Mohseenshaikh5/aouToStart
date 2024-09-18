@@ -1,0 +1,202 @@
+import React, {useState} from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import AppColors from '../../Constant/AppColors';
+import BottomTab from '../../Components/BottomTab';
+import BackButton from '../../Components/BackButton';
+import DropdownComponent from '../MyAccount/Billing/Dropdownexample';
+import AppFonts from '../../Constant/AppFonts';
+
+const Billing = ({navigation}) => {
+  const [DropDownCity, setDropDownCity] = useState(null);
+  const [DropDownCityItems] = useState([
+    {label: 'Pune', value: 'Pune'},
+    {label: 'Beed', value: 'Beed'},
+    {label: 'Aurangabad', value: 'Aurangabad'},
+    {label: 'Mumbai', value: 'Mumbai'},
+    {label: 'Bhusawal', value: 'Bhusawal'},
+  ]);
+
+  const [DropDownCountry, setDropDownCountry] = useState(null);
+  const [DropDownCountryItems] = useState([
+    {label: 'India', value: 'India'},
+    {label: 'Pakistan', value: 'Pakistan'},
+    {label: 'Arab', value: 'Arab'},
+    {label: 'UK', value: 'UK'},
+    {label: 'Japan', value: 'Japan'},
+  ]);
+
+  const [DropDownState, setDropDownState] = useState(null);
+  const [DropDownStateItems] = useState([
+    {label: 'Maharashtra', value: 'Maharashtra'},
+    {label: 'UP', value: 'UP'},
+    {label: 'MP', value: 'MP'},
+    {label: 'Rajesthan', value: 'Rajesthan'},
+    {label: 'Kashmir', value: 'Kashmir'},
+  ]);
+  return (
+    <View style={styles.container}>
+   
+    
+        <View style={[styles.outerContainer, {}]}>
+          <View style={styles.innerContainer}>
+           
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>
+                House Number/Building Number*
+              </Text>
+              <TextInput
+                style={styles.input}
+                placeholder=" Enter House Number/Building Number"
+                placeholderTextColor={AppColors.gray}
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>Street Name/Area</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Street Name/Area"
+                placeholderTextColor={AppColors.gray}
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>Country*</Text>
+
+              {/* <DropDown
+                DropDownvalue={DropDownCountry}
+                setDropDownValue={setDropDownCountry}
+                DropDownitems={DropDownCountryItems}
+                placeholder={"Select Country..."}
+              /> */}
+              <DropdownComponent
+                data={DropDownCountryItems.map(item => item.label)}
+                placeholder="Choose Country"
+                onSelect={setDropDownCountry}
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>State*</Text>
+              {/* <DropDown
+                DropDownvalue={DropDownState}
+                setDropDownValue={setDropDownState}
+                DropDownitems={DropDownStateItems}
+                placeholder={"Select State..."}
+              /> */}
+              <DropdownComponent
+                data={DropDownStateItems.map(item => item.label)}
+                placeholder="Choose State"
+                onSelect={setDropDownState}
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>Town/City*</Text>
+
+              <DropdownComponent
+                data={DropDownCityItems.map(item => item.label)}
+                placeholder="Choose City"
+                onSelect={setDropDownCity}
+              />
+            </View>
+
+            <View style={styles.inputContainer}>
+              <Text style={styles.subheading}>Zip/Postal code</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Zip/Postal code"
+                placeholderTextColor={AppColors.gray}
+              />
+            </View>
+
+           
+          </View>
+        </View>
+    
+   
+    </View>
+  );
+};
+
+export default Billing;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+   
+  },
+  outerContainer: {
+    alignItems: 'center',
+  },
+  innerContainer: {
+    width: '100%',
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  headingtext: {
+    fontSize: 16,
+    fontFamily:AppFonts.RubikSemiBold,
+    color: AppColors.blue,
+  },
+  heading: {
+    marginTop: 20,
+  },
+  inputContainer: {
+    marginTop: 10,
+    width: '100%',
+    paddingHorizontal: 10,
+  },
+  input: {
+   
+    padding: 15,
+    backgroundColor: AppColors.white,
+    borderRadius: 20,
+    borderColor: AppColors.blue,
+    borderWidth: 1,
+    fontFamily:AppFonts.RubikMedium,
+    color:AppColors.Tab,
+    fontSize:12,
+    paddingVertical:4
+  },
+
+  loginButton: {
+    width: '50%',
+    alignSelf: 'center',
+    
+    marginBottom: 25,
+    marginTop: 5,
+  },
+  loginButtonContent: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 30,
+    borderRadius: 20,
+    backgroundColor: AppColors.lightblue,
+    marginTop:20
+    // width: 162,
+  },
+  loginButtonText: {
+    color: AppColors.Loginblack,
+    fontSize: 12,
+    fontFamily:AppFonts.RubikSemiBold,
+   color: AppColors.white,
+   
+
+  },
+  subheading: {
+    fontSize: 10,
+   fontFamily:AppFonts.RubikRegular,
+    marginBottom: 5,
+    color: AppColors.blue,
+  },
+});
+

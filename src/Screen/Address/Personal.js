@@ -3,618 +3,223 @@ import {
   Text,
   TextInput,
   View,
-  Image,
   TouchableOpacity,
   ScrollView,
+  Image,
 } from 'react-native';
 import React, {useState} from 'react';
+import CustomeHeaderBack from '../../Components/CustomeHeaderBack';
 import AppColors from '../../Constant/AppColors';
-import CountryPicker, {Flag} from 'react-native-country-picker-modal';
-import DatePicker from 'react-native-date-picker';
+import CountryPicker from 'react-native-country-picker-modal';
+import AppFonts from '../../Constant/AppFonts';
 import AppImage from '../../Constant/AppImage';
-import {Switch} from 'react-native-switch';
 import BottomTab from '../../Components/BottomTab';
-import BackButton from '../../Components/BackButton';
-
-const PersonalDetails = ({navigation}) => {
-  const [countryCode, setCountryCode] = useState('AE');
-  const [country, setCountry] = useState({
-    callingCode: ['971'],
-    cca2: 'AE',
-    currency: ['AED'],
-    flag: 'flag-ae',
-    name: 'United Arab Emirates',
-    region: 'Asia',
-    subregion: 'Western Asia',
-  });
-  const [countryIsVisible, setCountryIsVisible] = useState(false);
-  console.log(country);
-
-  const [alternateNumber, setAlternateNumber] = useState('AE');
-  const [number, setNumber] = useState({
-    callingCode: ['971'],
-    cca2: 'AE',
-    currency: ['AED'],
-    flag: 'flag-ae',
-    name: 'United Arab Emirates',
-    region: 'Asia',
-    subregion: 'Western Asia',
-  });
-  const [numberIsVisible, setNumberIsVisible] = useState(false);
-
-  const [alternateCountryCode, setAlternateCountryCode] = useState('AE');
-  const [alternateCountry, setAlternateCountry] = useState({
-    callingCode: ['971'],
-    cca2: 'AE',
-    currency: ['AED'],
-    flag: 'flag-ae',
-    name: 'United Arab Emirates',
-    region: 'Asia',
-    subregion: 'Western Asia',
-  });
-  const [alternateCountryIsVisible, setAlternateCountryIsVisible] =
+const QuotationRequest = ({navigation}) => {
+  const [countryCode, setCountryCode] = useState('IN');
+  const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
+  const [phoneNum, setPhoneNum] = useState(null);
+  const [countryphonenumIsVisible, setCountryPhoneNumIsVisible] =
     useState(false);
-
-  const [date, setDate] = useState(new Date());
-  const [open, setOpen] = useState(false);
-  const [isEnabled, setIsEnabled] = useState(false);
-
-  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-  const formatDate = date => {
-    const options = {day: '2-digit', month: 'long', year: 'numeric'};
-    return date
-      .toLocaleDateString('en-GB', options)
-      .replace(',', '')
-      .replace(/ /g, '-');
-  };
 
   return (
     <View style={styles.container}>
-      {/* <CustomeHeaderBack 
-        backgroundColor={AppColors.white}
-        title={''}
-        titleColor={AppColors.white}
-      /> */}
-      <BackButton navigation={navigation} />
+      <View style={styles.innerContainer}>
+      
+        {/* First Name */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>First Name*</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your First Name"
+            placeholderTextColor={AppColors.gray}
+          />
+        </View>
 
-      <ScrollView>
-        <View style={[styles.outerContainer, {paddingBottom: 100}]}>
-          {/* <View style={styles.outerContainer}> */}
-          <View style={styles.innerContainer}>
+        {/* Last Name */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Last Name*</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your Last Name"
+            placeholderTextColor={AppColors.gray}
+          />
+        </View>
+
+        {/* Phone No */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Phone No*</Text>
+
+          <View style={styles.phoneInputContainer}>
             <View
               style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
+                flexDirection: 'row',
+                alignItems: 'center',
+                height: 40,
+                paddingHorizontal: 15,
+                backgroundColor: AppColors.white,
+                borderRadius: 20,
+                borderColor: '#1B3D6B',
+                borderWidth: 1,
               }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  First Name*
-                </Text>
-              </View>
-              {/* <View style={{ width:'100%', backgroundColor: AppColors.white, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue}}> */}
-              <TextInput
-                style={[
-                  styles.input,
-                  {height: 35, borderColor: AppColors.blue, borderWidth: 1},
-                ]}
-                placeholder="Enter Your First Name"
-                placeholderTextColor={AppColors.gray}
+              <CountryPicker
+                {...{
+                  countryCode,
+                  withFlag: true,
+                  withCountryNameButton: false,
+                  withAlphaFilter: true,
+                  withCallingCode: true,
+                  withEmoji: true,
+                  onSelect: country => {
+                    setCountryPhoneNumIsVisible(false);
+                    setCountryPhoneNum(country.cca2);
+                    setPhoneNum(country.callingCode);
+                  },
+                }}
+                onClose={() => {
+                  setCountryPhoneNumIsVisible(false);
+                }}
+                visible={countryphonenumIsVisible}
               />
-              {/* </View> */}
-            </View>
-
-            <View
-              style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Last Name*
-                </Text>
-              </View>
-              {/* <View style={{ width:'100%', backgroundColor: AppColors.shineblue, borderRadius: 20,borderWidth:1,borderColor:AppColors.blue }}> */}
-              <TextInput
-                style={[
-                  styles.input,
-                  {height: 35, borderColor: AppColors.blue, borderWidth: 1},
-                ]}
-                placeholder="Enter Your Last Name"
-                placeholderTextColor={AppColors.gray}
-              />
-              {/* </View> */}
-            </View>
-            <View
-              style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Phone No*
-                </Text>
-              </View>
-              <View
-                style={{
-                  width: '100%',
-                  backgroundColor: AppColors.white,
-                  borderRadius: 20,
-                  flexDirection: 'row',
-                  borderWidth: 1,
-                  borderColor: AppColors.blue,
+              <Text
+                style={styles.countryCode}
+                onPress={() => {
+                  setCountryPhoneNumIsVisible(true);
                 }}>
-                <View
-                  style={{
-                    height: 32,
-                    width: 80,
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    backgroundColor: 'white',
-                    marginLeft: 20,
-                    borderRadius: 20,
-                  }}>
-                  <CountryPicker
-                    {...{
-                      countryCode: alternateCountryCode,
-                      withFlag: true,
-                      withCountryNameButton: false,
-                      withAlphaFilter: true,
-                      withCallingCode: true,
-                      withEmoji: true,
-                      // onSelect:(country)=>{
-                      //   setCountryIsVisible(false)
-                      //   setCountryCode(country.cca2)
-                      //   setCountry(country)
-
-                      // }
-                      onSelect: data => {
-                        setAlternateCountryIsVisible(false);
-                        setAlternateCountryCode(data.cca2);
-                        setAlternateCountry(data);
-                      },
-                      // onSelect,
-                    }}
-                    onClose={() => {
-                      setAlternateCountryIsVisible(false);
-                    }}
-                    visible={alternateCountryIsVisible}
-                  />
-                  <View
-                    style={{
-                      height: 15,
-                      backgroundColor: AppColors.Line,
-                      borderWidth: 0.5,
-                      marginRight: 10,
-                    }}></View>
-                  <View style={{marginRight: 10}}>
-                    <Text
-                      onPress={() => {
-                        setAlternateCountryIsVisible(true);
-                      }}>
-                      +{alternateCountry?.callingCode ?? '917'}
-                    </Text>
-                  </View>
-                </View>
-                <TextInput
-                  style={styles.input}
-                  // style={[styles.input,{height:32,borderColor:AppColors.blue,borderWidth:1}]}
-
-                  placeholder="Enter Your Phone No."
-                  placeholderTextColor={AppColors.gray}
-                  keyboardType="phone-pad"
-                />
-              </View>
+                +{phoneNum ?? '91'}
+              </Text>
             </View>
-
-            <View
-              style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Alternate Mobile Number
-                </Text>
-              </View>
-              <View
-                style={{
-                  width: '100%',
-                  backgroundColor: AppColors.white,
-                  borderRadius: 20,
-                  flexDirection: 'row',
-                  borderWidth: 1,
-                  borderColor: AppColors.blue,
-                }}>
-                <View
-                  style={{
-                    height: 35,
-                    width: 80,
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    backgroundColor: AppColors.white,
-                    marginLeft: 20,
-                    borderRadius: 20,
-                  }}>
-                  <CountryPicker
-                    {...{
-                      countryCode: alternateNumber,
-                      withFlag: true,
-                      withCountryNameButton: false,
-                      withAlphaFilter: true,
-                      withCallingCode: true,
-                      withEmoji: true,
-                      onSelect: number => {
-                        setNumberIsVisible(false);
-                        setAlternateNumber(number.cca2);
-                        setNumber(number);
-                      },
-                      // onSelect,
-                    }}
-                    onClose={() => {
-                      setNumberIsVisible(false);
-                    }}
-                    visible={numberIsVisible}
-                  />
-                  <View
-                    style={{
-                      height: 15,
-                      backgroundColor: AppColors.Line,
-                      borderWidth: 0.5,
-                      marginRight: 10,
-                    }}></View>
-                  <View style={{marginRight: 10}}>
-                    <Text
-                      onPress={() => {
-                        setAlternateCountryIsVisible(true);
-                      }}>
-                      +{number?.callingCode ?? '917'}
-                    </Text>
-                  </View>
-                </View>
-                <TextInput
-                  style={styles.input}
-                  placeholder="Alternate Phone no."
-                  placeholderTextColor={AppColors.gray}
-                  keyboardType="phone-pad"
-                />
-              </View>
-            </View>
-
-            <View
-              style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Date of Birth
-                </Text>
-              </View>
-              <View
-                style={{
-                  width: '100%',
-                  backgroundColor: AppColors.white,
-                  borderRadius: 20,
-                  height: 35,
-                  padding: 8,
-                  paddingLeft: 15,
-                  backgroundColor: AppColors.white,
-                  borderRadius: 20,
-                  borderWidth: 1,
-                  borderColor: AppColors.blue,
-                }}>
-                <TouchableOpacity
-                  onPress={() => setOpen(true)}
-                  style={styles.datePicker}>
-                  {/* <Text>{date.toDateString()}</Text> */}
-                  <Text>{formatDate(date)}</Text>
-                </TouchableOpacity>
-                <DatePicker
-                  //  is24hourSource='locale'
-                  //  locale='us'
-                  modal
-                  open={open}
-                  date={date}
-                  mode="date"
-                  onConfirm={date => {
-                    setOpen(false);
-                    setDate(date);
-                  }}
-                  onCancel={() => {
-                    setOpen(false);
-                  }}
-                />
-              </View>
-            </View>
-            <View
-              style={{
-                marginTop: 5,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Email ID
-                </Text>
-              </View>
-
-              <TextInput
-                style={[
-                  styles.input,
-                  {height: 35, borderColor: AppColors.blue, borderWidth: 1},
-                ]}
-                placeholder="Enter Your Email ID"
-                placeholderTextColor={AppColors.gray}
-              />
-              {/* </View> */}
-
-              <View
-                style={{
-                  flexDirection: 'row',
-                  top: 15,
-                  justifyContent: 'space-between',
-                }}>
-                <View style={{marginLeft: 5}}>
-                  <Text style={styles.text}>Select Gender</Text>
-                </View>
-
-                <View style={styles.row}>
-                  <Image
-                    source={
-                      isEnabled ? AppImage.maleinactive : AppImage.maleactive
-                    }
-                    style={styles.image}
-                  />
-
-                  <Switch
-                    value={isEnabled}
-                    onValueChange={toggleSwitch}
-                    disabled={false}
-                    activeText={''}
-                    inActiveText={''}
-                    circleSize={20}
-                    switchWidthMultiplier={2}
-                    circleBorderWidth={3}
-                    backgroundActive={AppColors.pink}
-                    backgroundInactive={AppColors.lightblue}
-                    circleBorderActiveColor={AppColors.pink}
-                    circleBorderInactiveColor={AppColors.lightblue}
-                    circleActiveColor={AppColors.white}
-                    circleInActiveColor={AppColors.white}
-                  />
-
-                  <Image
-                    source={
-                      isEnabled
-                        ? AppImage.femaleactive
-                        : AppImage.femaleinactive
-                    }
-                    style={styles.Image}
-                  />
-                </View>
-              </View>
-            </View>
-
-            <View
-              style={{
-                marginTop: 17,
-                marginLeft: 10,
-                justifyContent: 'center',
-                marginEnd: 10,
-                width: '100%',
-                paddingHorizontal: 10,
-              }}>
-              <View style={{margin: 5}}>
-                <Text
-                  style={{
-                    color: AppColors.shineblue,
-                    fontWeight: '500',
-                    fontSize: 10,
-                  }}>
-                  Nationality*
-                </Text>
-              </View>
-              <View
-                style={{
-                  width: '100%',
-                  backgroundColor: AppColors.lightblue,
-                  borderRadius: 20,
-                  flexDirection: 'row',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                }}>
-                <View
-                  style={{
-                    height: 35,
-                    flexDirection: 'row',
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                  }}>
-                  <CountryPicker
-                    {...{
-                      countryCode,
-                      withFlag: true,
-                      withCountryNameButton: false,
-                      withAlphaFilter: true,
-                      withCallingCode: false,
-                      withEmoji: true,
-                      onSelect: country => {
-                        console.log('object', country);
-                        setCountryIsVisible(false);
-                        setCountryCode(country.cca2);
-                        setCountry(country);
-                      },
-                    }}
-                    onClose={() => {
-                      setCountryIsVisible(false);
-                    }}
-                    visible={countryIsVisible}
-                  />
-
-                  <Text
-                    style={{
-                      color: AppColors.FullWhite,
-                      fontSize: 12,
-                      fontWeight: 600,
-                    }}
-                    onPress={() => {
-                      setCountryIsVisible(true);
-                    }}>
-                    {' '}
-                    {country?.cca2} - {country?.name}
-                  </Text>
-                </View>
-              </View>
-            </View>
-            <TouchableOpacity
-              style={styles.loginButton}
-              onPress={() => navigation.navigate('EditPersonalDetails')}>
-              <View style={styles.loginButtonContent}>
-                <Text style={styles.loginButtonText}>Edit Profile</Text>
-              </View>
-            </TouchableOpacity>
+            <TextInput
+              style={[styles.input, styles.phoneInput]}
+              placeholder="Enter your Phone No"
+              placeholderTextColor={AppColors.gray}
+            />
           </View>
         </View>
-      </ScrollView>
+
+        {/* Email ID */}
+        <View style={styles.inputGroup}>
+          <Text style={styles.label}>Email ID</Text>
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your EmailID"
+            placeholderTextColor={AppColors.gray}
+          />
+        </View>
+
+      
+
+
+     
+      </View>
     </View>
   );
 };
-export default PersonalDetails;
+
+export default QuotationRequest;
+
 const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
   outerContainer: {
-    backgroundColor: AppColors.offwhite,
+    justifyContent: 'center',
     alignItems: 'center',
+    paddingBottom: 80,
+
+    marginBottom: 80,
   },
   innerContainer: {
-    width: '91%',
-
-    borderRadius: 13,
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  input: {
-    height: 35,
-    paddingHorizontal: 15,
-    paddingVertical: 8,
-    backgroundColor: AppColors.white,
+    width: '100%',
+    // backgroundColor: "#1F366C",
     borderRadius: 20,
-  },
-  headingtext: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: AppColors.shineblue,
+    alignItems: 'center',
+   
   },
   heading: {
-    marginTop: 20,
+    marginBottom: 20,
   },
-
-  row: {
+  headingText: {
+    fontSize: 16,
+    fontFamily: AppFonts.RubikSemiBold,
+    color: '#1F366C',
+  },
+  inputGroup: {
+    marginBottom: 5,
+    width: '100%',
+  },
+  label: {
+    color: AppColors.blue,
+    fontFamily: AppFonts.RubikMedium,
+    fontSize: 10,
+    marginBottom: 5,
+  },
+  input: {
+    height: 40,
+    paddingHorizontal: 15,
+    backgroundColor: AppColors.white,
+    borderRadius: 20,
+    fontFamily: AppFonts.RubikRegular,
+    borderColor: '#1B3D6B',
+    borderWidth: 1,
+  },
+  phoneInputContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
+
+    borderRadius: 20,
   },
-  switchContainer: {
-    width: 50,
-    height: 24,
-    borderRadius: 100,
-    justifyContent: 'center',
-    paddingHorizontal: 3,
+  phoneInput: {
+    flex: 1,
+    marginLeft: 10,
   },
-  circle: {
-    width: 18,
-    height: 18,
-    borderRadius: 10,
+  countryCode: {
+    fontSize: 14,
+    fontFamily: AppFonts.RubikRegular,
   },
-  image: {
-    width: 17,
-    height: 20,
-    marginHorizontal: 10,
-    resizeMode: 'contain',
-    // marginLeft:5
+  submitButton: {
+    width: '60%',
+    height: 30,
   },
-  Image: {
-    width: 17,
-    height: 20,
-    marginHorizontal: 10,
-    resizeMode: 'contain',
-  },
-  text: {
-    fontWeight: '500',
-    fontSize: 12,
-    color: AppColors.shineblue,
-  },
-  loginButton: {
-    width: '50%',
-    alignSelf: 'center',
-    marginVertical: 10,
-  },
-  loginButtonContent: {
+  submitButtonContent: {
     justifyContent: 'center',
     alignItems: 'center',
-    height: 30,
+    height: 35,
     borderRadius: 20,
-    backgroundColor: AppColors.blue,
-    width: 162,
+    backgroundColor: AppColors.lightblue,
   },
-  loginButtonText: {
+  submitButtonText: {
     color: AppColors.white,
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 14,
+    fontFamily: AppFonts.RubikSemiBold,
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'space-between', // Evenly distribute space between elements
+    height: 56, // Height of the header
+  },
+  icon: {
+    width: 17,
+    height: 15,
+    resizeMode: 'contain',
+  },
+  iconm: {
+    width: 24,
+    height: 24,
+    resizeMode: 'contain',
+  },
+
+  headerText: {
+    fontSize: 14,
+    fontFamily: AppFonts.RubikRegular,
+    textAlign: 'center',
+    marginVertical: 5,
+    color: AppColors.white,
+  },
+  iconn: {
+    width: 200,
+    height: 50,
+    resizeMode: 'contain',
   },
 });
