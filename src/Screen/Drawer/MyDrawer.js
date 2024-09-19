@@ -26,7 +26,7 @@ const MyDrawer = ({ navigation }) => {
         <Drawer.Screen name="Home" component={Bot} options={{headerShown:false}}/>
         <Drawer.Screen name="BookCar" component={BookCar}/>
         <Drawer.Screen name="Account" component={Account} options={{headerShown:false}}/>
-        <Drawer.Screen name="Booking" component={Booking}/>
+        <Drawer.Screen name="Booking" component={Booking}  options={{headerShown:false}}/>
         <Drawer.Screen name="Earn" component={Earn}/>
         <Drawer.Screen name="FAQ" component={FAQ}/>
         <Drawer.Screen name="Support" component={Support}/>

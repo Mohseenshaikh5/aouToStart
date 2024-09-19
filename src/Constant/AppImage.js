@@ -1,3 +1,4 @@
+import { Certificate } from 'crypto';
 import { close } from 'fs';
 
 export default AppImages = {
@@ -171,6 +172,13 @@ Error:require('../assest/Images/error.png'),
 CruiseCntrl:require('../assest/Images/Cruisecntrl.png'),
 maplocationn:require('../assest/Images/maplocationn.png'),
 
+certificate1:require('../assest/Images/certificate1.png'),
+certificate2:require('../assest/Images/certificate2.png'),
+certificate3:require('../assest/Images/certificate3.png'),
+certificate3:require('../assest/Images/certificate4.png'),
+Award1:require('../assest/Images/Award1.png'),
+Award2:require('../assest/Images/Award2.png'),
+Award3:require('../assest/Images/Award3.png'),
 
 
 };

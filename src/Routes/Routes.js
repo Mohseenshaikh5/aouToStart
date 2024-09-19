@@ -96,6 +96,9 @@ import Address from '../Screen/Address/Address';
 import PaymentGateway from '../Screen/Address/PaymentGateway';
 import BookingSuccesful from '../Screen/Address/BookingSuccesful';
 import Error from '../Screen/Address/Error';
+import PrivacyPolicy from '../Screen/CompanyandLegal/PrivacyPolicy';
+import TermsandConditions from '../Screen/CompanyandLegal/TermsandConditions';
+import Award from '../Screen/CompanyandLegal/Award';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -582,6 +585,22 @@ const Routes = () => {
           component={Error}
           options={{headerShown: false}}
         />
+
+      <Stack.Screen
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="TermsandConditions"
+        component={TermsandConditions}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="Award"
+        component={Award}
+        options={{headerShown:false}}
+      />
       </Stack.Navigator>
     </NavigationContainer>
   );
