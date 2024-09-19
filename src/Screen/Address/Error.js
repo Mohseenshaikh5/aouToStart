@@ -563,7 +563,7 @@ const Error = () => {
         </TouchableOpacity>
       </Modal>
 
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab  />
     </View>
   );
 };

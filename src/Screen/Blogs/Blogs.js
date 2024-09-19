@@ -13,19 +13,21 @@ import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
 
 const data = [
-  {id: '1', title: 'All Blogs', nav: "AllBlogs"},
-  {id: '2', title: 'About UAE', nav: "AboutUAE"},
-  {id: '3', title: 'Other Blogs', nav: "OtherBlogs"},
-  {id: '4', title: 'News & Events', soon: "coming soon!"},
-  {id: '5', title: 'Video / Photo Gallery', soon: "coming soon!"}, // Updated 'id' key to be sequential
+  {id: '1', title: 'All Blogs', nav: 'AllBlogs'},
+  {id: '2', title: 'About UAE', nav: 'AboutUAE'},
+  {id: '3', title: 'Other Blogs', nav: 'OtherBlogs'},
+  {id: '4', title: 'News & Events', soon: 'coming soon!'},
+  {id: '5', title: 'Video / Photo Gallery', soon: 'coming soon!'}, // Updated 'id' key to be sequential
 ];
 
-const Blogs = ({ navigation }) => {
-  const renderItem = ({ item }) => {
+const Blogs = ({navigation}) => {
+  const renderItem = ({item}) => {
     // If the item has 'nav' (meaning it's clickable), render TouchableOpacity
     if (item.nav) {
       return (
-        <TouchableOpacity style={styles.item} onPress={() => navigation.navigate(item.nav)}>
+        <TouchableOpacity
+          style={styles.item}
+          onPress={() => navigation.navigate(item.nav)}>
           <Text style={styles.title}>{item.title}</Text>
         </TouchableOpacity>
       );
@@ -34,8 +36,27 @@ const Blogs = ({ navigation }) => {
     return (
       <View style={styles.itemDisabled}>
         <Text style={styles.title}>{item.title}</Text>
-        <Image source={AppImage.soon} style={{width:25,height:24,resizeMode:"contain",marginHorizontal:10}}/>
-        {item.soon && <Text style={styles.soonText}>{item.soon}</Text>} 
+        <Image
+          source={AppImage.soon}
+          style={{
+            width: 25,
+            height: 24,
+            resizeMode: 'contain',
+            marginHorizontal: 10,
+          }}
+        />
+        {item.soon && (
+          <Text
+            style={{
+              fontSize: 10,
+              color: '#1F366C', // Red color for "coming soon!" text
+              fontFamily: AppFonts.MontserratBold,
+              textAlign: 'center',
+              marginTop: 5,
+            }}>
+            {item.soon}
+          </Text>
+        )}
       </View>
     );
   };
@@ -55,7 +76,7 @@ const Blogs = ({ navigation }) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
-      <BottomTab isSelectedTitle={"Home"} />
+      <BottomTab />
     </View>
   );
 };
@@ -87,8 +108,8 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#E7E7E9',
-    flexDirection:"row",
-    alignItems:"center"
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   title: {
     fontSize: 14,

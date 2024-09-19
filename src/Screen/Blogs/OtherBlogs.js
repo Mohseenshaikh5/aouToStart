@@ -5,6 +5,7 @@ import AppColors from '../../Constant/AppColors';
 import AppFonts from '../../Constant/AppFonts';
 
 import { useNavigation } from '@react-navigation/native';
+import BottomTab from '../../Components/BottomTab';
 
 const cars = [
   {
@@ -77,6 +78,8 @@ const App = () => {
         keyExtractor={(item) => item.id}
         style={styles.flatList}
         showsHorizontalScrollIndicator={false}
+        ListFooterComponent={()=><View style={{padding:40}}/>}
+
       // ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
       // ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       />
@@ -91,6 +94,7 @@ const App = () => {
         ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
       /> */}
     </ScrollView>
+    <BottomTab/>
     </View>
     
   );

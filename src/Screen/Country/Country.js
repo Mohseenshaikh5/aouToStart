@@ -8,7 +8,7 @@ const styles = StyleSheet.create({
 })
  
 export default function Country() {
-  const [countryCode, setCountryCode] = useState('IN')
+  const [countryCode, setCountryCode] = useState('AE')
   const [country, setCountry] = useState(null)
   const [withCountryNameButton, setWithCountryNameButton] = useState(
     true,

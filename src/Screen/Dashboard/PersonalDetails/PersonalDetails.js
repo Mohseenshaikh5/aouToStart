@@ -306,7 +306,7 @@ console.log(country)
 </View>
 
 </View></ScrollView>
-<BottomTab/>
+<BottomTab />
 </View>
   );
 }

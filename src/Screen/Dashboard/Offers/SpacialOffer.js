@@ -4,6 +4,7 @@ import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppImage from '../../../Constant/AppImage'
 import AppColors from '../../../Constant/AppColors'
 import AppFonts from '../../../Constant/AppFonts'
+import BottomTab from '../../../Components/BottomTab'
 // import AppFonts from '../../../Constant/AppFonts'
 const {width,height}=Dimensions?.get('window')
 
@@ -86,6 +87,7 @@ const SpecialOffers = ({navigation}) => {
         </TouchableOpacity>
       </View>
       </View>
+      <BottomTab/>
     </View>
   )
 }

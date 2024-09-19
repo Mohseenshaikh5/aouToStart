@@ -17,6 +17,7 @@ import PersonalDetails from './Personal';
 import BillingAddress from '../MyAccount/Billing/BillingCopy';
 import Billing from './Billing';
 import BottomTab from '../../Components/BottomTab';
+import Placedrop from './Placedrop';
 
 const Address = ({navigation}) => {
   const [expandedItemId, setExpandedItemId] = useState(null);
@@ -218,10 +219,7 @@ const Address = ({navigation}) => {
                   <View style={{flexDirection: 'row'}}>
                     <View
                       style={{
-                        borderColor: '#E7E7E9',
-                        width: 18,
-                        height: 16,
-                        borderWidth: 1,
+                      
                         marginTop: 6,
                       }}>
                       <TouchableOpacity
@@ -259,7 +257,7 @@ const Address = ({navigation}) => {
                       flexDirection: 'row',
                       justifyContent: 'space-between',
                     }}>
-                    <TouchableOpacity
+                    {/* <TouchableOpacity
                       style={{
                         borderColor: '#1B3D6B',
                         borderWidth: 1,
@@ -306,14 +304,17 @@ const Address = ({navigation}) => {
                           </TouchableOpacity>
                         ))}
                       </View>
-                    )}
+                    )} */}
+                    <View style={{width:"35%"}}>
+                    <Placedrop/>
+                    </View>
                     <View
                       style={{
                         borderColor: '#1B3D6B',
                         borderWidth: 1,
                         height: 30,
                         borderRadius: 30,
-                        width: '68%',
+                        width: '64%',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         paddingHorizontal: 7,
@@ -328,12 +329,15 @@ const Address = ({navigation}) => {
                         Select Address
                       </Text>
                       <Image
-                        source={AppImage.location}
+                        source={AppImage.maplocationn}
                         tintColor={'black'}
-                        style={{width: 15, height: 14, resizeMode: 'center'}}
+                        style={{width: 11, height: 15, resizeMode:"contain" }}
                       />
                     </View>
                   </View>
+                 
+                 
+                 
                   <Text
                     style={{
                       color: AppColors.shineblue,
@@ -792,7 +796,7 @@ const Address = ({navigation}) => {
                   color: '#212529',
                   fontSize: 14,
                 }}>
-                Pick Up Location Time
+                Pick Up Location 
               </Text>
               <Text
                 style={{
@@ -881,7 +885,7 @@ const Address = ({navigation}) => {
               </Text>
             </View>
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={openModal}
               activeOpacity={1}
               style={{
@@ -906,7 +910,7 @@ const Address = ({navigation}) => {
                 ]}>
                 View Summary
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </TouchableOpacity>
       </Modal>
@@ -1071,13 +1075,13 @@ const styles = StyleSheet.create({
     color: '#000',
   },
   rentalAmountContainer: {
-    backgroundColor: '#1B8BD9',
+    backgroundColor: '#349FD8',
     padding: 7,
-    borderRadius: 5,
+  
     alignItems: 'center',
     marginBottom: 15,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
   },
   rentalAmountText: {
     color: 'white',

@@ -55,7 +55,7 @@ const CorporateLeasing = () => {
         <View style={{height:200,width:100}}></View>
         <LeasingData item={CorporateLeasingFleetManagementData[2]}/> 
         </ScrollView>
-        <BottomTab isSelectedTitle={"dfgggg"}/>
+        <BottomTab />
     </View>
 
   )

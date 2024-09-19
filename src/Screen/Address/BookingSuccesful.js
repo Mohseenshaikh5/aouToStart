@@ -545,8 +545,7 @@ const BookingCar = () => {
           </View>
           <View
             style={{
-              borderBottomWidth: 1,
-              borderBottomColor: '#E7E7E9',
+             
 
               paddingVertical: 5,
             }}>
@@ -644,7 +643,7 @@ const BookingCar = () => {
                   color: '#212529',
                   fontSize: 14,
                 }}>
-                Pick Up Location Time
+                Pick Up Location 
               </Text>
               <Text
                 style={{
@@ -755,7 +754,7 @@ const BookingCar = () => {
         </TouchableOpacity>
       </Modal>
 
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab />
     </View>
   );
 };

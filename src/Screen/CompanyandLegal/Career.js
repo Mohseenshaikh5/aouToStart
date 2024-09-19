@@ -72,7 +72,8 @@ const CarDetails = ({navigation}) => {
             borderColor: '#E7E7E9',
             borderRadius: 10,
             elevation:1,
-            paddingBottom:10
+            paddingBottom:10,
+            margin:20
           }}>
           <Text style={styles.carName}>School Bus Drivers</Text>
           <View>
@@ -208,7 +209,7 @@ const CarDetails = ({navigation}) => {
               Time: 9:00 AM - 5:00 PM
               </Text>
               <Text style={styles.locationtext}>
-              Location: Autostrad Rent A Car Musaffah - M2 (Behind ABB) - Abu Dhabi 
+              Location: Autostrad Rent A Car Musaffah - M2 (Behind ABB) - Abu Dhabi
               </Text>
               <Text style={[styles.locationtext,{marginTop:12}]}>
 Don't miss out! Share this post with anyone who might be interested!              </Text>
@@ -217,7 +218,7 @@ Don't miss out! Share this post with anyone who might be interested!            
         
         </View>
       </ScrollView>
-      <BottomTab isSelectedTitle={"Home"}/>
+      <BottomTab />
 
     </View>
   );
@@ -226,7 +227,7 @@ Don't miss out! Share this post with anyone who might be interested!            
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    padding: 20,
+    
     backgroundColor: '#f4f4f4',
     paddingBottom:90
   },
@@ -326,6 +327,7 @@ const styles = StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal:20,
     justifyContent: 'space-between', // Evenly distribute space between elements
     height: 56, // Height of the header
   },

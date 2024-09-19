@@ -14,12 +14,12 @@ import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
 
 const data = [
-  {id: '1', title: 'Contact Us', nav: "Contactus"},
+  {id: '1', title: 'Contact Us', nav: 'Contactus'},
   {id: '2', title: 'Awards and Recognition'},
-  {id: '3', title: 'Corporate Responsibility'},
-  {id: '4', title: 'Careers', nav: "Career"},
-  {id: '5', title: 'Privacy Policy'},  // Privacy Policy item
-  {id: '6', title: 'Terms and Conditions'},  // Terms and Conditions item
+  {id: '3', title: 'Corporate Responsibility', soon: 'coming soon!',img:AppImage.soon},
+  {id: '4', title: 'Careers', nav: 'Career'},
+  {id: '5', title: 'Privacy Policy'}, // Privacy Policy item
+  {id: '6', title: 'Terms and Conditions'}, // Terms and Conditions item
 ];
 
 const Compantandlegel = ({navigation}) => {
@@ -37,9 +37,33 @@ const Compantandlegel = ({navigation}) => {
           // Navigate if the item has a navigation route
           navigation.navigate(item.nav);
         }
-      }}
-    >
+      }}>
       <Text style={styles.title}>{item.title}</Text>
+      
+      {item.soon && (
+        <View style={{flexDirection:"row",alignItems:"center"}}>
+        <Image
+        source={item.img}
+        style={{
+          width: 25,
+          height: 24,
+          resizeMode: 'contain',
+          marginHorizontal: 10,
+        }}
+      />
+        <Text
+          style={{
+            fontSize: 10,
+            color: '#1F366C', // Red color for "coming soon!" text
+            fontFamily: AppFonts.MontserratBold,
+            textAlign: 'center',
+            marginTop: 5,
+          }}>
+          {item.soon}
+        </Text>
+        </View>
+
+      )}
     </TouchableOpacity>
   );
 
@@ -58,7 +82,7 @@ const Compantandlegel = ({navigation}) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
-      <BottomTab isSelectedTitle={"Home"} />
+      <BottomTab />
     </View>
   );
 };
@@ -79,6 +103,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#E7E7E9',
+    flexDirection:"row",alignItems:"center"
   },
   title: {
     fontSize: 14,

@@ -194,7 +194,7 @@ const BusesandCommercialVehicles = () => {
 <ImageCarousel/>
      </View>
      </ScrollView>
-     <BottomTab isSelectedTitle={"Home"}/>
+     <BottomTab />
 </View>
     
    

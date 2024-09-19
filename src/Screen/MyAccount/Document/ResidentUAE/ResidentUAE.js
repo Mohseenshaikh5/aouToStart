@@ -169,7 +169,7 @@ import AppColors from '../../../../Constant/AppColors'
               </TouchableOpacity>
         )
     }}
-    
+
     />
     {/* <View style={{flexDirection:'row',width:'100%',justifyContent:'space-between',marginTop:25,marginBottom:15}} >
           <View style={styles.textWrapper}>
@@ -215,7 +215,8 @@ import AppColors from '../../../../Constant/AppColors'
             <View style={{height:0.48,width:244,backgroundColor:AppColors.red,marginRight:30}}>
             
             </View>
-            <BottomTab/>
+            <BottomTab />
+
             </View>
                
       )

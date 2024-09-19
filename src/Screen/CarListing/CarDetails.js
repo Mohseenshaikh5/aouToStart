@@ -192,7 +192,7 @@ const CarDetails = ({navigation}) => {
           </TouchableOpacity>
         </View>
       </ScrollView>
-      <BottomTab isSelectedTitle={'Our Fleet'}  />
+      <BottomTab   />
     </View>
   );
 };

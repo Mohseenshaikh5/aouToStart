@@ -6,6 +6,7 @@ import AppImage from '../../../Constant/AppImage';
 import CustomeHeaderBack from '../../../Components/CustomeHeaderBack';
 import BottomTab from '../../../Components/BottomTab';
 import CustomeHeaderBackHome from '../../../Components/CustomeHeaderBackHome';
+import AppFonts from '../../../Constant/AppFonts';
 
 
 const Account = ({navigation}) => {
@@ -131,6 +132,27 @@ const Account = ({navigation}) => {
           <View style={styles.textWrapper}>
             <Text style={styles.text}>Invoices</Text>
           </View>
+          <View style={{flexDirection:"row",alignItems:"center"}}>
+        <Image
+        source={AppImage.soon}
+        style={{
+          width: 25,
+          height: 24,
+          resizeMode: 'contain',
+          marginHorizontal: 10,
+        }}
+      />
+        <Text
+          style={{
+            fontSize: 10,
+            color: '#1F366C', // Red color for "coming soon!" text
+            fontFamily: AppFonts.MontserratBold,
+            textAlign: 'center',
+            marginTop: 5,
+          }}>
+        coming soon!
+        </Text>
+        </View>
           <Image
             source={AppImage.caret}
             style={styles.caretImage}
@@ -187,6 +209,27 @@ const Account = ({navigation}) => {
           <View style={styles.textWrapper}>
             <Text style={styles.text}>Autostrad Loyalty</Text>
           </View>
+          <View style={{flexDirection:"row",alignItems:"center"}}>
+        <Image
+        source={AppImage.soon}
+        style={{
+          width: 25,
+          height: 24,
+          resizeMode: 'contain',
+          marginHorizontal: 10,
+        }}
+      />
+        <Text
+          style={{
+            fontSize: 10,
+            color: '#1F366C', // Red color for "coming soon!" text
+            fontFamily: AppFonts.MontserratBold,
+            textAlign: 'center',
+            marginTop: 5,
+          }}>
+        coming soon!
+        </Text>
+        </View>
           <Image
             source={AppImage.caret}
             style={styles.caretImage}

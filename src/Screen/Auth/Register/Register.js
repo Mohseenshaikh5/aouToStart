@@ -56,7 +56,7 @@ const Register = ({navigation}) => {
 ))}
 
 
-            <TouchableOpacity style={styles.loginButton}>
+            <TouchableOpacity style={styles.loginButton} onPress={()=>navigation.navigate("MyDrawer")}>
               <View style={styles.loginButtonContent}>
                 <Text style={styles.loginButtonText}>Create Account</Text>
               </View>

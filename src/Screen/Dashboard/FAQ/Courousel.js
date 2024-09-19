@@ -48,7 +48,7 @@ function CarouselCar() {
 
           </View>
         )}
-        onSnapToItem={(index) => console.log("Current index:", index)}
+        // onSnapToItem={(index) => console.log("Current index:", index)}
       />
       <ScrollView style={{ flex: 1 }}>
         {/* Add any additional content here */}

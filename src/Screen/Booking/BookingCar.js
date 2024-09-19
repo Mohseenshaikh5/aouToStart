@@ -107,17 +107,17 @@ const BookingCar = () => {
         </View>
         <View style={styles.featureContainer}>
           <Image
-            source={AppImage.Auto}
-            style={{width: 26, height: 24, resizeMode: 'contain'}}
-          />
-          <Text style={styles.featureIcontext}>{car.transmission}</Text>
-        </View>
-        <View style={styles.featureContainer}>
-          <Image
             source={AppImage.Seat}
             style={{width: 17, height: 23, resizeMode: 'contain'}}
           />
-          <Text style={styles.featureIcontext}>{car.seats} s</Text>
+          <Text style={styles.featureIcontext}>5 </Text>
+        </View>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.Ac}
+            style={{width: 34, height: 24, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontext}>AC</Text>
         </View>
       </View>
       {/* <Text style={styles.carPrice}>{car.price}</Text> */}
@@ -302,6 +302,7 @@ showsVerticalScrollIndicator={false}
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
+                paddingBottom:10
               }}>
               <Text style={styles.carName}>Car Features</Text>
 
@@ -329,24 +330,24 @@ showsVerticalScrollIndicator={false}
               </View>
               <View style={styles.featureContainer}>
                 <Image
-                  source={AppImage.Door}
-                  style={{width: 17, height: 23, resizeMode: 'contain'}}
+                  source={AppImage.CruiseCntrl}
+                  style={{width: 24, height: 24, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>4Doors</Text>
+                <Text style={styles.featureIcontext}>Cruise Control</Text>
               </View>
             </View>
             <View style={styles.carInfo}>
               <View style={styles.featureContainer}>
                 <Image
-                  source={AppImage.petrol}
-                  style={{width: 34, height: 24, resizeMode: 'contain'}}
+                  source={AppImage.Door}
+                  style={{width: 26, height: 24, resizeMode: 'contain'}}
                 />
-                <Text style={[styles.featureIcontext]}>Petrol</Text>
+                <Text style={[styles.featureIcontext]}>4 Doors</Text>
               </View>
               <View style={styles.featureContainer}>
                 <Image
                   source={AppImage.Ac}
-                  style={{width: 26, height: 24, resizeMode: 'contain'}}
+                  style={{width: 34, height: 24, resizeMode: 'contain'}}
                 />
                 <Text style={styles.featureIcontext}>AC</Text>
               </View>
@@ -355,7 +356,7 @@ showsVerticalScrollIndicator={false}
                   source={AppImage.Seat}
                   style={{width: 17, height: 23, resizeMode: 'contain'}}
                 />
-                <Text style={styles.featureIcontext}>5s</Text>
+                <Text style={styles.featureIcontext}>5</Text>
               </View>
             </View>
             <View style={styles.carInfo}>
@@ -376,7 +377,7 @@ showsVerticalScrollIndicator={false}
               <View style={styles.featureContainer}>
                 <Image
                   source={AppImage.bluetooth}
-                  style={{width: 17, height: 23, resizeMode: 'contain'}}
+                  style={{width: 24, height: 24, resizeMode: 'contain'}}
                 />
                 <Text style={styles.featureIcontext}>Bluetooth</Text>
               </View>
@@ -390,6 +391,8 @@ showsVerticalScrollIndicator={false}
                   color: '#212529',
                   fontSize: 12,
                   fontFamily: AppFonts.RubikMedium,
+                  paddingTop:10,
+                  paddingBottom:5
                 },
               ]}>
               Please Note:
@@ -476,7 +479,7 @@ showsVerticalScrollIndicator={false}
                   color: '#212529',
                   fontSize: 14,
                 }}>
-                Pick Up Location Time
+                Pick Up Location 
               </Text>
               <Text
                 style={{
@@ -565,7 +568,7 @@ showsVerticalScrollIndicator={false}
               </Text>
             </View>
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={openModalthree}
               activeOpacity={1}
               style={{
@@ -585,7 +588,7 @@ showsVerticalScrollIndicator={false}
               
                 View  Summary
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </TouchableOpacity>
       </Modal>
@@ -636,7 +639,7 @@ showsVerticalScrollIndicator={false}
           />
         </TouchableOpacity>
       </View>
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab  />
     </View>
   );
 };
@@ -809,7 +812,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
-    padding: 20,
+    padding: 30,
   },
   modalContentwo: {
     backgroundColor: 'white',

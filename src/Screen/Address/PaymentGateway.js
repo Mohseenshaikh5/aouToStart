@@ -54,6 +54,7 @@ const QuotationRequest = ({navigation}) => {
           margin: 20,
 
           borderRadius: 12,
+          paddingBottom:10
         }}>
         <View
           style={{
@@ -160,7 +161,8 @@ const QuotationRequest = ({navigation}) => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-            paddingHorizontal:20
+            paddingHorizontal:20,
+          
           }}>
           <TouchableOpacity
             onPress={() => setOpen(true)}
@@ -221,7 +223,7 @@ const QuotationRequest = ({navigation}) => {
           <Text style={styles.submitButtonText}>Cancel Payment</Text>
         </View>
       </TouchableOpacity>
-      <BottomTab isSelectedTitle={'Our Fleet'} />
+      <BottomTab  />
     </View>
   );
 };

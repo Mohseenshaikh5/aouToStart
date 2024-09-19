@@ -17,8 +17,8 @@ import DropdownComponent from '../MyAccount/Billing/Dropdownexample';
 import Radiobutton from './Radiobuttontwo';
 
 const CustomerFeedback = ({navigation}) => {
-  const [countryCode, setCountryCode] = useState('IN');
-  const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
+  const [countryCode, setCountryCode] = useState('AE');
+  const [countryPhoneNum, setCountryPhoneNum] = useState('AE');
   const [phoneNum, setPhoneNum] = useState(null);
   const [countryphonenumIsVisible, setCountryPhoneNumIsVisible] =
     useState(false);
@@ -72,7 +72,7 @@ const CustomerFeedback = ({navigation}) => {
         <View style={styles.outerContainer}>
           <View style={styles.innerContainer}>
             <View style={styles.heading}>
-              <Text style={styles.headingText}>Cutomer Feek</Text>
+              <Text style={styles.headingText}>Customer Feedback</Text>
             </View>
             <View style={styles.inputGroup}>
               <Text style={styles.label}>
@@ -143,7 +143,7 @@ const CustomerFeedback = ({navigation}) => {
                 time?
               </Text>
               <TextInput
-                style={[styles.input, {height: 87}]}
+                style={[styles.input, {height: 87,borderRadius:12}]}
                 placeholder="Enter suggestion .."
                 placeholderTextColor={AppColors.gray}
                 textAlignVertical="top"
@@ -209,7 +209,7 @@ const CustomerFeedback = ({navigation}) => {
                     onPress={() => {
                       setCountryPhoneNumIsVisible(true);
                     }}>
-                    +{phoneNum ?? '91'}
+                    +{phoneNum ?? '971'}
                   </Text>
                 </View>
                 <TextInput
@@ -239,7 +239,7 @@ const CustomerFeedback = ({navigation}) => {
           </View>
         </View>
       </ScrollView>
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab  />
     </View>
   );
 };

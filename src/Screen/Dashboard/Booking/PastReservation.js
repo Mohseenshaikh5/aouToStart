@@ -100,7 +100,7 @@ const PastReservation = ({navigation}) => {
         
         
 </View>
-<BottomTab isSelectedTitle={"Home"}/>
+<BottomTab />
       </View>
   )
 }

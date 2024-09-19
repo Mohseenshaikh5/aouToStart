@@ -184,7 +184,7 @@ const LostAndFound = ({navigation}) => {
           </View>
         </View>
       </ScrollView>
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab  />
     </View>
   );
 };

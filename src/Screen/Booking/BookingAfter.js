@@ -251,7 +251,7 @@ const BookingCar = ({route}) => {
     const isAdditionalDriver = item.label === 'Additional Driver';
   
     return (
-      <View style={styles.optionRow}>
+      <View style={[styles.optionRow ,{borderBottomWidth: item.id == 7 ? 0:1}]}>
         <View style={{width: '12%'}}>
           <TouchableOpacity
             style={styles.checkbox}
@@ -726,7 +726,7 @@ const BookingCar = ({route}) => {
                   color: '#212529',
                   fontSize: 14,
                 }}>
-                Pick Up Location Time
+                Pick Up Location 
               </Text>
               <Text
                 style={{
@@ -815,7 +815,7 @@ const BookingCar = ({route}) => {
               </Text>
             </View>
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={openModal}
               activeOpacity={1}
               style={{
@@ -832,7 +832,7 @@ const BookingCar = ({route}) => {
               <Text style={[styles.moreText, {fontSize: 14}]}>
                 View Summary
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         </TouchableOpacity>
       </Modal>
@@ -855,7 +855,7 @@ const BookingCar = ({route}) => {
         <Text style={[styles.moreText, {fontSize: 14}]}> View Plan Summary </Text>
       </TouchableOpacity>
 
-      <BottomTab isSelectedTitle={'Home'} />
+      <BottomTab  />
     </View>
   );
 };
@@ -1119,10 +1119,10 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
   extrasContainer: {
-    backgroundColor: '#F8F8F8',
+    // backgroundColor: '#F8F8F8',
     padding: 10,
     borderRadius: 8,
-    marginBottom: 20,
+   
   },
   optionRow: {
     flexDirection: 'row',

@@ -71,7 +71,7 @@ export default AppImages = {
   Carlistingcar: require('../assest/Images/CarlisingCar.png'),
   Ac: require('../assest/Images/Ac.png'),
   Auto: require('../assest/Images/Auto.png'),
-  Seat: require('../assest/Images/seat.png'),
+  Seat: require('../assest/Images/Seattwo.png'),
   rightarrowwhiteback: require('../assest/Images/rightarrowwhiteback.png'),
   threerightarrow: require('../assest/Images/threerightarrow.png'),
   Filter: require('../assest/Images/filter.png'),
@@ -168,6 +168,9 @@ GreenTick:require('../assest/Images/GreenTick.png'),
 Sucessful:require('../assest/Images/Success.png'),
 close:require('../assest/Images/close.png'),
 Error:require('../assest/Images/error.png'),
+CruiseCntrl:require('../assest/Images/Cruisecntrl.png'),
+maplocationn:require('../assest/Images/maplocationn.png'),
+
 
 
 };

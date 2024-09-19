@@ -5,6 +5,7 @@ import CustomeHeaderBack from '../../../Components/CustomeHeaderBack'
 import AppImage from '../../../Constant/AppImage'
 import AppColors from '../../../Constant/AppColors'
 import AppFonts from '../../../Constant/AppFonts'
+import BottomTab from '../../../Components/BottomTab'
 
 const Offers = ({navigation}) => {
 
@@ -94,7 +95,10 @@ const Offers = ({navigation}) => {
       showsVerticalScrollIndicator={false}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ alignItems: 'center' }}
+        // ListFooterComponent={()=><View style={{padding:40}}/>}
+
       />
+      {/* <BottomTab/> */}
     </View>
   )
 }

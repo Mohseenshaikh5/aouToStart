@@ -6,38 +6,84 @@ import {
   StyleSheet,
   FlatList,
   Image,
+  Dimensions,
 } from 'react-native';
-import AppFonts from '../../Constant/AppFonts';
-import {Dimensions} from 'react-native';
-import AppImage from '../../Constant/AppImage';
+import AppFonts from '../../Constant/AppFonts'; // Assuming custom fonts are defined here
+import AppImage from '../../Constant/AppImage'; // Assuming custom images are defined here
 import {useNavigation} from '@react-navigation/native';
+
 const {width, height} = Dimensions.get('window');
+
+// Filter data with unique IDs for each option
 const initialFilterData = [
   {
     category: 'Group',
     options: [
-      {id: '1', label: 'D1', checked: false},
-      {id: '2', label: 'D2', checked: false},
-      {id: '3', label: 'D3', checked: false},
+      {id: 'group1', label: 'B', checked: false},
+      {id: 'group2', label: 'B1', checked: false},
+      {id: 'group3', label: 'C', checked: false},
+      {id: 'group4', label: 'C1', checked: false},
+      {id: 'group5', label: 'D', checked: false},
+      {id: 'group6', label: 'D1', checked: false},
+      {id: 'group7', label: 'D2', checked: false},
+      {id: 'group8', label: 'D3', checked: false},
+      {id: 'group9', label: 'D4', checked: false},
+      {id: 'group10', label: 'E', checked: false},
+      {id: 'group11', label: 'E1', checked: false},
+      {id: 'group12', label: 'E2', checked: false},
+      {id: 'group13', label: 'E3', checked: false},
+      {id: 'group14', label: 'E4', checked: false},
+      {id: 'group15', label: 'E5', checked: false},
+
+    
+      
     ],
   },
-
-  {category: 'Passengers', options: [{id: 'B1', label: 'B1', checked: false}]},
-  {category: 'Doors', options: [{id: 'C', label: 'C', checked: false}]},
-  {category: 'Suitcase', options: [{id: 'C1', label: 'C1', checked: false}]},
+  {
+    category: 'Passengers',
+    options: [
+      {id: 'passenger1', label: '4', checked: false},
+      {id: 'passenger2', label: '5', checked: false},
+      {id: 'passenger3', label: '6', checked: false},
+      {id: 'passenger4', label: '7', checked: false},
+      {id: 'passenger5', label: '8', checked: false},
+      {id: 'passenger6', label: '9', checked: false},
+      {id: 'passenger7', label: '10', checked: false},
+      {id: 'passenger8', label: '11', checked: false},
+      {id: 'passenger9', label: '12', checked: false},
+      {id: 'passenger10', label: '13', checked: false},
+    ],
+  },
+  {
+    category: 'Doors',
+    options: [
+      {id: 'doors1', label: '4', checked: false},
+      {id: 'doors2', label: '5', checked: false},
+    ],
+  },
+  {
+    category: 'Suitcase',
+    options: [
+      {id: 'suitcase1', label: '2', checked: false},
+      {id: 'suitcase2', label: '3', checked: false},
+      {id: 'suitcase3', label: '4', checked: false},
+      {id: 'suitcase4', label: '5', checked: false},
+      {id: 'suitcase5 ', label: '6', checked: false},
+    ],
+  },
   {
     category: 'Transmission',
     options: [
-      {id: 'D', label: 'Automatic', checked: false},
-      {id: 'D', label: 'Manual', checked: false},
+      {id: 'transmission1', label: 'Automatic', checked: false},
+      {id: 'transmission2', label: 'Manual', checked: false},
     ],
   },
   {
     category: 'Fuel Type',
     options: [
-      {id: 'D1', label: 'Petrol', checked: false},
-      {id: 'D1', label: 'Diesel', checked: false},
-      {id: 'D1', label: 'Electric', checked: false},
+      {id: 'fuel1', label: 'Petrol', checked: false},
+      {id: 'fuel2', label: 'Diesel', checked: false},
+      {id: 'fuel3', label: 'Electric', checked: false},
     ],
   },
 ];
@@ -48,6 +94,7 @@ const FilterScreen = () => {
   const [filters, setFilters] = useState(initialFilterData);
   const [selectedCategoryIndex, setSelectedCategoryIndex] = useState(0); // Track which tab is selected
 
+  // Toggle checkbox for an option
   const toggleCheckbox = optionIndex => {
     const updatedFilters = [...filters];
     const option = updatedFilters[selectedCategoryIndex].options[optionIndex];
@@ -55,6 +102,7 @@ const FilterScreen = () => {
     setFilters(updatedFilters);
   };
 
+  // Clear all filters
   const clearAllFilters = () => {
     const clearedFilters = filters.map(filter => ({
       ...filter,
@@ -66,28 +114,7 @@ const FilterScreen = () => {
     setFilters(clearedFilters);
   };
 
-  // Render the options based on selected tab
-  const renderFilterOptions = () => (
-    <View style={styles.filterCategory}>
-      {filters[selectedCategoryIndex].options.map((option, optionIndex) => (
-        <View key={option.id} style={styles.optionRow}>
-          <TouchableOpacity
-            style={styles.customCheckbox}
-            onPress={() => toggleCheckbox(optionIndex)}>
-            {option.checked && (
-              <Image
-                source={AppImage.checkTick}
-                style={{width: 18, height: 16, resizeMode: 'contain'}}
-              />
-            )}
-          </TouchableOpacity>
-          <Text style={styles.optionText}>{option.label}</Text>
-        </View>
-      ))}
-    </View>
-  );
-
-  // Render tabs for categories
+  // Render filter tabs
   const renderTabs = () => (
     <View style={styles.tabContainer}>
       {filters.map((filter, index) => (
@@ -110,6 +137,7 @@ const FilterScreen = () => {
     </View>
   );
 
+  // Render options for the selected category
   return (
     <View style={styles.container}>
       <View style={styles.header}>
@@ -118,6 +146,7 @@ const FilterScreen = () => {
           <Text style={styles.clearAllText}>Clear All</Text>
         </TouchableOpacity>
       </View>
+
       <View style={{flexDirection: 'row'}}>
         {renderTabs()}
 
@@ -130,18 +159,27 @@ const FilterScreen = () => {
                 onPress={() => toggleCheckbox(index)}>
                 {item.checked && (
                   <Image
-                    source={AppImage.checkTick}
+                    source={AppImage.checkTick} // Assuming you have this check icon
                     style={{width: 18, height: 16, resizeMode: 'contain'}}
                   />
                 )}
               </TouchableOpacity>
-              <Text style={styles.optionText}>{item.label}</Text>
+              {/* Conditional fontFamily based on whether the item is checked */}
+              <Text
+                style={[
+                  styles.optionText,
+                  item.checked ? styles.selectedText : styles.unselectedText,
+                ]}>
+                {item.label}
+              </Text>
             </View>
           )}
           keyExtractor={item => item.id}
+          ListFooterComponent={()=><View style={{padding:50}}/>}
           style={styles.flatList}
         />
       </View>
+
       <View style={styles.footer}>
         <TouchableOpacity
           style={styles.closeButton}
@@ -156,6 +194,7 @@ const FilterScreen = () => {
   );
 };
 
+// StyleSheet
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -171,7 +210,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 12,
     color: '#000000',
-    fontFamily: AppFonts.RubikMedium,
+    fontFamily: AppFonts.RubikMedium, // Assuming custom fonts
   },
   clearAll: {
     justifyContent: 'center',
@@ -188,7 +227,6 @@ const styles = StyleSheet.create({
     flex: 1,
     height: height,
   },
-
   tab: {
     paddingVertical: 10,
     paddingLeft: 20,
@@ -207,9 +245,6 @@ const styles = StyleSheet.create({
   selectedTabText: {
     fontFamily: AppFonts.RubikBold,
   },
-  filterCategory: {
-    alignItems: 'center',
-  },
   optionRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -227,31 +262,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginRight: 10,
   },
-  checkedBox: {
-    width: 12,
-    height: 12,
-    backgroundColor: '#007AFF',
-  },
   optionText: {
-    fontSize: 14,
+    fontSize: 12,
+
+    color: '#000000',
+  },
+  selectedText: {
+    fontFamily: AppFonts.MontserratSemiBold, // Font for selected checkbox
+  },
+  unselectedText: {
+    fontFamily: AppFonts.MontserratMedium, // Font for unselected checkbox
   },
   footer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 20,
     paddingVertical: 15,
-
     position: 'absolute',
     bottom: 0,
     width: '100%',
   },
   closeButton: {
     backgroundColor: '#FFFFFF',
-
     justifyContent: 'center',
-
     alignItems: 'center',
-
     borderRadius: 20,
     width: '45%',
     height: 30,
@@ -263,11 +297,8 @@ const styles = StyleSheet.create({
   },
   applyButton: {
     backgroundColor: '#349FD8',
-
     justifyContent: 'center',
-
     alignItems: 'center',
-
     borderRadius: 20,
     width: '45%',
     height: 30,
@@ -275,7 +306,6 @@ const styles = StyleSheet.create({
   applyButtonText: {
     color: '#FFFFFF',
     fontSize: 12,
-
     fontFamily: AppFonts.RubikMedium,
   },
 });

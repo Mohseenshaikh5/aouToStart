@@ -41,7 +41,7 @@ const General = ({navigation}) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
-            <BottomTab isSelectedTitle={"Home"}/>
+            <BottomTab />
 
     </View>
   );

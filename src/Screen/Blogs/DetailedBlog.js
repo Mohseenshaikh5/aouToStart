@@ -74,7 +74,7 @@ const DetailedBlog = ({navigation}) => {
         </View>
       </ScrollView>
 
-      <BottomTab isSelectedTitle="Home" />
+      <BottomTab  />
     </View>
   );
 };

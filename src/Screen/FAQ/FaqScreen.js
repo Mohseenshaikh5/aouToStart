@@ -118,7 +118,7 @@ const ScrollableTabs = ({navigation}) => {
       </View>
 
       <View style={styles.contentContainer}>{renderContent()}</View>
-      <BottomTab isSelectedTitle={"Home"}/>
+      <BottomTab />
     </View>
   );
 };
