@@ -1,19 +1,4 @@
-// import { StyleSheet, Text, View } from 'react-native'
-// import React from 'react'
 
-// const LeasingData = () => {
-//   return (
-//     <View>
-//      <View>
-//         <Text>{}</Text>
-//      </View>
-//     </View>
-//   )
-// }
-
-// export default LeasingData
-
-// const styles = StyleSheet.create({})
 import { StyleSheet, Text, View, FlatList } from 'react-native';
 import React from 'react';
 import { CorporateLeasingFleetManagementData } from '../../../Components/Data';
@@ -53,8 +38,9 @@ const LeasingData = ({item}) => {
 </View>}
 {item?.discription3&&<View  style={{marginLeft:15,marginTop:5}}>
 <Text style={styles.descriptionText}>{item.discription3}</Text>
-
 </View>}
+
+
   </View>
   )
 //   return (

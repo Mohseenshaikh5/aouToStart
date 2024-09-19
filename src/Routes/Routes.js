@@ -92,6 +92,9 @@ import CurrentReservation from '../Screen/Dashboard/Booking/CurrentReservation';
 import PastReservation from '../Screen/Dashboard/Booking/PastReservation';
 import CancelledReservation from '../Screen/Dashboard/Booking/CancelledReservation';
 import BookingAfter from '../Screen/Booking/BookingAfter';
+import PrivacyPolicy from '../Screen/CompanyandLegal/PrivacyPolicy';
+import TermsandConditions from '../Screen/CompanyandLegal/TermsandConditions';
+import Award from '../Screen/CompanyandLegal/Award';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -555,6 +558,21 @@ const Routes = () => {
 <Stack.Screen
         name="BookingAfter"
         component={BookingAfter}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="PrivacyPolicy"
+        component={PrivacyPolicy}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="TermsandConditions"
+        component={TermsandConditions}
+        options={{headerShown:false}}
+      />
+      <Stack.Screen
+        name="Award"
+        component={Award}
         options={{headerShown:false}}
       />
       </Stack.Navigator>

@@ -1,3 +1,4 @@
+import { Certificate } from 'crypto';
 import { close } from 'fs';
 
 export default AppImages = {
@@ -164,6 +165,13 @@ baby_seat:require('../assest/Images/baby_seat.png'),
  pai:require('../assest/Images/pai.png'),
  driverr:require('../assest/Images/driverr.png'),
 DropWhite:require('../assest/Images/Dropwhite.png'),
+certificate1:require('../assest/Images/certificate1.png'),
+certificate2:require('../assest/Images/certificate2.png'),
+certificate3:require('../assest/Images/certificate3.png'),
+certificate3:require('../assest/Images/certificate4.png'),
+Award1:require('../assest/Images/Award1.png'),
+Award2:require('../assest/Images/Award2.png'),
+Award3:require('../assest/Images/Award3.png'),
 
 
 };

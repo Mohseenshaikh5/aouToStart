@@ -15,33 +15,45 @@ import BottomTab from '../../Components/BottomTab';
 
 const data = [
   {id: '1', title: 'Contact Us', nav: "Contactus"},
-  {id: '2', title: 'Awards and Recognition'},
+  {id: '2', title: 'Awards and Recognition',nav: "Award"},
   {id: '3', title: 'Corporate Responsibility'},
   {id: '4', title: 'Careers', nav: "Career"},
-  {id: '5', title: 'Privacy Policy'},  // Privacy Policy item
-  {id: '6', title: 'Terms and Conditions'},  // Terms and Conditions item
+  {id: '5', title: 'Privacy Policy', nav: "PrivacyPolicy"},  // Privacy Policy item
+  {id: '6', title: 'Terms and Conditions', nav: "TermsandConditions"},  // Terms and Conditions item
 ];
 
 const Compantandlegel = ({navigation}) => {
   const renderItem = ({item}) => (
-    <TouchableOpacity
-      style={styles.item}
-      onPress={() => {
-        if (item.title === 'Privacy Policy') {
-          // Open the Privacy Policy URL
-          Linking.openURL('https://www.autostrad.com/en/privacy-policy');
-        } else if (item.title === 'Terms and Conditions') {
-          // Open the Terms and Conditions URL
-          Linking.openURL('https://www.autostrad.com/en/terms-and-conditions');
-        } else if (item.nav) {
-          // Navigate if the item has a navigation route
-          navigation.navigate(item.nav);
-        }
-      }}
-    >
-      <Text style={styles.title}>{item.title}</Text>
-    </TouchableOpacity>
-  );
+  //   <TouchableOpacity
+  //     style={styles.item}
+  //     onPress={() => {
+  //       if (item.title === 'Privacy Policy') {
+  //         // Open the Privacy Policy URL
+  //         Linking.openURL('https://www.autostrad.com/en/privacy-policy');
+  //       } else if (item.title === 'Terms and Conditions') {
+  //         // Open the Terms and Conditions URL
+  //         Linking.openURL('https://www.autostrad.com/en/terms-and-conditions');
+  //       } else if (item.nav) {
+  //         // Navigate if the item has a navigation route
+  //         navigation.navigate(item.nav);
+  //       }
+  //     }}
+  //   >
+  //     <Text style={styles.title}>{item.title}</Text>
+  //   </TouchableOpacity>
+  // );
+  <TouchableOpacity
+  style={styles.item}
+  onPress={() => {
+    if (item.nav) {
+      // Navigate to the respective screen
+      navigation.navigate(item.nav);
+    }
+  }}
+>
+  <Text style={styles.title}>{item.title}</Text>
+</TouchableOpacity>
+);
 
   return (
     <View style={styles.container}>
