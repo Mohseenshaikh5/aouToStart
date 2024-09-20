@@ -94,7 +94,6 @@ export const CorporateLeasingFleetManagementData = [
   },
   {
     id: '5',
-
     title: "Mandatory Documents Required:",
     list: [
       'Valid Passport copy (with visa page) or Emirates ID and Driving License.',

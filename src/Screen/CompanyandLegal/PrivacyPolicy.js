@@ -6,6 +6,7 @@ import LeasingData from '../Dashboard/Leasing/LeasingData'
 import { CorporateLeasingFleetManagementData } from '../../Components/Data'
 import DrivingLicense from './DrivingLicense'
 import PickupReturn from './PickupReturn'
+import BottomTab from '../../Components/BottomTab'
 
 const PrivacyPolicy = ({navigation}) => {
   return (
@@ -19,7 +20,8 @@ const PrivacyPolicy = ({navigation}) => {
       <Image source={AppImage.autostradlogo} style={styles.iconn} />
       <Image source={AppImage.homemessage} style={styles.iconm} />
     </View>
-    <ScrollView contentContainerStyle={[styles.scrollViewContainer]}>
+    <ScrollView contentContainerStyle={[styles.scrollViewContainer]}
+     showsVerticalScrollIndicator={false}>
     <View style={styles.main}><Text style={styles.maintext}>Terms and conditions</Text></View>
 <View style={{marginLeft:15}}>
   <Text style={[styles.normaltext,{flex:1}]}>This reservation confirmation is subject to the following terms and conditions. The customer acknowledges having read and understood these Terms and agrees to be bound by them.</Text>
@@ -36,7 +38,7 @@ const PrivacyPolicy = ({navigation}) => {
  <PickupReturn/>
 {/* </View> */}
 </ScrollView>
-
+<BottomTab isSelectedTitle={'Home'} />
     </View>
    
   )
