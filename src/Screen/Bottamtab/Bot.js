@@ -53,10 +53,10 @@ function MyAccountScreen() {
 
 const Tab = createBottomTabNavigator();
 
-export default function Bot() {
+export default function Bot({initialTab}) {
   return (
     <Tab.Navigator
-      initialRouteName="Home"
+    initialRouteName={initialTab || "Home"} // Use the initialTab prop
       screenOptions={({route}) => ({
         tabBarIcon: ({focused}) => {
           let icon;

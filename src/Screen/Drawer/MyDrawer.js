@@ -23,7 +23,16 @@ const MyDrawer = ({ navigation }) => {
       <Drawer.Navigator drawerContent={props => <CustomDrawerContent {...props} />}>
       <Drawer.Screen name="BottomTab" component={Bot} options={{headerShown:false}}/>
 
-        <Drawer.Screen name="Home" component={Bot} options={{headerShown:false}}/>
+      <Drawer.Screen 
+          name="Home" 
+          options={{
+            headerShown: false,
+            drawerItemStyle: { display: 'none' } 
+          }}
+        >
+          {() => <Bot initialTab="Home" />} 
+        </Drawer.Screen>
+        
         <Drawer.Screen name="BookCar" component={BookCar}/>
         <Drawer.Screen name="Account" component={Account} options={{headerShown:false}}/>
         <Drawer.Screen name="Booking" component={Booking}  options={{headerShown:false}}/>
@@ -32,7 +41,17 @@ const MyDrawer = ({ navigation }) => {
         <Drawer.Screen name="Support" component={Support}/>
         <Drawer.Screen name="SHARE" component={SHARE}/>
         <Drawer.Screen name="Notification" component={Notification}/>
-        <Drawer.Screen name="Offers" component={Offers}  options={{headerShown:false}}/>
+       
+
+        <Drawer.Screen 
+          name="Offers" 
+          options={{
+            headerShown: false,
+            drawerItemStyle: { display: 'none' } 
+          }}
+        >
+          {() => <Bot initialTab="Offers" />} 
+        </Drawer.Screen>
         <Drawer.Screen name="RateUs" component={RateUs}/>
 
       </Drawer.Navigator>
