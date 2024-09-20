@@ -36,7 +36,8 @@ const SpecialOffers = ({navigation}) => {
         titleColor={AppColors.white}
         titlestyle={{ fontWeight: '600', fontSize: 16 }}
         rightBtn={
-          <TouchableOpacity>
+          
+          <TouchableOpacity  >
             <Image
               source={AppImage.Language}
               style={{ height: 15, width: 17, marginRight: 10, tintColor: AppColors.shineblue }}

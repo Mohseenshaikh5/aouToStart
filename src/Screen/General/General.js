@@ -29,7 +29,10 @@ const General = ({navigation}) => {
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={() => 
+          // navigation.goBack()
+          navigation?.replace("MyDrawer")
+        }>
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 

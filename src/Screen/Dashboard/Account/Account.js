@@ -17,7 +17,7 @@ const Account = ({navigation}) => {
         rightBtn={
           <TouchableOpacity
         style={{}}
-          onPress={()=>{
+          onPress={()=>{ navigation?.replace("MyDrawer")
           }}
           >
           <Image

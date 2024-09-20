@@ -192,7 +192,7 @@ const BookingCar = () => {
   const [isModalVisiblethree, setModalVisiblethree] = useState(false);
 
   const openModalthree = () => {
-    setModalVisiblethree(true);
+    setModalVisiblethree(true);3
   };
 
   const closeModalthree = () => {
@@ -234,7 +234,10 @@ const BookingCar = () => {
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={() => {
+          // navigation.goBack()
+          navigation?.replace("MyDrawer")
+        }}>
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 

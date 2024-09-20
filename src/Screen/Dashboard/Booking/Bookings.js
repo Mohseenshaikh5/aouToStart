@@ -97,7 +97,10 @@ const  Bookings = ({navigation}) => {
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
+        <TouchableOpacity onPress={() =>
+          //  navigation.goBack()
+          navigation?.replace("MyDrawer")
+           }>
           <Image source={AppImage.back} style={styles.icon} />
         </TouchableOpacity>
 
@@ -109,7 +112,7 @@ const  Bookings = ({navigation}) => {
         keyExtractor={item => item.id}
         renderItem={renderItem}
       />
-            <BottomTab />
+            <BottomTab isSelectedTitle={'Home'} />
 
     </View>
   );

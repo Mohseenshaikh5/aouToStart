@@ -101,7 +101,7 @@ const CurrentReservation = ({navigation}) => {
         
         
 </View>
-<BottomTab />
+<BottomTab isSelectedTitle={'Home'} />
       </View>
   )
 }

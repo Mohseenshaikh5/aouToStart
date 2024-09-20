@@ -101,7 +101,7 @@ const CancelledReservation = ({navigation}) => {
         
         
 </View>
-<BottomTab />
+<BottomTab isSelectedTitle={'Home'} />
       </View>
   )
 }
