@@ -24,17 +24,17 @@ const TermsandConditions = ({navigation}) => {
        showsVerticalScrollIndicator={false}>
 
       <View style={styles.main}><Text style={styles.maintext}>Privacy Policy</Text></View>
-      <View style={{marginLeft:12,marginTop:5}}>
+      <View style={{marginLeft:15,marginTop:5}}>
       <Text style={styles.titleText}>Consent </Text>
       </View>
-      <View style={{marginLeft:12,marginTop:3}}>
+      <View style={{marginLeft:15,marginTop:3}}>
        <Text style={[styles.normaltext,{}]}>You hereby consent to our Privacy Policy and agree to its terms by using our website.
        This Application collects some Personal Data from its Users.</Text>
       </View >
       
       <View style={{}}>
-      <Text style={[styles.titleText,{marginLeft:12}]}>Data Controller and Owner </Text>
-      <View style={{marginLeft:12}}>
+      <Text style={[styles.titleText,{marginLeft:15}]}>Data Controller and Owner </Text>
+      <View style={{marginLeft:15}}>
        <Text style={[styles.normaltext,{}]}>AUTOSTRAD INTERNATIONAL VEHICLE LEASING - SOLE PROPRIETORSHIP L.L.C, PO BOX 8279, United Arab Emirates,
           <Text onPress={()=>Linking.openURL('mailto:info@autostrad.com')} style={styles.linkText}>info@autostrad.com</Text>
          </Text>

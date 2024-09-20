@@ -254,26 +254,19 @@ AED 50 + VAT per day - For intermediate (4-5 door), intermediate SUV, and premiu
        is included in your rental amount.</Text>{/* </View> */}
 </View>
  </View >
- </View >
-  
-    
+ </View >  
   )
 }
-
 export default PickupReturn
-
 const styles = StyleSheet.create({
     titleText: {
         fontSize: 14,
         fontWeight: '600',
         color: '#212529',
-    
       },
       normaltext:{
         fontSize:12,
         fontWeight:'500',
         color:'#212529',
       },
-    
-
 })

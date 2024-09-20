@@ -472,8 +472,9 @@ const styles = StyleSheet.create({
     LogoContainer:{
         width: width*0.68,
         // height:height*0.90,
-        
-        height:300,
+        borderWidth:1,
+        borderColor:AppColors.Line,
+        height:302,
         backgroundColor:AppColors.white,
          padding: 10,
         
