@@ -367,11 +367,11 @@ const Routes = () => {
           component={GMap}
           options={{headerShown: false}}
         />
-        <Stack.Screen
+        {/* <Stack.Screen
           name="Location"
           component={Location}
           options={{headerShown: false}}
-        />
+        /> */}
         <Stack.Screen
           name="LocationDetailsScreen"
           component={LocationDetailsScreen}
