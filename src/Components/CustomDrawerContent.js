@@ -24,7 +24,7 @@ const CustomDrawerContent = props => {
     {
       title: 'Book A Car',
       image: AppImage.car,
-      nav: 'Booking',
+      nav: 'BookingCar',
     },
     {
       title: 'Blogs',
@@ -44,7 +44,7 @@ const CustomDrawerContent = props => {
     {
       title: 'My Booking',
       image: AppImage.booking,
-      nav: 'BookingCar',
+      nav: 'Bookings',
     },
     {
       title: 'Our Location',
