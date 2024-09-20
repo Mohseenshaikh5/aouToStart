@@ -240,7 +240,7 @@ AED 50 + VAT per day - For intermediate (4-5 door), intermediate SUV, and premiu
 <View style={{marginLeft:15,flexDirection:'row', alignItems: 'flex-start',flex:1}}>
       <View style={{height:5,width:5,backgroundColor:AppColors?.black,borderRadius:100,
         marginTop: 6,  
-        marginRight:4,
+        marginRight:5,
         
           
       }}></View>
