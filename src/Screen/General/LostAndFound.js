@@ -14,8 +14,8 @@ import AppFonts from '../../Constant/AppFonts';
 import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
 const LostAndFound = ({navigation}) => {
-  const [countryCode, setCountryCode] = useState('IN');
-  const [countryPhoneNum, setCountryPhoneNum] = useState('IN');
+  const [countryCode, setCountryCode] = useState('AE');
+  const [countryPhoneNum, setCountryPhoneNum] = useState('AE');
   const [phoneNum, setPhoneNum] = useState(null);
   const [countryphonenumIsVisible, setCountryPhoneNumIsVisible] =
     useState(false);
@@ -143,7 +143,7 @@ const LostAndFound = ({navigation}) => {
                     onPress={() => {
                       setCountryPhoneNumIsVisible(true);
                     }}>
-                    +{phoneNum ?? '91'}
+                    +{phoneNum ?? '971'}
                   </Text>
                 </View>
                 <TextInput

@@ -186,15 +186,9 @@ const BookingCar = ({route}) => {
       label: 'Navigation System ',
       price: 'AED 25',
       checked: false,
-      img: AppImage.CollisionDamage,
+      img: AppImage.gps,
     },
-    {
-      id: '4',
-      label: 'Supplementary Liability Insurance',
-      price: 'AED 25',
-      checked: false,
-      img: AppImage.NavCar,
-    },
+
     {
       id: '5',
       label: 'Baby Seat',

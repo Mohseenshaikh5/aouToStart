@@ -41,17 +41,9 @@ const MyDrawer = ({ navigation }) => {
         <Drawer.Screen name="Support" component={Support}/>
         <Drawer.Screen name="SHARE" component={SHARE}/>
         <Drawer.Screen name="Notification" component={Notification}/>
-       
+     
 
-        <Drawer.Screen 
-          name="Offers" 
-          options={{
-            headerShown: false,
-            drawerItemStyle: { display: 'none' } 
-          }}
-        >
-          {() => <Bot initialTab="Offers" />} 
-        </Drawer.Screen>
+       
         <Drawer.Screen name="RateUs" component={RateUs}/>
 
       </Drawer.Navigator>
