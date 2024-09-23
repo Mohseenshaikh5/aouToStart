@@ -823,7 +823,7 @@
 // });
 
 // export default CarBookingScreen;
-import React, {useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {
   View,
   Text,
@@ -1562,6 +1562,19 @@ const CarBookingScreen = () => {
         </View>
 </View>
     )
+    const scrollRef=useRef();
+    const onPressTouch = () => {
+      scrollRef.current?.scrollTo({
+        y: 0,
+        animated: true,
+      });
+    }
+    useEffect(()=>{
+      navigation?.addListener('focus',()=>{
+        // alert('')
+ onPressTouch()
+      })
+    },[])
   return (
     <SafeAreaView style={styles.container}>
       {/* <EditableDropdownExample/> */}
@@ -1574,7 +1587,7 @@ const CarBookingScreen = () => {
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
 
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView  ref={scrollRef} showsVerticalScrollIndicator={false}>
         <CarouselCar />
         <Text style={styles.headerText}>Book your dream car now!</Text>
 
@@ -1712,6 +1725,7 @@ const CarBookingScreen = () => {
 
 
       </ScrollView>
+     
     </SafeAreaView>
   );
 };

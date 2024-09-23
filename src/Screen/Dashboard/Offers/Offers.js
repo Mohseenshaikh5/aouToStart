@@ -69,7 +69,7 @@ const Offers = ({navigation}) => {
 
   return (
     <View style={{ flex: 1, alignItems: 'center' }}>
-      <CustomeHeaderBack
+      {/* <CustomeHeaderBack
         backgroundColor={AppColors.white}
         title={''}
         titleColor={AppColors.white}
@@ -82,8 +82,34 @@ const Offers = ({navigation}) => {
             />
           </TouchableOpacity>
         }
+      /> */}
+    <View style={{width:'100%',height:60,backgroundColor:AppColors.white,flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
+      <TouchableOpacity
+ 
+      onPress={()=>{
+        // navigation.goBack()
+        navigation?.replace("MyDrawer")
+      }}
+        
+      
+      >
+      <Image
+      source={AppImage.arrow}
+      style={{height:15,width:17,marginLeft:10,tintColor:AppColors.shineblue}}
       />
-
+       
+      </TouchableOpacity>
+   
+      <View style={{height:60,width:230}}>
+              <Image source={AppImage.autostradlogo} style={{width:'100%',height:'100%',resizeMode:'contain'}}/>
+            </View>
+   <TouchableOpacity>
+            <Image
+              source={AppImage.Language}
+              style={{ height: 15, width: 17, marginRight: 10, tintColor: AppColors.shineblue }}
+            />
+          </TouchableOpacity>
+      </View>
       <View style={{ margin: 10 }}>
         <Text style={styles.heading}>Special Offers</Text>
       </View>
