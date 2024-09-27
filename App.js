@@ -16,6 +16,7 @@ import MyDrawer from './src/Screen/Drawer/MyDrawer';
 import CustomeDropDown from './src/Screen/MyAccount/Billing/CustomeDropDown';
 import FAQ from './src/Screen/Dashboard/FAQ/Courousel';
 import BookingAfter from './src/Screen/Booking/BookingAfter';
+import Group from './src/Screen/Booking/Group';
 
 
 
@@ -25,6 +26,7 @@ const App = () => {
       {/* <CustomHeader/> */}
       {/* <SliderInfo/> */}
       <Routes/> 
+      {/* <Group/> */}
       
       {/* <FAQ/> */}
       {/* <View style={{zIndex:1,position:'absolute',backgroundColor:'red',width:'100%',top:55}}>
