@@ -25,6 +25,7 @@ const cars = [
     ac: true,
     transmission: 'Auto',
     seats: 5,
+    text:"Value Deal"
   },
   {
     id: '2',
@@ -34,6 +35,7 @@ const cars = [
     ac: true,
     transmission: 'Auto',
     seats: 7,
+     text:"Popular"
   },
   // Add more car objects as needed
 ];
@@ -43,7 +45,7 @@ const BookingCar = () => {
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <View style={styles.feature}>
-        <Text style={styles.moreText}>Featured</Text>
+        <Text style={styles.moreText}>{car?.text}</Text>
       </View>
       <Text style={styles.carName}>{car.name}</Text>
       <View style={{flexDirection: 'row', alignItems: 'center'}}>
@@ -72,6 +74,7 @@ const BookingCar = () => {
 
       <View style={styles.carInfo}>
         <View style={styles.featureContainer}>
+
           <Image
             source={AppImage.Suitecase}
             style={{width: 34, height: 24, resizeMode: 'contain'}}
@@ -635,9 +638,9 @@ showsVerticalScrollIndicator={false}
           />
         </TouchableOpacity>
         <View style={{height: 40, width: 1, backgroundColor: '#E7E7E9'}} />
-        <TouchableOpacity onPress={() => navigation.navigate('Filter')}>
+        <TouchableOpacity onPress={() => navigation.navigate('Group')}>
           <Image
-            source={AppImage.sort}
+            source={AppImage.filtr}
             style={{width: 23, height: 16, resizeMode: 'contain'}}
           />
         </TouchableOpacity>

@@ -153,12 +153,9 @@ soon:require('../assest/Images/soon.png'),
  busfront:require('../assest/Images/busfront.png'),
  businterior:require('../assest/Images/businterior.png'),
  busside:require('../assest/Images/busside.png'),
-  General:require('../assest/Images/General.png'),
-Greatchoice:require('../assest/Images/GReatChoice.png'),
-
-
-
-CollisionDamage:require('../assest/Images/CollisionDamage.png'),
+ General:require('../assest/Images/General.png'),
+ Greatchoice:require('../assest/Images/GReatChoice.png'),
+ CollisionDamage:require('../assest/Images/CollisionDamage.png'),
 scdw:require('../assest/Images/scdw.png'),
 gps:require('../assest/Images/gps.png'),
 baby_seat:require('../assest/Images/baby_seat.png'),
@@ -179,6 +176,8 @@ certificate4:require('../assest/Images/certificate4.png'),
 Award1:require('../assest/Images/Award1.png'),
 Award2:require('../assest/Images/Award2.png'),
 Award3:require('../assest/Images/Award3.png'),
-
-
+smallbus:require('../assest/Images/smallbus.png'),
+smallcar:require('../assest/Images/smallcar.png'),
+Rectangle:require('../assest/Images/Rectangle.png'),
+filtr:require('../assest/Images/filtr.png')
 };

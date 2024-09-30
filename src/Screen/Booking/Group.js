@@ -1,108 +1,104 @@
-
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import AppFonts from '../../Constant/AppFonts'
-const filterdata=[
-    {
-        options: [
-            {id: 'group1', label: 'B', checked: false},
-            {id: 'group2', label: 'B1', checked: false},
-            {id: 'group3', label: 'C', checked: false},
-            {id: 'group4', label: 'C1', checked: false},
-            {id: 'group5', label: 'D', checked: false},
-            {id: 'group6', label: 'D1', checked: false},
-            {id: 'group7', label: 'D2', checked: false},
-            {id: 'group8', label: 'D3', checked: false},
-            {id: 'group9', label: 'D4', checked: false},
-            {id: 'group10', label: 'E', checked: false},
-            {id: 'group11', label: 'E1', checked: false},
-            {id: 'group12', label: 'E2', checked: false},
-            {id: 'group13', label: 'E3', checked: false},
-            {id: 'group14', label: 'E4', checked: false},
-            {id: 'group15', label: 'E5', checked: false},  
-          ],
-        },
-        {
-          category: 'Passengers',
-          options: [
-            {id: 'passenger1', label: '4', checked: false},
-            {id: 'passenger2', label: '5', checked: false},
-            {id: 'passenger3', label: '6', checked: false},
-            {id: 'passenger4', label: '7', checked: false},
-            {id: 'passenger5', label: '8', checked: false},
-            {id: 'passenger6', label: '9', checked: false},
-            {id: 'passenger7', label: '10', checked: false},
-            {id: 'passenger8', label: '11', checked: false},
-            {id: 'passenger9', label: '12', checked: false},
-            {id: 'passenger10', label: '13', checked: false},
-          ],
-        },
-        {
-          category: 'Doors',
-          options: [
-            {id: 'doors1', label: '4', checked: false},
-            {id: 'doors2', label: '5', checked: false},
-          ],
-        },
-        {
-          category: 'Suitcase',
-          options: [
-            {id: 'suitcase1', label: '2', checked: false},
-            {id: 'suitcase2', label: '3', checked: false},
-            {id: 'suitcase3', label: '4', checked: false},
-            {id: 'suitcase4', label: '5', checked: false},
-            {id: 'suitcase5 ', label: '6', checked: false},
-          ],
-        },
-        {
-          category: 'Transmission',
-          options: [
-            {id: 'transmission1', label: 'Automatic', checked: false},
-            {id: 'transmission2', label: 'Manual', checked: false},
-          ],
-        },
-        {
-          category: 'Fuel Type',
-          options: [
-            {id: 'fuel1', label: 'Petrol', checked: false},
-            {id: 'fuel2', label: 'Diesel', checked: false},
-            {id: 'fuel3', label: 'Electric', checked: false},
-          ],
-}]
+import AppImage from '../../Constant/AppImage'
+const filterdata = [
+  { id: '1', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Compact' },
+  { id: '2', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Economy' },
+  { id: '3', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mid-Size' },
+  { id: '4', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Small SUV' },
+  { id: '5', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Large' },
+  { id: '6', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Family' },
+  { id: '7', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Premium' },
+  { id: '8', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Chiller, Refrigerated Vans and Truck' },
+  { id: '9', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Pick-Up, Panel Vans and Trucks' },
+  { id: '10',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mini Vans' },
+  { id: '11',image1: AppImage.Rectangle, image2: AppImage.smallbus, text: 'Buses' },
+  { id: '12',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mid Size SUV' },
+  { id: '13',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Electric Vehicle' },
+];
 
+const Group = ({navigation}) => {
+  const [selectedId, setSelectedId] = useState(null);
 
-const Filter = () => {
-    const [filters, setFilters] = useState(filterdata);
+  const handleSelect = (id) => {
+    setSelectedId(id); // Select one item at a time
+  };
 
+  const handleClearSelection = () => {
+    setSelectedId(null); // Clear selection when "Clear" is pressed
+  };
 
+  const renderFilterItem = ({ item }) => (
+    <View style={{flex:1}}>
+    
+      <View style={styles.filterItem}>
+
+        <View style={styles.rectangleContainer}>
+          {/* Rectangle Image */}
+          <TouchableOpacity onPress={() => handleSelect(item.id)}>
+          <Image source={item.image1} style={styles.img} />
+          {/* Conditionally render the checkmark inside the rectangle if selected */}
+          {selectedId === item.id && <Image source={AppImage.checkTick} style={styles.checkTick} />}
+        
+        </TouchableOpacity>
+        </View>
+      <View style={{flexDirection:'row',gap:10 ,
+    alignItems: 'center',}}>
+        <Image source={item.image2} style={styles.car} />
+       
+        <Text style={selectedId === item.id ? styles.selectedText : styles.text}>{item.text}</Text>
+        {/* <Text>{item.text}</Text> */}
+        </View>
+      </View>
+
+      {/* Red line below the item */}
+      <View style={{ height: 1, width: '100%', backgroundColor: '#E7E7E9', marginTop: 10 }} />
+    
+    </View>
+  );
 
   return (
     <View style={styles.outerContainer}>
       <View style={styles.container}>
         <View style={styles.header}>
           <Text style={styles.headerTitle}>Filters</Text>
-          <TouchableOpacity style={styles.clearAll}>
-            <Text style={styles.clearAllText}>Clear All</Text>
+          <TouchableOpacity style={styles.clearAll} onPress={handleClearSelection}>
+            <Text style={styles.clearAllText}>Clear</Text>
           </TouchableOpacity>
         </View>
-      
       </View>
 
-
+      <FlatList
+        data={filterdata}
+        renderItem={renderFilterItem}
+        keyExtractor={(item) => item.id}
+        extraData={selectedId} // ensures FlatList re-renders when selectedId changes
+      />
+        <View style={styles.footer}>
+        <TouchableOpacity
+          style={styles.closeButton}
+          onPress={() => navigation.goBack()}>
+          <Text style={styles.closeButtonText}>Close</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.applyButton}>
+          <Text style={styles.applyButtonText}>Apply</Text>
+        </TouchableOpacity>
+      </View>
     </View>
-  )
-}
+    
+  );
+};
 
-export default Filter
+export default Group;
 
 const styles = StyleSheet.create({
   outerContainer: {
-    flex: 1, 
+    flex: 1,
     backgroundColor: '#FFFFFF',
   },
   container: {
-    width: '100%', 
-    // backgroundColor: '#FFFFFF',
+    width: '100%',
   },
   header: {
     flexDirection: 'row',
@@ -117,14 +113,94 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikMedium,
   },
   clearAll: {
-    justifyContent: 'center', 
+    justifyContent: 'center',
   },
   clearAllText: {
     fontSize: 12,
     color: '#FF0101',
     fontFamily: AppFonts.RubikMedium,
   },
-  filterCategoryContainer: {
-    padding: 15,
+  img: {
+    height: 18, // Adjust the size of the rectangle
+    width: 18,
+    resizeMode: 'contain',
   },
-})
+  car: {
+    height: 16,
+    width: 31,
+    resizeMode: 'contain',
+  },
+  filterItem: {
+    flexDirection: 'row',
+    gap: 15,
+    marginLeft: 40,
+    marginTop: 10,
+    alignItems: 'center',
+  },
+  rectangleContainer: {
+    position: 'relative', // To allow positioning of the checkmark over the rectangle
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  checkTick: {
+    position: 'absolute', // Position checkmark inside the rectangle
+    height: 22,
+    width: 18,
+    resizeMode: 'contain',
+  },
+  text: {
+    fontSize: 12,
+    color: '#000000',
+    fontWeight:'500',
+    fontFamily: AppFonts.RubikRegular,
+  },
+  selectedText: {
+    fontSize: 12,
+    color: '#000000',
+    fontWeight:'700',
+    fontFamily: AppFonts.RubikRegular,
+  },
+  rectangleContainer: {
+    position: 'relative', // To allow positioning of the checkmark over the rectangle
+    justifyContent: 'center',
+    alignItems: 'center',
+   
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    position: 'absolute',
+    bottom: 0,
+    width: '100%',
+  },
+  closeButton: {
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+    width: '45%',
+    height: 30,
+    borderWidth:1,
+    borderColor:'#E7E7E9'
+  },
+  closeButtonText: {
+    fontSize: 12,
+    color: '#000',
+    fontFamily: AppFonts.RubikMedium,
+  },
+  applyButton: {
+    backgroundColor: '#349FD8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+    width: '45%',
+    height: 30,
+  },
+  applyButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontFamily: AppFonts.RubikMedium,
+  },
+});

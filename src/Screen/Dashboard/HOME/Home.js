@@ -1636,6 +1636,7 @@ const CarBookingScreen = () => {
   </TouchableOpacity>
   </View>  
   <FlatList
+
   data={Logo}
   renderItem={renderLogoItem}
   showsHorizontalScrollIndicator={false}

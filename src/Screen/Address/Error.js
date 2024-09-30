@@ -345,7 +345,8 @@ const Error = () => {
         <Image source={AppImage.autostradlogo} style={styles.iconn} />
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
-      <ScrollView>
+      {/* <ScrollView> */}
+      <ScrollView contentContainerStyle={{ paddingBottom: 500, flexGrow: 1  }}>
         <View style={styles.header}>
           <Image
             source={AppImage.close}
@@ -378,7 +379,9 @@ const Error = () => {
               </Text>
             </TouchableOpacity>
         {/* Price Summary */}
-      
+        {/* <View style={{ padding: 20 }}>
+    <Text>hhhhhhhhhhhhhhhhhhhhh</Text>
+  </View> */}
       </ScrollView>
       <Modal
         animationType="slide"

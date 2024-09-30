@@ -34,9 +34,7 @@ const initialFilterData = [
       {id: 'group13', label: 'E3', checked: false},
       {id: 'group14', label: 'E4', checked: false},
       {id: 'group15', label: 'E5', checked: false},
-
-    
-      
+ 
     ],
   },
   {

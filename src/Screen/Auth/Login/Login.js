@@ -83,12 +83,12 @@ const Login = ({navigation}) => {
           <Text style={styles.continueWithText}>or</Text>
         </View>
 
-        <View style={styles.FacebookContainer}>
+        {/* <View style={styles.FacebookContainer}>
           <View>
             <Image source={AppImage.Facebook} style={styles.icon} />
-          </View>
+          </View> */}
 
-          <View style={{marginLeft: 17}}>
+          {/* <View style={{marginLeft: 17}}>
             <Text style={[styles.AuthButtonText,{color:"#1F366C"}]}>Sign in with Facebook</Text>
           </View>
         </View>
@@ -106,8 +106,8 @@ const Login = ({navigation}) => {
           </View>
           <View style={{marginLeft: 17}}>
             <Text style={styles.AuthButtonText}>Sign in with Apple</Text>
-          </View>
-        </View>
+          </View> */}
+        {/* </View> */}
 
         <TouchableOpacity
           style={styles.SignUpContainer}

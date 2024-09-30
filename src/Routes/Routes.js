@@ -99,6 +99,7 @@ import Error from '../Screen/Address/Error';
 import PrivacyPolicy from '../Screen/CompanyandLegal/PrivacyPolicy';
 import TermsandConditions from '../Screen/CompanyandLegal/TermsandConditions';
 import Award from '../Screen/CompanyandLegal/Award';
+import Group from '../Screen/Booking/Group';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -529,8 +530,8 @@ const Routes = () => {
         />
 
         <Stack.Screen
-          name="Filter"
-          component={Filter}
+          name="Group"
+          component={Group}
           options={{headerShown: false}}
         />
         <Stack.Screen
