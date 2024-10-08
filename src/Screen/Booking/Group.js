@@ -14,7 +14,7 @@ const filterdata = [
   { id: '9', image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Pick-Up, Panel Vans and Trucks' },
   { id: '10',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mini Vans' },
   { id: '11',image1: AppImage.Rectangle, image2: AppImage.smallbus, text: 'Buses' },
-  { id: '12',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mid Size SUV' },
+   { id: '12',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Mid Size SUV' },
   { id: '13',image1: AppImage.Rectangle, image2: AppImage.smallcar, text: 'Electric Vehicle' },
 ];
 

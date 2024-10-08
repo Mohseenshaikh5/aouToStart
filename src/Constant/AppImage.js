@@ -179,5 +179,6 @@ Award3:require('../assest/Images/Award3.png'),
 smallbus:require('../assest/Images/smallbus.png'),
 smallcar:require('../assest/Images/smallcar.png'),
 Rectangle:require('../assest/Images/Rectangle.png'),
-filtr:require('../assest/Images/filtr.png')
+filtr:require('../assest/Images/filtr.png'),
+Filtter:require('../assest/Images/Filtter.png'),
 };
