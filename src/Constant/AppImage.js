@@ -181,4 +181,6 @@ smallcar:require('../assest/Images/smallcar.png'),
 Rectangle:require('../assest/Images/Rectangle.png'),
 filtr:require('../assest/Images/filtr.png'),
 Filtter:require('../assest/Images/Filtter.png'),
+Eddit:require('../assest/Images/Eddit.png'),
+Downcarret:require('../assest/Images/Downcarret.png')
 };

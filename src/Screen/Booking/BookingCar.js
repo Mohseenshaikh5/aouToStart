@@ -39,6 +39,38 @@ const cars = [
   },
   // Add more car objects as needed
 ];
+const data=[
+  {
+    id:'1',
+    title:'Pick Up Location Time',
+    image: AppImage.locationn,
+    text:"Pick-Up Location",
+    country:'Dubai'
+
+},
+{
+  id:'2',
+  title:'Return Location Time',
+  image: AppImage.locationn,
+  text:"Return Location",
+  country:'Dubai'
+
+}, {
+  id:'3',
+  title:'Return Location',
+  image: AppImage.locationn,
+  text:"Return Location",
+  country:'Sharjha'
+
+},
+{
+  id:'4',
+  title:'Return Date / Time',
+  image: AppImage.calender,
+  text:"Return Date / Time",
+  country:'07 Dec 2024, 11:00 AM'
+
+},]
 
 const BookingCar = () => {
   const navigation = useNavigation();
@@ -229,13 +261,46 @@ const BookingCar = () => {
     'For vehicles with 3rd row seating, the luggage capacity will vary when the 3rd row is upright and/or folded down.',
     'For 15-passenger vehicles, the luggage capacity may be limited compared to 12-passenger vehicles.',
   ];
+
+
+
+  const [isExpanded, setIsExpanded] = useState(true); // State to toggle visibility
+  const [isEditVisible, setIsEditVisible] = useState();
+  // Function to toggle visibility and caret icon
+  const toggleDetails = () => {
+    setIsExpanded(!isExpanded);
+    
+  };
+  // const toggleAdditionalData = () => {
+  //   setIsVisible(!isVisible);
+  // };
+
   const renderSaftyFeatureItem = ({item}) => (
     <View style={styles.keyFeatureItem}>
       <Text style={styles.keyFeatureText}>• {item}</Text>
     </View>
   );
+ 
+  const renderItem = ({ item }) => (
+    <View>
+  <View style={{marginTop:4}}><Text style={styles.title}>{item?.title}</Text></View>
+  <View style={styles.list}>
+   <View style={{flexDirection:'row'}}>
+     <Image
+     source={item?.image}
+     style={styles.locationicon}
+     />
+     <Text style={styles.text}>{item?.text}</Text>
+   </View>
+   <View style={{marginTop:5}}><Text style={styles.countrytext}>{item?.country}</Text></View>
+  </View>
+  </View>
+
+  );
+
   return (
     <View style={styles.container}>
+      
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => {
           // navigation.goBack()
@@ -247,6 +312,95 @@ const BookingCar = () => {
         <Image source={AppImage.autostradlogo} style={styles.iconn} />
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
+     
+<View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', marginBottom: 5, borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line}}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={styles.subtext}>Your Plan</Text>
+
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {isExpanded && (
+          <TouchableOpacity 
+          onPress={()=>{
+            setIsEditVisible(true)
+          }}
+          // <TouchableOpacity style={{display:'none'}}
+            // Add your Edit action here
+          >  
+            <Image
+              source={AppImage.Eddit} 
+              style={styles.Edditicon} 
+            />
+          </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={toggleDetails}>
+            <Image
+              source={isExpanded ? AppImage.Downcarret : AppImage.upcarret} // Toggle caret icon
+              style={styles.downcarreticon}
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Conditionally render the details based on isExpanded */}
+      {/* {isExpanded && (
+        <> */}
+   
+        
+          {isExpanded &&  ( 
+
+        <>
+               <View style={{ marginBottom: 4 }}>
+            <Text style={styles.normaltext}>Plan for 2 Month</Text>
+           </View>
+           {!isEditVisible?
+        <View >
+        {/* <View style={{display:'none'}}> */}
+          <View style={styles.line}></View>
+          <View style={{ marginTop: 8, marginBottom: 8 }}>
+            <Text style={styles.maintext}>Pick Up Location</Text>
+            <Text style={styles.detailstext}>Dubai</Text>
+            <Text style={styles.maintext}>Pick Up Location Time</Text>
+            <Text style={styles.detailstext}>Mon, 07 Oct, 2024 at 11:00</Text>
+          </View>
+          <View style={styles.line}></View>
+          <View style={{ marginTop: 8 }}>
+            <Text style={styles.maintext}>Return Location</Text>
+            <Text style={styles.detailstext}>Sharjah</Text>
+            <Text style={styles.maintext}>Return Time</Text>
+            <Text style={styles.detailstext}>Sat, 07 Dec, 2024 at 11:00</Text>
+          </View>
+          </View>:
+          <View>
+            <FlatList
+      data={data}
+      keyExtractor={(item) => item.id}
+      renderItem={renderItem}
+    />
+     <View style={styles.footer}>
+  
+  <TouchableOpacity
+          style={styles.closeButton}
+          // onPress={() => setModalVisible(false)}
+          onPress={() =>setIsEditVisible(false)}
+        >
+          <Text style={styles.closeButtonText}>Close</Text>
+        </TouchableOpacity>
+  <TouchableOpacity
+            onPress={() =>setIsEditVisible(false)}
+
+  style={styles.applyButton}>
+    <Text style={styles.applyButtonText}>Apply</Text>
+  </TouchableOpacity>
+</View>
+</View>}
+        </>
+        
+
+      )}
+    </View>
+     
+    
+
 
       <FlatList
         // horizontal
@@ -599,7 +753,7 @@ showsVerticalScrollIndicator={false}
         </TouchableOpacity>
       </Modal>
 
-      <TouchableOpacity
+      {/* <TouchableOpacity
         onPress={openModalthree}
         activeOpacity={1}
         style={{
@@ -616,7 +770,7 @@ showsVerticalScrollIndicator={false}
           alignSelf: 'center',
         }}>
         <Text style={[styles.moreText, {fontSize: 14}]}> View Plan Summary </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
 
       <View
         style={{
@@ -664,13 +818,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 10,
     marginHorizontal: 5,
-
+    
     shadowColor: '#000',
     shadowOpacity: 0.1,
     shadowOffset: {width: 0, height: 2},
     shadowRadius: 8,
     elevation: 5,
-    marginBottom: 10,
+    marginBottom:5,
     alignItems: 'center',
     // marginVertical:10
   },
@@ -881,6 +1035,127 @@ const styles = StyleSheet.create({
     fontFamily: AppFonts.RubikMedium,
     fontSize: 12,
     lineHeight: 16,
+  },
+  // 
+  downcarreticon:{
+    height:10,
+  width:10,
+  
+    resizeMode:'contain'
+  },
+  Edditicon:{
+  height:17,
+  width:17,
+  resizeMode:'contain',
+  marginRight:10  
+  },
+  subtext:{
+    fontSize:14,
+    fontWeight:'600',
+    color:'#212529'
+  },
+  normaltext:{
+    fontSize:14,
+    fontWeight:'500',
+    color:'#212529' ,
+    marginTop:5 
+  },
+  maintext:{
+    fontSize:12,
+    fontWeight:'700',
+    color:'#212529', 
+    marginTop:5
+  },
+  detailstext:{
+    fontSize:12,
+    fontWeight:'500',
+    color:'#212529' ,
+    marginTop:5 
+  },
+  line:{
+    height:1,
+    width:275,
+    backgroundColor:'#E7E7E9',
+    alignSelf:'center',
+    marginTop:8
+  },
+  list:{
+    width:'100%',
+    backgroundColor:'white',
+    marginTop:5,
+    borderWidth:1,
+    borderRadius:12,
+    borderColor:'#1F366C',
+    padding:10,
+  
+  },
+  title:{
+    fontSize:12,
+    fontWeight:'600',
+    color:'#212529' ,
+  },
+  locationicon:{
+    width:13,
+    height:12,
+    resizeMode:'contain'
+  },
+  text:{
+    fontSize:10,
+    fontWeight:'500',
+    color:'#212529' ,
+    marginLeft:5
+  },
+  countrytext:{
+    fontSize:12,
+    fontWeight:'600',
+    color:'#212529' ,
+  },
+  footer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    // paddingHorizontal: 20,
+    // paddingVertical: 30,
+    // position: 'absolute',
+    // bottom: 0,
+    width: '100%',
+    marginTop:20,
+    
+    
+  
+  },
+  closeButton: {
+    backgroundColor: '#FFFFFF',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+    width: '50%',
+    height: 30,
+    borderWidth:1,
+    borderColor:'#E7E7E9',
+    
+    
+  },
+  closeButtonText: {
+    fontSize: 12,
+    color: '#000',
+    fontFamily: AppFonts.RubikMedium,
+    
+  },
+  applyButton: {
+    backgroundColor: '#349FD8',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: 20,
+    width: '50%',
+    height: 30,
+    marginLeft:3,
+    
+    
+  },
+  applyButtonText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontFamily: AppFonts.RubikMedium,
   },
 });
 
