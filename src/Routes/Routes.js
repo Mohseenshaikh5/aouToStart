@@ -100,6 +100,7 @@ import PrivacyPolicy from '../Screen/CompanyandLegal/PrivacyPolicy';
 import TermsandConditions from '../Screen/CompanyandLegal/TermsandConditions';
 import Award from '../Screen/CompanyandLegal/Award';
 import Group from '../Screen/Booking/Group';
+import EmiratesweserveDetails from '../Screen/Dashboard/HOME/EmiratesweserveDetails';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -600,6 +601,11 @@ const Routes = () => {
       <Stack.Screen
         name="Award"
         component={Award}
+        options={{headerShown:false}}
+      />
+       <Stack.Screen
+        name="EmiratesweserveDetails"
+        component={EmiratesweserveDetails}
         options={{headerShown:false}}
       />
       </Stack.Navigator>
