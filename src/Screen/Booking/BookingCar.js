@@ -264,8 +264,9 @@ const BookingCar = () => {
 
 
 
-  const [isExpanded, setIsExpanded] = useState(true); // State to toggle visibility
-  const [isEditVisible, setIsEditVisible] = useState();
+  const [isExpanded, setIsExpanded] = useState(false); // State to toggle visibility
+  const [isEditVisible, setIsEditVisible] = useState(true);
+
   // Function to toggle visibility and caret icon
   const toggleDetails = () => {
     setIsExpanded(!isExpanded);
@@ -312,8 +313,8 @@ const BookingCar = () => {
         <Image source={AppImage.autostradlogo} style={styles.iconn} />
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
-     
-<View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', marginBottom: 5, borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line}}>
+     {/*  */}
+      <View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', marginBottom: 5, borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line}}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text style={styles.subtext}>Your Plan</Text>
 

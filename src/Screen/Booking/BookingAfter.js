@@ -1292,7 +1292,7 @@
 
 
 //real code
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
@@ -1302,6 +1302,8 @@ import {
   StyleSheet,
   ScrollView,
   Modal,
+  Dimensions,
+  Button,
 } from 'react-native';
 import AppImage from '../../Constant/AppImage';
 import AppColors from '../../Constant/AppColors';
@@ -1310,15 +1312,42 @@ import AppFonts from '../../Constant/AppFonts';
 import {useNavigation} from '@react-navigation/native';
 import BottomTab from '../../Components/BottomTab';
 import DropList from '../Address/DropList';
-
+const {width,height}=Dimensions?.get('window')
 
 const BookingCar = ({route}) => {
+  
+   
   const toggleTermsAccepted = () => setTermsAccepted(!termsAccepted);
   const toggleAgeAccepted = () => setAgeAccepted(!ageAccepted);
   const [termsAccepted, setTermsAccepted] = useState(false);
   const [ageAccepted, setAgeAccepted] = useState(false);
   const { paymentMethod } = route.params;
   const navigation = useNavigation();
+
+ 
+//  const getUserData = async () => {
+//     try {
+//        const UserData = await AsyncStorage.getItem('isLogin');
+ 
+//  if (UserData){
+//   Alert.alert('loggedin')
+//  }
+//  else{
+//   Alert.alert('not loggedin')
+//  }
+//     }
+//   catch{
+
+//   }
+
+//   useEffect(() => {
+//     const fetchData = async () => {
+//       await getUserData();
+//     };
+
+//     fetchData();
+//   }, []);
+//    }
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <View style={styles.feature}>
@@ -1457,7 +1486,7 @@ const BookingCar = ({route}) => {
     {id: '2', label: 'Price - low to high'},
   ];
 
-  const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisible,setisModalVisible] = useState(false);
 
   const openModal = () => {
     setModalVisible(true);
@@ -1511,8 +1540,68 @@ const BookingCar = ({route}) => {
       img: AppImage.driverr,
     },
   ];
+  const data=[
+    {
+      id:'1',
+      title:'Pick Up Location Time',
+      image: AppImage.locationn,
+      text:"Pick-Up Location",
+      country:'Dubai'
+  
+  },
+  {
+    id:'2',
+    title:'Return Location Time',
+    image: AppImage.locationn,
+    text:"Return Location",
+    country:'Dubai'
+  
+  }, {
+    id:'3',
+    title:'Return Location',
+    image: AppImage.locationn,
+    text:"Return Location",
+    country:'Sharjha'
+  
+  },
+  {
+    id:'4',
+    title:'Return Date / Time',
+    image: AppImage.calender,
+    text:"Return Date / Time",
+    country:'07 Dec 2024, 11:00 AM'
+  
+  },]
+  const [modalVisible, setModalVisible] = useState(false);
   const [extras, setExtras] = useState(extraOptions);
+  const [isExpanded, setIsExpanded] = useState(false); // State to toggle visibility
+  const [isEditVisible, setIsEditVisible] = useState();
+  const [selectedCard, setSelectedCard] = useState(null); // Track the selected card
+  
+  const handleCardPress = (itemId) => {
+    setSelectedCard(itemId); // Set the selected card by ID
+  };
+  
+  const toggleDetails = () => {
+    setIsExpanded(!isExpanded);
+    
+  };
+  const renderItem = ({ item }) => (
+    <View>
+  <View style={{marginTop:4}}><Text style={styles.title}>{item?.title}</Text></View>
+  <View style={styles.list}>
+   <View style={{flexDirection:'row'}}>
+     <Image
+     source={item?.image}
+     style={styles.locationicon}
+     />
+     <Text style={styles.text}>{item?.text}</Text>
+   </View>
+   <View style={{marginTop:5}}><Text style={styles.countrytext}>{item?.country}</Text></View>
+  </View>
+  </View>
 
+  );
   const toggleCheckbox = id => {
     const updatedExtras = extras.map(extra =>
       extra.id === id ? {...extra, checked: !extra.checked} : extra,
@@ -1543,7 +1632,17 @@ const BookingCar = ({route}) => {
     // Check if the item is "Baby Seat" or "Additional Driver"
     const isBabySeat = item.label === 'Baby Seat';
     const isAdditionalDriver = item.label === 'Additional Driver';
+   
+  // Function to toggle visibility and caret icon
+ 
+  // const toggleAdditionalData = () => {
+  //   setIsVisible(!isVisible);
+  // };
   
+  
+ 
+ 
+ 
     return (
       <View style={[styles.optionRow ,{borderBottomWidth: item.id == 7 ? 0:1}]}>
         <View style={{width: '12%'}}>
@@ -1771,6 +1870,153 @@ const BookingCar = ({route}) => {
             />
           </View>
         </View>
+        
+        {/* Milage plan */}
+        <View style={{marginLeft:18,marginTop:8}}>
+    <Text style={styles.heading}>Mileage Plan</Text>
+    </View>
+  
+  <FlatList
+    // data={[1,2,3,4]} 
+    data={[{ id: 1, km: '5000/Km', price: '5250 AED' }, { id: 2, km: '7000/Km', price: '6250 AED' }, { id: 3, km: '9000/Km', price: '7250 AED' }, { id: 4, km: '11000/Km', price: '8250 AED' }]} // Example data with unique ids
+
+    horizontal={true}
+   showsHorizontalScrollIndicator={false}
+
+    renderItem={({item}) => {
+      // const isSelected = selectedCard === item; // Check if this card is selected
+      const isSelected = selectedCard === item.id; 
+      return(
+        <TouchableOpacity onPress={() => handleCardPress(item.id)} style={{ marginLeft: 16 }}>
+        
+      <View
+        style={{width: width*0.40,
+        //  backgroundColor: 'white',
+        backgroundColor: isSelected ? '#1F366C' : 'white', // Change background if selected
+
+         height:80, borderRadius:12,borderWidth:1,borderColor:AppColors.Line,justifyContent:'center',alignItems:'center',paddingBottom:10,paddingTop:10,marginTop:8}}>
+       
+         
+           <View style={{}}>
+            <View style={{ width: '80%' }}>
+              <Text style={[styles.km, { color: isSelected ? 'white' : '#1F366C' }]}>
+                5000/Km
+              </Text>
+              <Text style={[styles.AED, { color: isSelected ? 'white' : 'black' }]}>
+                5250 AED
+              </Text>
+              <Text style={[styles.AED, { color: isSelected ? 'white' : 'black' }]}>
+                Per month
+              </Text>
+            </View>
+          </View>
+          
+        </View>
+      </TouchableOpacity>
+      );
+    }}
+  />
+  
+{/*  */}
+<View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line,marginTop:8,marginRight:10}}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={styles.subtext}>Your Plan</Text>
+
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        {isExpanded && (
+          <TouchableOpacity 
+          onPress={()=>{
+            setIsEditVisible(true)
+          }}
+          // <TouchableOpacity style={{display:'none'}}
+            // Add your Edit action here
+          >  
+            <Image
+              source={AppImage.Eddit} 
+              style={styles.Edditicon} 
+            />
+          </TouchableOpacity>
+          )}
+          <TouchableOpacity onPress={toggleDetails}>
+            <Image
+              source={isExpanded ? AppImage.Downcarret : AppImage.upcarret} // Toggle caret icon
+              style={styles.downcarreticon}
+            />
+          </TouchableOpacity>
+        </View>
+      </View>
+
+      {/* Conditionally render the details based on isExpanded */}
+      {/* {isExpanded && (
+        <> */}
+   
+        
+          {isExpanded &&  ( 
+
+        <>
+               <View style={{ marginBottom: 4 }}>
+            <Text style={styles.normaltext}>Plan for 2 Month</Text>
+           </View>
+           {!isEditVisible?
+        <View >
+        {/* <View style={{display:'none'}}> */}
+          <View style={styles.line}></View>
+          <View style={{ marginTop: 8, marginBottom: 8 }}>
+            <Text style={styles.maintext}>Pick Up Location</Text>
+            <Text style={styles.detailstext}>Dubai</Text>
+            <Text style={styles.maintext}>Pick Up Location Time</Text>
+            <Text style={styles.detailstext}>Mon, 07 Oct, 2024 at 11:00</Text>
+          </View>
+          <View style={styles.line}></View>
+          <View style={{ marginTop: 8 }}>
+            <Text style={styles.maintext}>Return Location</Text>
+            <Text style={styles.detailstext}>Sharjah</Text>
+            <Text style={styles.maintext}>Return Time</Text>
+            <Text style={styles.detailstext}>Sat, 07 Dec, 2024 at 11:00</Text>
+          </View>
+          </View>:
+          <View>
+            <FlatList
+      data={data}
+      keyExtractor={(item) => item.id}
+      renderItem={renderItem}
+    />
+     <View style={styles.footer}>
+  
+  <TouchableOpacity
+          style={styles.closeButton}
+          // onPress={() => setModalVisible(false)}
+          onPress={() =>setIsEditVisible(false)}
+        >
+          <Text style={styles.closeButtonText}>Close</Text>
+        </TouchableOpacity>
+  <TouchableOpacity
+            onPress={() =>setIsEditVisible(false)}
+
+  style={styles.applyButton}>
+    <Text style={styles.applyButtonText}>Apply</Text>
+  </TouchableOpacity>
+</View>
+</View>}
+        </>
+        
+
+      )}
+    </View>
+    <View>
+    <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => setisModalVisible(false)}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+            <Text>User data could not be retrieved.</Text>
+            <Button title="Close" onPress={() => setisModalVisible(false)} />
+          </View>
+        </View>
+      </Modal>
+      </View>
         {/* Price Summary */}
         <View style={[styles.priceSummary,{marginTop:10}]}>
           <View style={{flexDirection: 'row'}}>
@@ -2735,7 +2981,156 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: AppFonts.RubikMedium,
   },
+//////
+downcarreticon:{
+  height:10,
+width:10,
 
+  resizeMode:'contain'
+},
+Edditicon:{
+height:17,
+width:17,
+resizeMode:'contain',
+marginRight:10  
+},
+subtext:{
+  fontSize:14,
+  fontWeight:'600',
+  color:'#212529'
+},
+normaltext:{
+  fontSize:14,
+  fontWeight:'500',
+  color:'#212529' ,
+  marginTop:5 
+},
+maintext:{
+  fontSize:12,
+  fontWeight:'700',
+  color:'#212529', 
+  marginTop:5
+},
+detailstext:{
+  fontSize:12,
+  fontWeight:'500',
+  color:'#212529' ,
+  marginTop:5 
+},
+line:{
+  height:1,
+  width:275,
+  backgroundColor:'#E7E7E9',
+  alignSelf:'center',
+  marginTop:8
+},
+list:{
+  width:'100%',
+  backgroundColor:'white',
+  marginTop:5,
+  borderWidth:1,
+  borderRadius:12,
+  borderColor:'#1F366C',
+  padding:10,
+
+},
+title:{
+  fontSize:12,
+  fontWeight:'600',
+  color:'#212529' ,
+},
+locationicon:{
+  width:13,
+  height:12,
+  resizeMode:'contain'
+},
+text:{
+  fontSize:10,
+  fontWeight:'500',
+  color:'#212529' ,
+  marginLeft:5
+},
+countrytext:{
+  fontSize:12,
+  fontWeight:'600',
+  color:'#212529' ,
+},
+footer: {
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  // paddingHorizontal: 20,
+  // paddingVertical: 30,
+  // position: 'absolute',
+  // bottom: 0,
+  width: '100%',
+  marginTop:20,
+  
+  
+
+},
+closeButton: {
+  backgroundColor: '#FFFFFF',
+  justifyContent: 'center',
+  alignItems: 'center',
+  borderRadius: 20,
+  width: '50%',
+  height: 30,
+  borderWidth:1,
+  borderColor:'#E7E7E9',
+  
+  
+},
+closeButtonText: {
+  fontSize: 12,
+  color: '#000',
+  fontFamily: AppFonts.RubikMedium,
+  
+},
+applyButton: {
+  backgroundColor: '#349FD8',
+  justifyContent: 'center',
+  alignItems: 'center',
+  borderRadius: 20,
+  width: '50%',
+  height: 30,
+  marginLeft:3,
+  
+  
+},
+applyButtonText: {
+  color: '#FFFFFF',
+  fontSize: 12,
+  fontFamily: AppFonts.RubikMedium,
+},
+km:{
+  fontSize: 14,
+  color: '#1F366C',
+  fontWeight:"600"
+},
+AED:{
+  fontSize: 12,
+  color: '#212529',
+  fontWeight:"500"
+},
+heading:{
+  fontSize: 14,
+  color: '#1F366C',
+  fontWeight:"600" 
+},
+///////////////////////////////////
+modalContainer: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: 'rgba(0,0,0,0.5)',
+},
+modalContent: {
+  width: 300,
+  padding: 20,
+  backgroundColor: 'white',
+  borderRadius: 10,
+  alignItems: 'center',
+},
 });
 
 export default BookingCar;
