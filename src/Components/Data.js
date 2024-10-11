@@ -231,7 +231,34 @@ export const CorporateLeasingFleetManagementData = [
       "Old Dubai: Take a drive to the historic Al Fahidi District and explore the charming alleyways of Al Bastakiya. Don't miss the Dubai Creek and its traditional abra (water taxi) rides.",
       "Dubai Parks and Resorts: If you're traveling with family, visit Dubai Parks and Resorts, a theme park complex featuring Legoland, Motiongate, and Bollywood Parks, among others."
   ]
-}
+},
+{
+  id: '21',
+  title: "Why Choose Autostrad Rent A Car for Your Dubai Trip?",
+
+  list: [
+        "Diverse Fleet: Whether you're a tourist or a resident, we offer a wide selection of vehicles to meet your transportation needs.",
+        "Competitive Prices: Our budget-friendly rates ensure that you can explore Dubai without exceeding your budget.",
+        "Convenient Booking: Our online reservation system makes booking a car quick and easy, ensuring your vehicle is ready for you.",
+        "Flexible Options: We provide daily, weekly, and monthly rental options, as well as long-term rentals for extended stays.",
+        "Comprehensive Insurance: All our cars come with comprehensive insurance for your safety and peace of mind."
+    ]
+
+},
+{
+  id: '22',
+  title: "Exploring Burj Khalifa and Surroundings",
+  discription1:"With a rental car from Autostrad, you have the flexibility to explore not only Burj Khalifa but also nearby attractions:",
+
+  "list": [
+        "The Dubai Fountain: Witness the mesmerizing water and light show at the base of Burj Khalifa.",
+        "Dubai Mall: Visit the nearby Dubai Mall, a shopping and entertainment hub.",
+        "Old Town Dubai: Drive to the historic Al Fahidi neighborhood and explore Dubai's heritage.",
+        "Business Bay: Head to the bustling Business Bay area for dining and business opportunities."
+    ],
+    discription2:"Make your visit to Burj Khalifa a memorable one with a rental car from Autostrad Rent A Car. Book your car today and enjoy the convenience of exploring this iconic landmark"
+
+},
 
 
 

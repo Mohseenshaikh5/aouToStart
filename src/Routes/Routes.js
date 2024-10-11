@@ -101,6 +101,8 @@ import TermsandConditions from '../Screen/CompanyandLegal/TermsandConditions';
 import Award from '../Screen/CompanyandLegal/Award';
 import Group from '../Screen/Booking/Group';
 import EmiratesweserveDetails from '../Screen/Dashboard/HOME/EmiratesweserveDetails';
+import TopLandmark from '../Screen/Dashboard/HOME/TopLandmark';
+import TopLandmarDetails from '../Screen/Dashboard/HOME/TopLandmarDetails';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -606,6 +608,16 @@ const Routes = () => {
        <Stack.Screen
         name="EmiratesweserveDetails"
         component={EmiratesweserveDetails}
+        options={{headerShown:false}}
+      />
+         <Stack.Screen
+        name="TopLandmark"
+        component={TopLandmark}
+        options={{headerShown:false}}
+      />
+        <Stack.Screen
+        name="TopLandmarDetails"
+        component={TopLandmarDetails}
         options={{headerShown:false}}
       />
       </Stack.Navigator>
