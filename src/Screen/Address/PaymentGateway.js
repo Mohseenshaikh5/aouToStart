@@ -6,8 +6,9 @@ import {
   TouchableOpacity,
   ScrollView,
   Image,
+  Alert,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import CustomeHeaderBack from '../../Components/CustomeHeaderBack';
 import AppColors from '../../Constant/AppColors';
 import CountryPicker from 'react-native-country-picker-modal';
@@ -15,6 +16,7 @@ import AppFonts from '../../Constant/AppFonts';
 import AppImage from '../../Constant/AppImage';
 import BottomTab from '../../Components/BottomTab';
 import DatePicker from 'react-native-date-picker';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const QuotationRequest = ({navigation}) => {
   const [countryCode, setCountryCode] = useState('IN');
@@ -34,6 +36,28 @@ const QuotationRequest = ({navigation}) => {
       .replace(',', '')
       .replace(/ /g, '-');
   };
+
+useEffect(()=>{
+  getUserData()
+},[])
+  const getUserData = async () => {
+    try {
+       const UserData = await AsyncStorage.getItem('isLogin');
+ console.log('abbb=====',UserData)
+ if (UserData){
+  Alert.alert('loggedin')
+ }
+ else{
+  Alert.alert('not loggedin')
+ }
+    }
+  catch{
+
+  }
+   }
+
+
+
   return (
     <View style={styles.container}>
       <View style={styles.headerContainer}>

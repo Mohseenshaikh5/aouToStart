@@ -182,4 +182,7 @@ Rectangle:require('../assest/Images/Rectangle.png'),
 filtr:require('../assest/Images/filtr.png'),
 PinkLocation:require('../assest/Images/PinkLocation.png'),
 LocationPath:require('../assest/Images/LocationPath.png'),
+Filtter:require('../assest/Images/Filtter.png'),
+Eddit:require('../assest/Images/Eddit.png'),
+Downcarret:require('../assest/Images/Downcarret.png')
 };
