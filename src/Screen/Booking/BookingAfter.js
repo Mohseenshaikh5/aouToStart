@@ -3247,7 +3247,7 @@ modalContainer: {
   backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background
 },
 modalContent: {
-  width: '80%',
+  width: '85%',
   backgroundColor: 'white',
   padding: 20,
   borderRadius: 10,
@@ -3279,7 +3279,7 @@ resizeMode:'contain'
 },
 authImage:{
   height:184,
-  width:300,
+  width:275,
 resizeMode:'contain'
 },
 ///////////
