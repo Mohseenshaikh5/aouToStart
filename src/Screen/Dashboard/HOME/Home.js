@@ -850,10 +850,10 @@ import DropTwo from './DropTwo';
 import FaqScreen from '../../FAQ/List';
 import Carousel from 'react-native-reanimated-carousel';
 import CarouselCar from '../FAQ/Courousel';
-import { title } from 'process';
-import { text } from 'stream/consumers';
+import {title} from 'process';
+import {text} from 'stream/consumers';
 import NewsletterSubscription from './Newsletter';
-const {width,height}=Dimensions?.get('window')
+const {width, height} = Dimensions?.get('window');
 
 const CarBookingScreen = () => {
   const [isAbove21, setIsAbove21] = useState(true);
@@ -875,6 +875,7 @@ const CarBookingScreen = () => {
 
   const [pickup, setpickup] = useState('Aurangabad');
   const [Drop, setDrop] = useState('Aurangabad');
+  const [ViewAll, setViewAll] = useState(false);
 
   const data = [
     {
@@ -924,35 +925,74 @@ const CarBookingScreen = () => {
   ];
   const Logo = [
     {
-    id: '1',
-    image: AppImage.mercedes,
-    title: "Mercedes",
-    text:'+32'
-  },
-  {
-    id: '2',
-    image: AppImage.BMW,
-    title: "BMW",
-     text:'+12'
-  },
-  {
-    id: '3',
-    image: AppImage.Porsche,
-    title: "Porsche",
-     text:'+8'
-  },
-  {
-    id: '4',
-    image: AppImage.Renault,
-    title: "Renault",
-     text:'+32'
-
-  }
-]
-  
-
-
-
+      id: '1',
+      image: AppImage.mercedes,
+      title: 'Mercedes',
+      text: '+32',
+    },
+    {
+      id: '2',
+      image: AppImage.BMW,
+      title: 'BMW',
+      text: '+12',
+    },
+    {
+      id: '3',
+      image: AppImage.Porsche,
+      title: 'Porsche',
+      text: '+8',
+    },
+    {
+      id: '4',
+      image: AppImage.Renault,
+      title: 'Renault',
+      text: '+32',
+    },
+  ];
+  const Locationdata = [
+    {
+      id: '1',
+      image: AppImage.mercedes,
+      title: 'Dubai',
+      text: '+32',
+    },
+    {
+      id: '2',
+      image: AppImage.BMW,
+      title: 'Sharjha',
+      text: '+12',
+    },
+    {
+      id: '3',
+      image: AppImage.Porsche,
+      title: 'Abu Dhabi',
+      text: '+8',
+    },
+    {
+      id: '4',
+      image: AppImage.Renault,
+      title: 'Al Ain',
+      text: '+32',
+    },
+    {
+      id: '4',
+      image: AppImage.Renault,
+      title: 'Fujairah',
+      text: '+32',
+    },
+    {
+      id: '4',
+      image: AppImage.Renault,
+      title: 'Al Dhanna (Al Ruwais)',
+      text: '+32',
+    },
+    {
+      id: '4',
+      image: AppImage.Renault,
+      title: 'Ras Al Khaimah',
+      text: '+32',
+    },
+  ];
   const formatDate = date => {
     const options = {day: '2-digit', month: 'long', year: 'numeric'};
     return date
@@ -1244,7 +1284,9 @@ const CarBookingScreen = () => {
             </View>
           </View>
 
-          <TouchableOpacity style={styles.button} onPress={()=>navigation.navigate("BookingCar")}>
+          <TouchableOpacity
+            style={styles.button}
+            onPress={() => navigation.navigate('BookingCar')}>
             <Text style={styles.buttonText}>Find My Car</Text>
           </TouchableOpacity>
         </View>
@@ -1458,40 +1500,44 @@ const CarBookingScreen = () => {
     }
   };
 
-    // Render each card dynamically
-    const renderCardItem = ({ item }) => (
-      <View style={styles.OffersContainer}>
-        <View > 
-        <Image
-          source={item.image}
-          style={styles.carimage}
-        />
-        </View>
-        <View style={{ marginTop: 5 }}>
-          <Text style={styles.title}>{item.title}</Text>
-        </View>
-        <View>
-          <Text style={styles.Text}>{item.text}</Text>
-        </View>
-  
-        {/* Center both buttons */}
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={styles.more} onPress={() => navigation.navigate("SpecialOffer")} >
-            <Text style={styles.moreText}>View More Details</Text>
-          </TouchableOpacity>
-  
-          <TouchableOpacity style={styles.enquireButton} onPress={() => navigation.navigate("QuotationRequest")}>
-            <View>
-              <Text style={styles.enquireText}>Enquire Now</Text>
-            </View>
-            <Image source={AppImage.threerightarrow} style={styles.arrowImages} />
-            <Image source={AppImage.rightarrowwhiteback} style={styles.arrowImage} />
-          </TouchableOpacity>
-        </View>
+  // Render each card dynamically
+  const renderCardItem = ({item}) => (
+    <View style={styles.OffersContainer}>
+      <View>
+        <Image source={item.image} style={styles.carimage} />
       </View>
-      // <View>
-      //   <Text style={styles.Text}>{item.text}</Text>
-      // </View>
+      <View style={{marginTop: 5}}>
+        <Text style={styles.title}>{item.title}</Text>
+      </View>
+      <View>
+        <Text style={styles.Text}>{item.text}</Text>
+      </View>
+
+      {/* Center both buttons */}
+      <View style={styles.buttonContainer}>
+        <TouchableOpacity
+          style={styles.more}
+          onPress={() => navigation.navigate('SpecialOffer')}>
+          <Text style={styles.moreText}>View More Details</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.enquireButton}
+          onPress={() => navigation.navigate('QuotationRequest')}>
+          <View>
+            <Text style={styles.enquireText}>Enquire Now</Text>
+          </View>
+          <Image source={AppImage.threerightarrow} style={styles.arrowImages} />
+          <Image
+            source={AppImage.rightarrowwhiteback}
+            style={styles.arrowImage}
+          />
+        </TouchableOpacity>
+      </View>
+    </View>
+    // <View>
+    //   <Text style={styles.Text}>{item.text}</Text>
+    // </View>
 
     //   <View style={styles.buttonContainer}>
     //     <TouchableOpacity
@@ -1544,37 +1590,129 @@ const CarBookingScreen = () => {
           />
         </TouchableOpacity>
       </View>
+    </View>
+  );
+  const renderLogoItem = ({item}) => (
+    <View style={styles.LogoContainer}>
+      <View>
+        <Image source={item.image} style={styles.logoimage} />
       </View>
-    )
-    const renderLogoItem = ({ item }) => (
-      <View style={styles.LogoContainer}>
-        <View>
+      <View style={{}}>
+        <Text style={styles.titlelogo}>{item.title}</Text>
+      </View>
+      <View style={{marginVertical: 5}}>
+        <Text style={styles.textlogo}>{item.text}</Text>
+      </View>
+    </View>
+  );
+
+  const renderLocation = ({item}) => (
+    <TouchableOpacity 
+    onPress={()=>navigation.navigate("EmiratesweserveDetails")}
+    activeOpacity={1}
+      style={[
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          backgroundColor: 'white',
+
+          borderRadius: 12,
+          marginLeft: 8,
+          marginTop: 12,
+          borderWidth: 1,
+          borderColor: AppColors.Line,
+          justifyContent: 'space-between',
+          alignItems: 'center',
+
+          width: ViewAll ? '96%' : width * 0.45,
+          paddingHorizontal: 10,
+        },
+      ]}>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
         <Image
-          source={item.image}
-          style={styles.logoimage}
+          source={AppImage.PinkLocation}
+          style={{width: 12, height: 18, resizeMode: 'contain'}}
         />
-        </View>
         <View style={{}}>
-          <Text style={styles.titlelogo}>{item.title}</Text>
+          <Text
+            style={[
+              styles.titlelogo,
+              {width: ViewAll ? width * 0.6 : width * 0.2, marginLeft: 10},
+            ]}>
+            {item.title}
+          </Text>
         </View>
-        <View style={{marginVertical:5}}>
-          <Text style={styles.textlogo}>{item.text}</Text>
-        </View>
-</View>
-    )
-    const scrollRef=useRef();
-    const onPressTouch = () => {
-      scrollRef.current?.scrollTo({
-        y: 0,
-        animated: true,
-      });
-    }
-    useEffect(()=>{
-      navigation?.addListener('focus',()=>{
-        // alert('')
- onPressTouch()
-      })
-    },[])
+      </View>
+
+      <View style={{marginVertical: 5}}>
+        <Image
+          source={AppImage.LocationPath}
+          style={{width: 40, height: 39, resizeMode: 'contain'}}
+        />
+      </View>
+    </TouchableOpacity>
+  );
+  const scrollRef = useRef();
+  const onPressTouch = () => {
+    scrollRef.current?.scrollTo({
+      y: 0,
+      animated: true,
+    });
+  };
+  useEffect(() => {
+    navigation?.addListener('focus', () => {
+      // alert('')
+      onPressTouch();
+    });
+  }, []);
+
+  const cars = [
+    {
+      id: '1',
+      name: 'Mitsubishi Attrage',
+      price: '2100 / Month (VAT Excl)',
+      image: AppImage.Blog1,
+      ac: true,
+      transmission: 'Auto',
+      seats: 5,
+    },
+    {
+      id: '2',
+      name: 'Toyota Fortuner',
+      price: '2500 / Month (VAT Excl)',
+      image: AppImage.Blog1,
+      ac: true,
+      transmission: 'Auto',
+      seats: 7,
+    },
+    {
+      id: '2',
+      name: 'Toyota Fortuner',
+      price: '2500 / Month (VAT Excl)',
+      image: AppImage.Blog1,
+      ac: true,
+      transmission: 'Auto',
+      seats: 7,
+    },
+    // Add more car objects as needed
+  ];
+
+  const CarItem = ({car}) => (
+    <View style={styles.carCard}>
+      <Image source={car.image} style={styles.carImage} />
+
+      <Text style={styles.featureIcontext}>12.01.2024</Text>
+      <Text style={styles.carPrice}>
+        Electrifying Travel: The UAE's Shift to Sustainable Rental Cars
+      </Text>
+
+      <TouchableOpacity
+        style={[styles.more,{alignSelf:"center"}]}
+        onPress={() => navigation.navigate('DetailedBlog')}>
+        <Text style={styles.moreText}> View More Details</Text>
+      </TouchableOpacity>
+    </View>
+  );
   return (
     <SafeAreaView style={styles.container}>
       {/* <EditableDropdownExample/> */}
@@ -1587,7 +1725,7 @@ const CarBookingScreen = () => {
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
 
-      <ScrollView  ref={scrollRef} showsVerticalScrollIndicator={false}>
+      <ScrollView ref={scrollRef} showsVerticalScrollIndicator={false}>
         <CarouselCar />
         <Text style={styles.headerText}>Book your dream car now!</Text>
 
@@ -1623,110 +1761,247 @@ const CarBookingScreen = () => {
         </View>
 
         {renderTabContent()}
-       {/* ///////////////////////////////////// */}
-       <View style={{backgroundColor:AppColors.offwhite, borderTopRightRadius: 35, borderTopLeftRadius: 35,paddingTop:20}}>
+        {/* ///////////////////////////////////// */}
+        <View
+          style={{
+            backgroundColor: AppColors.offwhite,
+            borderTopRightRadius: 35,
+            borderTopLeftRadius: 35,
+            paddingTop: 20,
+          }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+              marginTop: 10,
+            }}>
+            <Text style={styles.heading}>Brands we work with</Text>
 
-       <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal:11,marginTop:10}}>
-    <Text style={styles.heading}>Brands we work with</Text>
-   
-    <TouchableOpacity onPress={() => navigation.navigate('FaqScreen')}>
-    <Text style={{borderBottomWidth: 1, borderBottomColor: AppColors.blue, fontSize: 14, color: AppColors.blue, fontWeight: '600'}}>
-      View All
-    </Text>
-  </TouchableOpacity>
-  </View>  
-  <FlatList
-
-  data={Logo}
-  renderItem={renderLogoItem}
-  showsHorizontalScrollIndicator={false}
-  keyExtractor={(item) => item.id}
-  horizontal
-  contentContainerStyle={{ alignItems: 'center' }}
-/>
-
-{/* <View style={{backgroundColor:AppColors.offwhite, borderTopRightRadius: 35, borderTopLeftRadius: 35,paddingTop:20}}> */}
-  <View style={{margin:11}}>
-    <Text style={styles.heading}>Why Autostrad?</Text>
-  </View>
-  
-  <FlatList
-    data={[1,2,3,4]} 
-    horizontal={true}
-   showsHorizontalScrollIndicator={false}
-
-    renderItem={({item}) => {
-      return(
-        <View style={{width: width*0.77, backgroundColor: 'white', marginLeft:10, paddingVertical: 10, height:80, borderRadius:12,borderWidth:1,borderColor:AppColors.Line}}>
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
-            
-            {/* Black Circle */}
-            <View style={{height: 42, width: 42, backgroundColor: '#F5F6F7',borderWidth:1,borderColor:AppColors.Line,
-           borderRadius:21, marginLeft: 10}} />
-            
-            {/* Text next to the circle */}
-            <View style={{margin:10, width: '80%'}}>
-              <Text style={styles.normaltext}>Experience world-class safety with our unique 4 Point Safety program</Text>
-            </View>
+            <TouchableOpacity onPress={() => navigation.navigate('FaqScreen')}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
           </View>
-        </View>
-      );
-    }}
-  />
-  
-  {/* Special Offers and View All in the same line */}
-  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal:11,marginTop:10}}>
-    <Text style={styles.heading}>Special Offers</Text>
-   
-    <TouchableOpacity onPress={() => navigation.navigate('Offers')}>
-    <Text style={{borderBottomWidth: 1, borderBottomColor: AppColors.blue, fontSize: 14, color: AppColors.blue, fontWeight: '600'}}>
-      View All
-    </Text>
-  </TouchableOpacity>
-  </View>
-  {/* Render FlatList for dynamic cards */}
-  <FlatList
-  data={data}
-  renderItem={renderCardItem}
-  showsHorizontalScrollIndicator={false}
-  keyExtractor={(item) => item.id}
-  horizontal
-  contentContainerStyle={{ alignItems: 'center' }}
-/>
-<View style={{marginTop:3,marginLeft:9}}>
-  <Text style={styles.heading}>Find Your Perfect Ride</Text>
-</View>
-<FlatList
-  data={Ride}
-  renderItem={renderRideItem}
-  showsHorizontalScrollIndicator={false}
-  keyExtractor={(item) => item.id}
-  horizontal
-  contentContainerStyle={{ alignItems: 'center' }}
-/>
+          <FlatList
+            data={Logo}
+            renderItem={renderLogoItem}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={item => item.id}
+            horizontal
+            contentContainerStyle={{alignItems: 'center'}}
+          />
 
-<View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal:11}}>
-    <Text style={styles.heading}>FAQs</Text>
-    {/* <View>
+          {/* <View style={{backgroundColor:AppColors.offwhite, borderTopRightRadius: 35, borderTopLeftRadius: 35,paddingTop:20}}> */}
+          <View style={{margin: 11}}>
+            <Text style={styles.heading}>Why Autostrad?</Text>
+          </View>
+
+          <FlatList
+            data={[1, 2, 3, 4]}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            renderItem={({item}) => {
+              return (
+                <View
+                  style={{
+                    width: width * 0.77,
+                    backgroundColor: 'white',
+                    marginLeft: 10,
+                    paddingVertical: 10,
+                    height: 80,
+                    borderRadius: 12,
+                    borderWidth: 1,
+                    borderColor: AppColors.Line,
+                  }}>
+                  <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                    {/* Black Circle */}
+                    <View
+                      style={{
+                        height: 42,
+                        width: 42,
+                        backgroundColor: '#F5F6F7',
+                        borderWidth: 1,
+                        borderColor: AppColors.Line,
+                        borderRadius: 21,
+                        marginLeft: 10,
+                      }}
+                    />
+
+                    {/* Text next to the circle */}
+                    <View style={{margin: 10, width: '80%'}}>
+                      <Text style={styles.normaltext}>
+                        Experience world-class safety with our unique 4 Point
+                        Safety program
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              );
+            }}
+          />
+
+          {/* Special Offers and View All in the same line */}
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+              marginTop: 10,
+            }}>
+            <Text style={styles.heading}>Special Offers</Text>
+
+            <TouchableOpacity onPress={() => navigation.navigate('Offers')}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {/* Render FlatList for dynamic cards */}
+          <FlatList
+            data={data}
+            renderItem={renderCardItem}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={item => item.id}
+            horizontal
+            contentContainerStyle={{alignItems: 'center'}}
+          />
+          <View style={{marginTop: 3, marginLeft: 9}}>
+            <Text style={styles.heading}>Find Your Perfect Ride</Text>
+          </View>
+          <FlatList
+            data={Ride}
+            renderItem={renderRideItem}
+            showsHorizontalScrollIndicator={false}
+            keyExtractor={item => item.id}
+            horizontal
+            contentContainerStyle={{alignItems: 'center'}}
+          />
+
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+              marginTop: 10,
+            }}>
+            <Text style={styles.heading}>Emirates We Serve</Text>
+
+            <TouchableOpacity onPress={() => setViewAll(!ViewAll)}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                {!ViewAll ? 'View All' : 'close'}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {ViewAll ? (
+            <FlatList
+              data={Locationdata}
+              renderItem={renderLocation}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={item => item.id}
+              contentContainerStyle={{alignItems: 'center'}}
+            />
+          ) : (
+            <FlatList
+              data={Locationdata}
+              renderItem={renderLocation}
+              showsHorizontalScrollIndicator={false}
+              keyExtractor={item => item.id}
+              horizontal
+              contentContainerStyle={{alignItems: 'center'}}
+            />
+          )}
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+              marginTop: 10,
+            }}>
+            <Text style={styles.heading}>Blogs</Text>
+
+            <TouchableOpacity onPress={() => navigation.navigate('AllBlogs')}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <FlatList
+            horizontal
+            data={cars}
+            renderItem={({item}) => <CarItem car={item} />}
+            keyExtractor={item => item.id}
+            style={styles.flatList}
+            showsHorizontalScrollIndicator={false}
+             ListFooterComponent={() => <View style={{padding: 5}} />}
+            // ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
+            // ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
+          />
+
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+            }}>
+            <Text style={styles.heading}>FAQs</Text>
+            {/* <View>
       <Text style={{borderBottomWidth: 1, borderBottomColor:AppColors.blue, fontSize: 14,color:AppColors.blue,fontWeight:600}}>View All</Text>
     </View> */}
-    <TouchableOpacity onPress={() => navigation.navigate('FaqScreen')}>
-    <Text style={{borderBottomWidth: 1, borderBottomColor: AppColors.blue, fontSize: 14, color: AppColors.blue, fontWeight: '600'}}>
-      View All
-    </Text>
-  </TouchableOpacity>
-  </View>
-  
-       <View style={styles.contentContainer}>
-        <FaqScreen/>
+            <TouchableOpacity onPress={() => navigation.navigate('FaqScreen')}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.contentContainer}>
+            <FaqScreen />
+          </View>
+          <NewsletterSubscription />
         </View>
-        <NewsletterSubscription/>
-
-</View>
-
-
       </ScrollView>
-     
     </SafeAreaView>
   );
 };
@@ -1738,9 +2013,9 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 20,
     paddingTop: 20,
   },
-  LogoContainer:{
-    width: width*0.25,
-     height:height*0.15,
+  LogoContainer: {
+    width: width * 0.25,
+    height: height * 0.15,
     backgroundColor: 'white',
     padding: 10,
     //  marginBottom: 10,  // Add spacing between cards
@@ -1778,13 +2053,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     elevation: 1,
   },
-  heading:{
-fontFamily:AppFonts.RubikBold,
-fontWeight:'800',
-fontSize:16,
-color:'#1B3D6B'
+  heading: {
+    fontFamily: AppFonts.RubikBold,
 
-
+    fontSize: 16,
+    color: '#1B3D6B',
   },
   headerContainer: {
     flexDirection: 'row',
@@ -2004,7 +2277,7 @@ color:'#1B3D6B'
   OffersContainer: {
     // width: '90%',
     // width: width*0.88,
-    width:347,
+    width: 347,
     backgroundColor: 'white',
     padding: 10,
     marginBottom: 10, // Add spacing between cards
@@ -2022,9 +2295,8 @@ color:'#1B3D6B'
     // width: width*0.83,
     // width: 327,
     borderRadius: 12,
-    resizeMode:'contain',
-    alignSelf:'center'
-    
+    resizeMode: 'contain',
+    alignSelf: 'center',
   },
   title: {
     fontFamily: AppFonts.MontserratRegular,
@@ -2066,16 +2338,16 @@ color:'#1B3D6B'
     borderRadius: 50,
     marginTop: 10,
     height: 35,
-    width: width*0.55, // Set the same width as 'Enquire Now'
-    alignItems: "center",
-    justifyContent: "center",
+    width: width * 0.55, // Set the same width as 'Enquire Now'
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   moreText: {
     color: '#FFFFFF',
     textAlign: 'center',
     fontSize: 10,
     fontFamily: AppFonts.RubikMedium,
-    fontWeight:'700'
+    fontWeight: '700',
   },
   arrowImages: {
     width: 25,
@@ -2101,13 +2373,12 @@ color:'#1B3D6B'
     borderWidth: 1,
     borderColor: AppColors.Line,
   },
-  dailycomute:{
-    height:159,
+  dailycomute: {
+    height: 159,
     // width:284,
-    width: width*0.73,
-    borderRadius:12,
-    alignSelf:'center'
-    
+    width: width * 0.73,
+    borderRadius: 12,
+    alignSelf: 'center',
   },
   enquireButtonn: {
     backgroundColor: '#1F366C',
@@ -2131,6 +2402,59 @@ color:'#1B3D6B'
     colour: '#000000',
     fontWeight: '600',
     fontSize: 12,
+  },
+  carCard: {
+    backgroundColor: '#fff',
+    borderRadius: 10,
+    padding: 10,
+    marginHorizontal: 5,
+
+    shadowColor: '#000',
+    shadowOpacity: 0.1,
+    shadowOffset: {width: 0, height: 2},
+    shadowRadius: 8,
+    elevation: 5,
+    marginBottom: 10,
+    width: width * 0.8,
+
+    marginLeft:10,
+  
+     marginVertical:10
+  },
+  carImage: {
+    width: '100%',
+    height: 184,
+    resizeMode: 'stretch',
+  },
+  carName: {
+    fontSize: 16,
+    fontFamily: AppFonts.RubikSemiBold,
+    marginVertical: 5,
+    color: '#1B3D6B',
+    textAlign: 'center',
+  },
+  carPrice: {
+    fontSize: 12,
+    color: AppColors.Tab,
+    fontFamily: AppFonts.RubikSemiBold,
+    marginTop: 3,
+    marginLeft: 15,
+    marginRight: 10,
+  },
+  carInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 10,
+    alignSelf: 'center',
+  },
+  featureContainer: {
+    alignItems: 'center',
+    paddingHorizontal: 15,
+  },
+  featureIcon: {
+    width: 30,
+    height: 30,
+    marginBottom: 5,
   },
 });
 

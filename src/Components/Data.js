@@ -205,5 +205,34 @@ export const CorporateLeasingFleetManagementData = [
     title:"Links to Other Websites",
     discription1:"Our Service may contain links to other websites not operated by Us. If You click on a third-party link, You will be directed to that third-party’s site. We strongly advise You to review the Privacy Policy of every site You visit. We have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.", 
   },
+  {
+    "id": "19",
+    "title": "Why Choose Autostrad Rent a Car?",
+    "list": [
+        "Diverse Fleet: Whether you're traveling solo, with family, or a group of friends, we have the perfect vehicle for your needs. From compact cars to spacious SUVs and luxurious sedans, our fleet caters to all preferences and budgets.",
+        "Affordable Rates: We understand the importance of value for money. Our competitive rental rates ensure you get the most out of your Dubai experience without breaking the bank.",
+        "Convenient Booking: Booking a car with Autostrad Rent a Car is a breeze. You can easily reserve your vehicle online, and our team will have it ready for you upon your arrival in Dubai.",
+        "Flexible Options: Choose from daily, weekly, or monthly rental plans to suit the duration of your stay in Dubai. We also offer long-term rentals for those planning an extended visit.",
+        "Convenient Booking: Booking a car with Autostrad Rent a Car is a breeze. You can easily reserve your vehicle online, and our team will have it ready for you upon your arrival in Dubai.",
+        "Airport Pickup: Arriving at Dubai International Airport? We offer convenient airport pickup and drop-off services, ensuring a hassle-free start to your journey.",
+        "Additional information about Data collection and processing"
+    ]
+},
+{
+  "id": "20",
+  "title": "Best Places to Visit with Your Rental Car in Dubai",
+  "list": [
+      "Burj Khalifa: Begin your Dubai adventure by visiting the iconic Burj Khalifa, the tallest building in the world. Drive to the heart of the city and marvel at this architectural wonder.",
+      "Palm Jumeirah: Cruise along the picturesque Palm Jumeirah, an artificial island shaped like a palm tree. It's home to luxurious resorts, pristine beaches, and the famous Atlantis, The Palm.",
+      "Dubai Marina: Explore the vibrant Dubai Marina, a bustling district with waterfront promenades, trendy cafes, and stunning skyscrapers. It's a great place for a leisurely drive.",
+      "Dubai Mall: Park your car and spend some time at the Dubai Mall, one of the largest shopping malls in the world. Don't forget to catch the mesmerizing Dubai Fountain show in the evening.",
+      "Desert Safari: Experience the thrill of a desert safari by driving into the nearby Dubai Desert Conservation Reserve. Discover the unique desert landscapes and enjoy activities like dune bashing and camel rides.",
+      "Jumeirah Beach: Relax on the pristine shores of Jumeirah Beach, where you can soak up the sun and enjoy breathtaking views of the Arabian Gulf.",
+      "Old Dubai: Take a drive to the historic Al Fahidi District and explore the charming alleyways of Al Bastakiya. Don't miss the Dubai Creek and its traditional abra (water taxi) rides.",
+      "Dubai Parks and Resorts: If you're traveling with family, visit Dubai Parks and Resorts, a theme park complex featuring Legoland, Motiongate, and Bollywood Parks, among others."
+  ]
+}
+
+
 
 ]
