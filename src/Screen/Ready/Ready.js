@@ -20,7 +20,7 @@ const Ready = ({navigation}) => {
           style={{
             width: 200,
             height: 37,
-            resizeMode: 'center',
+            resizeMode: "contain",
             marginBottom: 90,
           }}
         />

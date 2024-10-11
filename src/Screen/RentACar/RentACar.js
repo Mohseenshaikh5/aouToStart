@@ -11,9 +11,9 @@ const RentACar = ({navigation}) => {
         <Image
           source={AppImage.autostradlogo}
           style={{
-            width: 200,
+            width: "90%",
             height: 37,
-            resizeMode: 'center',
+            resizeMode: "contain",
             marginBottom: 90,
           }}
         />
@@ -111,6 +111,7 @@ const styles = StyleSheet.create({
     height: '65%',
     alignItems: 'center',
     justifyContent: 'center',
+    
   },
 
   NavCar: {

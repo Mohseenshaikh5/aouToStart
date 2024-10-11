@@ -17,7 +17,7 @@ const WellCome = ({navigation}) => {
         }}>
         <Image
           source={AppImage.autostradlogo}
-          style={{width: '80%', resizeMode: 'center'}}
+          style={{width: '90%',resizeMode:"contain"}}
         />
       </View>
       <View
