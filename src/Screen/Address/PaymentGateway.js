@@ -7,6 +7,7 @@ import {
   ScrollView,
   Image,
   Alert,
+  Modal,
 } from 'react-native';
 import React, {useEffect, useState} from 'react';
 import CustomeHeaderBack from '../../Components/CustomeHeaderBack';
@@ -27,7 +28,9 @@ const QuotationRequest = ({navigation}) => {
   const [date, setDate] = useState(new Date());
   const [open, setOpen] = useState(false);
   const [isEnabled, setIsEnabled] = useState(false);
-
+/////////////
+//  const [modalVisible, setModalVisible] = useState(false); // For modal visibility
+// const [modalMessage, setModalMessage] = useState(''); // For modal message//////////
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
   const formatDate = date => {
     const options = {day: '2-digit', month: 'long', year: 'numeric'};
@@ -37,29 +40,89 @@ const QuotationRequest = ({navigation}) => {
       .replace(/ /g, '-');
   };
 
-useEffect(()=>{
-  getUserData()
-},[])
-  const getUserData = async () => {
-    try {
-       const UserData = await AsyncStorage.getItem('isLogin');
- console.log('abbb=====',UserData)
- if (UserData){
-  Alert.alert('loggedin')
- }
- else{
-  Alert.alert('not loggedin')
- }
-    }
-  catch{
+// useEffect(()=>{
+//   getUserData()
+// },[])
+//   const getUserData = async () => {
+//     try {
+//        const UserData = await AsyncStorage.getItem('isLogin');
+//  console.log('abbb=====',UserData)
+// //  if (UserData){
+// //   Alert.alert('loggedin')
+// //  }
+// //  else{
+// //   Alert.alert('not loggedin')
+// //  }
+// //     }
+// //   catch{
 
-  }
-   }
+// //   }
+// if (UserData) {
+//   // setModalMessage('You are logged in.');
+//   setModalVisible(true); // Open modal instead of alert
+// } else {
+//   // setModalMessage('You are not logged in.');
+//   setModalVisible(false); // Open modal instead of alert
+// }
+// } catch (error) {
+// console.log(error);
+// }
+//    }
 
 
 
   return (
     <View style={styles.container}>
+      {/* <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => {
+          setModalVisible(!modalVisible);
+        }}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+          <TouchableOpacity
+           onPress={() => setModalVisible(false)}
+           style={{alignSelf:'flex-end'}}>
+          <Image
+        source={AppImage.cross} 
+        style={styles.modalImage}
+      />
+</TouchableOpacity>
+  
+      <Text style={styles.modalText}>Hold Up! You're Not Logged In Yet</Text>
+
+      
+      <Image
+        source={AppImage.auth} 
+        style={styles.authImage}
+      />
+            
+            
+            <View style={{flexDirection:'row',marginTop:15}}>
+           
+            <TouchableOpacity  style={styles.signUpButton}
+             onPress={() => navigation.navigate('Register')}
+            
+            
+             >
+              <View style={styles.signUpButtonContent}>
+                <Text style={styles.signUpButtonText}>Sign Up</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.loginButton}
+            onPress={() => navigation.navigate('Login')}
+            
+             >
+              <View style={styles.loginButtonContent}>
+                <Text style={styles.loginButtonText}>Log In</Text>
+              </View>
+            </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal> */}
       <View style={styles.headerContainer}>
         <TouchableOpacity onPress={() => navigation.goBack()}>
           <Image source={AppImage.back} style={styles.icon} />
@@ -376,4 +439,92 @@ const styles = StyleSheet.create({
     height: 50,
     resizeMode: 'contain',
   },
+  ////////////////////////
+//   modalContainer: {
+//     flex: 1,
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background
+//   },
+//   modalContent: {
+//     width: '80%',
+//     backgroundColor: 'white',
+//     padding: 20,
+//     borderRadius: 10,
+//     alignItems: 'center',
+//   },
+//   modalText: {
+//     fontSize: 16,
+//     fontFamily: AppFonts.RubikSemiBold,
+//     color:'#1F366C',
+//     fontWeight:'600',
+//     marginBottom: 15,
+//     textAlign: 'center',
+//   },
+//   modalButton: {
+//     backgroundColor: AppColors.blue,
+//     paddingVertical: 10,
+//     paddingHorizontal: 20,
+//     borderRadius: 5,
+//   },
+//   modalButtonText: {
+//     color: 'white',
+//     fontSize: 14,
+//     fontFamily: AppFonts.RubikSemiBold,
+//   },
+//   modalImage:{
+//     height:22,
+//     width:20,
+// resizeMode:'contain'
+//   },
+//   authImage:{
+//     height:184,
+//     width:300,
+// resizeMode:'contain'
+//   },
+//   ///////////
+//   buttonContainer: {
+//     flexDirection: 'row',
+//     alignItems: 'center',
+//     position: 'absolute',
+//     bottom: 10,
+//     marginLeft: 10,
+//     width: '100%',
+//     justifyContent: 'space-between',
+//   },
+//   signUpButton: {
+//     flex: 1,
+//     marginRight: 5,
+//   },
+//   loginButton: {
+//     flex: 1,
+//     marginLeft: 5,
+//   },
+//   signUpButtonContent: {
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     height: 30,
+//     paddingHorizontal: 30,
+//     borderRadius: 20,
+//     borderWidth: 1,
+//     borderColor: AppColors.shineblue,
+//   },
+//   loginButtonContent: {
+//     justifyContent: 'center',
+//     alignItems: 'center',
+//     height: 30,
+//     paddingHorizontal: 30,
+//     borderRadius: 20,
+//     backgroundColor: AppColors.lightblue,
+//   },
+//   signUpButtonText: {
+//     color: AppColors.blue,
+//     fontSize: 12,
+//     fontWeight: '600',
+//   },
+//   loginButtonText: {
+//     color: AppColors.white,
+//     fontSize: 12,
+//     fontWeight: '600',
+//   },
 });

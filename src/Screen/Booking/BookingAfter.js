@@ -1312,6 +1312,7 @@ import AppFonts from '../../Constant/AppFonts';
 import {useNavigation} from '@react-navigation/native';
 import BottomTab from '../../Components/BottomTab';
 import DropList from '../Address/DropList';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const {width,height}=Dimensions?.get('window')
 
 const BookingCar = ({route}) => {
@@ -1325,29 +1326,7 @@ const BookingCar = ({route}) => {
   const navigation = useNavigation();
 
  
-//  const getUserData = async () => {
-//     try {
-//        const UserData = await AsyncStorage.getItem('isLogin');
- 
-//  if (UserData){
-//   Alert.alert('loggedin')
-//  }
-//  else{
-//   Alert.alert('not loggedin')
-//  }
-//     }
-//   catch{
 
-//   }
-
-//   useEffect(() => {
-//     const fetchData = async () => {
-//       await getUserData();
-//     };
-
-//     fetchData();
-//   }, []);
-//    }
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <View style={styles.feature}>
@@ -1578,6 +1557,35 @@ const BookingCar = ({route}) => {
   const [isEditVisible, setIsEditVisible] = useState();
   const [selectedCard, setSelectedCard] = useState(null); // Track the selected card
   
+  // const [modalVisible, setModalVisible] = useState(false); // For modal visibility
+
+
+    const getUserData = async () => {
+      try {
+         const UserData = await AsyncStorage.getItem('isLogin');
+   console.log('abbb=====',UserData)
+  //  if (UserData){
+  //   Alert.alert('loggedin')
+  //  }
+  //  else{
+  //   Alert.alert('not loggedin')
+  //  }
+  //     }
+  //   catch{
+  
+  //   }
+  if (UserData) {
+    // setModalMessage('You are logged in.');
+    setModalVisible(true); // Open modal instead of alert
+  } else {
+    // setModalMessage('You are not logged in.');
+    setModalVisible(false); // Open modal instead of alert
+  }
+  } catch (error) {
+  console.log(error);
+  }
+     }
+  
   const handleCardPress = (itemId) => {
     setSelectedCard(itemId); // Set the selected card by ID
   };
@@ -1644,6 +1652,7 @@ const BookingCar = ({route}) => {
  
  
     return (
+      
       <View style={[styles.optionRow ,{borderBottomWidth: item.id == 7 ? 0:1}]}>
         <View style={{width: '12%'}}>
           <TouchableOpacity
@@ -1772,9 +1781,75 @@ const BookingCar = ({route}) => {
     );
   };
   
+  const handlePayAndConfirm=async()=>{
+    // getUserData()
+    try {
+      const UserData = await AsyncStorage.getItem('isLogin');
+console.log('abbb=====',typeof UserData)
+
+if (UserData!="true") {
+ setModalVisible(true); // Open modal instead of alert
+} else {
+ navigation.navigate('PaymentGateway')
+}
+} catch (error) {
+console.log(error);
+}
+    // navigation.navigate('PaymentGateway')
+  }
   return (
 
 <View style={styles.container}>
+<Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => {
+          setModalVisible(!modalVisible);
+        }}>
+        <View style={styles.modalContainer}>
+          <View style={styles.modalContent}>
+          <TouchableOpacity
+           onPress={() => setModalVisible(false)}
+           style={{alignSelf:'flex-end'}}>
+          <Image
+        source={AppImage.cross} 
+        style={styles.modalImage}
+      />
+</TouchableOpacity>
+      {/* Modal Text */}
+      <Text style={styles.modalText}>Hold Up! You're Not Logged In Yet</Text>
+
+      {/* Second Image after the text */}
+      <Image
+        source={AppImage.auth} 
+        style={styles.authImage}
+      />
+            
+           
+            <View style={{flexDirection:'row',marginTop:15}}>
+            
+            <TouchableOpacity  style={styles.signUpButton}
+             onPress={() => navigation.navigate('Register')}
+            
+            
+             >
+              <View style={styles.signUpButtonContent}>
+                <Text style={styles.signUpButtonText}>Sign Up</Text>
+              </View>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.loginButton}
+            onPress={() => navigation.navigate('Login')}
+            
+             >
+              <View style={styles.loginButtonContent}>
+                <Text style={styles.loginButtonText}>Log In</Text>
+              </View>
+            </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
 <View style={styles.headerContainer}>
   <TouchableOpacity onPress={() => navigation.goBack()}>
     <Image source={AppImage.back} style={styles.icon} />
@@ -1883,6 +1958,7 @@ const BookingCar = ({route}) => {
     horizontal={true}
    showsHorizontalScrollIndicator={false}
 
+ 
     renderItem={({item}) => {
       // const isSelected = selectedCard === item; // Check if this card is selected
       const isSelected = selectedCard === item.id; 
@@ -2004,7 +2080,7 @@ const BookingCar = ({route}) => {
       )}
     </View>
     <View>
-    <Modal
+    {/* <Modal
         animationType="slide"
         transparent={true}
         visible={modalVisible}
@@ -2015,7 +2091,7 @@ const BookingCar = ({route}) => {
             <Button title="Close" onPress={() => setisModalVisible(false)} />
           </View>
         </View>
-      </Modal>
+      </Modal> */}
       </View>
         {/* Price Summary */}
         <View style={[styles.priceSummary,{marginTop:10}]}>
@@ -2026,6 +2102,7 @@ const BookingCar = ({route}) => {
             />
 
             <View>
+              <View>
               <Text
                 style={{
                   color: '#212529',
@@ -2033,24 +2110,56 @@ const BookingCar = ({route}) => {
                   fontFamily: AppFonts.RubikSemiBold,
                 }}>
                 Your Vehicle
+               
               </Text>
+              </View>
+            
+               <View style={{ flexDirection: 'row',width:'60%'}}>
+              {/* <View> */}
+              <Text
+                style={{
+                  color: '#212529',
+                  fontSize: 12,
+                  fontFamily: AppFonts.RubikMedium,
+              
+                }}>
+                Mitsubishi Attrage,Economy Cars, Automatic, Petrol
+              </Text>
+             
+              <TouchableOpacity
+          style={{
+            backgroundColor: '#349FD8',
+            // paddingVertical: 5,
+            // paddingHorizontal: 10,
+            padding:4,
+            borderRadius: 5,
+            width:77,
+            height:35,
+            alignSelf:'center',
+            alignItems:'center',
+            marginLeft:5
+            // marginLeft: 10, // Adds some space between the text and the button
+          }}
+          onPress={() => {
+            console.log('Change Vehicle Pressed');
+          }}>
+          <Text style={{ color: 'white', fontSize: 10, fontFamily: AppFonts.RubikMedium,textAlign:'center',fontWeight:500}}>
+          Upgrade Vehicle
+          </Text>
+        </TouchableOpacity>
+              </View>
+              {/* <View>
               <Text
                 style={{
                   color: '#212529',
                   fontSize: 12,
                   fontFamily: AppFonts.RubikMedium,
                 }}>
-                Mitsubishi Attrage,
+                Cars, Automatic, Petrol
               </Text>
-              <Text
-                style={{
-                  color: '#212529',
-                  fontSize: 12,
-                  fontFamily: AppFonts.RubikMedium,
-                }}>
-                Economy Cars, Automatic, Petrol
-              </Text>
-            </View>
+            </View> */}
+           
+        </View>
           </View>
           <View style={styles.priceDetails}>
 
@@ -2247,7 +2356,7 @@ const BookingCar = ({route}) => {
 
           <TouchableOpacity
             style={styles.enquireButton}
-            onPress={() => navigation.navigate('PaymentGateway')}>
+            onPress={() => {handlePayAndConfirm()}}>
             <Text style={styles.enquireText}>Pay and confirm booking</Text>
             <Image
               source={AppImage.threerightarrow}
@@ -2475,7 +2584,7 @@ const BookingCar = ({route}) => {
           </View>
         </TouchableOpacity>
       </Modal>
-      <TouchableOpacity
+      {/* <TouchableOpacity
         onPress={openModal}
         activeOpacity={1}
         style={{
@@ -2492,7 +2601,7 @@ const BookingCar = ({route}) => {
           alignSelf: 'center',
         }}>
         <Text style={[styles.moreText, {fontSize: 14}]}> View Plan Summary </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
 
       <BottomTab  />
     </View>
@@ -3131,6 +3240,94 @@ modalContent: {
   borderRadius: 10,
   alignItems: 'center',
 },
+modalContainer: {
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background
+},
+modalContent: {
+  width: '85%',
+  backgroundColor: 'white',
+  padding: 20,
+  borderRadius: 10,
+  alignItems: 'center',
+},
+modalText: {
+  fontSize: 16,
+  fontFamily: AppFonts.RubikSemiBold,
+  color:'#1F366C',
+  fontWeight:'600',
+  marginBottom: 15,
+  textAlign: 'center',
+},
+modalButton: {
+  backgroundColor: AppColors.blue,
+  paddingVertical: 10,
+  paddingHorizontal: 20,
+  borderRadius: 5,
+},
+modalButtonText: {
+  color: 'white',
+  fontSize: 14,
+  fontFamily: AppFonts.RubikSemiBold,
+},
+modalImage:{
+  height:22,
+  width:20,
+resizeMode:'contain'
+},
+authImage:{
+  height:184,
+  width:275,
+resizeMode:'contain'
+},
+///////////
+buttonContainer: {
+  flexDirection: 'row',
+  alignItems: 'center',
+  position: 'absolute',
+  bottom: 10,
+  marginLeft: 10,
+  width: '100%',
+  justifyContent: 'space-between',
+},
+signUpButton: {
+  flex: 1,
+  marginRight: 5,
+},
+loginButton: {
+  flex: 1,
+  marginLeft: 5,
+},
+signUpButtonContent: {
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: 30,
+  paddingHorizontal: 30,
+  borderRadius: 20,
+  borderWidth: 1,
+  borderColor: AppColors.shineblue,
+},
+loginButtonContent: {
+  justifyContent: 'center',
+  alignItems: 'center',
+  height: 30,
+  paddingHorizontal: 30,
+  borderRadius: 20,
+  backgroundColor: AppColors.lightblue,
+},
+signUpButtonText: {
+  color: AppColors.blue,
+  fontSize: 12,
+  fontWeight: '600',
+},
+loginButtonText: {
+  color: AppColors.white,
+  fontSize: 12,
+  fontWeight: '600',
+},
 });
+////
 
 export default BookingCar;

@@ -211,7 +211,7 @@ const Ready = ({ navigation }) => {
 
   // Handle Skip
   const handleSkip = async () => {
-    await storeData('isLogin', 'true');
+    await storeData('isLogin', 'false');
     navigation.navigate('MyDrawer');
   };
 

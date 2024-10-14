@@ -184,5 +184,10 @@ PinkLocation:require('../assest/Images/PinkLocation.png'),
 LocationPath:require('../assest/Images/LocationPath.png'),
 Filtter:require('../assest/Images/Filtter.png'),
 Eddit:require('../assest/Images/Eddit.png'),
-Downcarret:require('../assest/Images/Downcarret.png')
+Downcarret:require('../assest/Images/Downcarret.png'),
+auth:require('../assest/Images/auth.png'),
+cross:require('../assest/Images/cross.png')
+
+
+
 };
