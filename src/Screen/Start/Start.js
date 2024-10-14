@@ -221,6 +221,7 @@ const Ready = ({ navigation }) => {
         <Image
           source={AppImage.autostradlogo}
           style={styles.logo}
+          resizeMode='contain'
         />
         <Image
           source={AppImage.Start}
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
   logo: {
     width: 200,
     height: 37,
-    resizeMode: 'center',
+    resizeMode: "contain",
     marginBottom: 170,
   },
   startImage: {
