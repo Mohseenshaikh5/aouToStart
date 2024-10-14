@@ -554,8 +554,11 @@ const EditPersonalDetails = ({navigation}) => {
                   ]}>
                   <Text
                     style={[styles.loginButtonText, {color: AppColors.Iebony}]}>
-                    Cancel Edit
+                    Cancel Edit 
+                    
                   </Text>
+                  
+{/* Cancel */}
                 </View>
               </TouchableOpacity>
             </View>
