@@ -314,7 +314,7 @@ const BookingCar = () => {
         <Image source={AppImage.homemessage} style={styles.iconm} />
       </View>
      {/*  */}
-      <View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', marginBottom: 5, borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line}}>
+      <TouchableOpacity onPress={toggleDetails} style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', marginBottom: 5, borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line}}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text style={styles.subtext}>Your Plan</Text>
 
@@ -333,7 +333,8 @@ const BookingCar = () => {
             />
           </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={toggleDetails}>
+          {/* <TouchableOpacity onPress={toggleDetails}> */}
+          <TouchableOpacity>
             <Image
               source={isExpanded ? AppImage.Downcarret : AppImage.upcarret} // Toggle caret icon
               style={styles.downcarreticon}
@@ -398,7 +399,7 @@ const BookingCar = () => {
         
 
       )}
-    </View>
+    </TouchableOpacity>
      
     
 

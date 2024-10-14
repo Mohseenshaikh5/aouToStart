@@ -1994,7 +1994,7 @@ console.log(error);
   />
   
 {/*  */}
-<View style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line,marginTop:8,marginRight:10}}>
+<TouchableOpacity onPress={toggleDetails} style={{ backgroundColor: 'white', padding: 10, width: '88%', alignSelf: 'center', borderRadius: 12, borderWidth: 1, borderColor: AppColors.Line,marginTop:8,marginRight:10}}>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
         <Text style={styles.subtext}>Your Plan</Text>
 
@@ -2013,7 +2013,8 @@ console.log(error);
             />
           </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={toggleDetails}>
+          {/* <TouchableOpacity onPress={toggleDetails}> */}
+          <TouchableOpacity>
             <Image
               source={isExpanded ? AppImage.Downcarret : AppImage.upcarret} // Toggle caret icon
               style={styles.downcarreticon}
@@ -2078,7 +2079,7 @@ console.log(error);
         
 
       )}
-    </View>
+    </TouchableOpacity>
     <View>
     {/* <Modal
         animationType="slide"
