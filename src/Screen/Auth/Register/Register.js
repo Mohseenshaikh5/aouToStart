@@ -6,12 +6,14 @@ import {
   TextInput,
   TouchableOpacity,
   ScrollView,
+  Platform
 } from 'react-native';
 import React from 'react';
 import AppColors from '../../../Constant/AppColors';
 import AppImage from '../../../Constant/AppImage';
 import AppFonts from '../../../Constant/AppFonts';
 import {SafeAreaView} from 'react-native-safe-area-context';
+import { platform } from 'process';
 
 const Register = ({navigation}) => {
   return (
@@ -141,11 +143,13 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: AppColors.Blue,
+
     
     paddingHorizontal: 10,
     fontSize: 12,
     fontFamily: AppFonts.RubikRegular,
-    paddingVertical:3
+    paddingVertical: Platform.OS === 'ios' ? 10 : 3,
+
   },
   loginButton: {
     alignSelf: 'center',
