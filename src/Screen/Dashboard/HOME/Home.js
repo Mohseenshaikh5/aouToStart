@@ -949,6 +949,7 @@ const CarBookingScreen = () => {
       text: '+32',
     },
   ];
+
   const Locationdata = [
     {
       id: '1',
@@ -998,7 +999,7 @@ const CarBookingScreen = () => {
       id: '1',
       name: 'Mitsubishi Attrage',
       price: '2100 / Month (VAT Excl)',
-      image: AppImage.Carlistingcar, 
+      image: AppImage.Carlistingcar,
       ac: true,
       transmission: 'Auto',
       seats: 5,
@@ -1007,14 +1008,14 @@ const CarBookingScreen = () => {
       id: '2',
       name: 'Toyota Fortuner',
       price: '2500 / Month (VAT Excl)',
-      image: AppImage.Carlistingcar, 
+      image: AppImage.Carlistingcar,
       ac: true,
       transmission: 'Auto',
       seats: 7,
     },
     // Add more car objects as needed
   ];
-  
+
   const formatDate = date => {
     const options = {day: '2-digit', month: 'long', year: 'numeric'};
     return date
@@ -1614,57 +1615,219 @@ const CarBookingScreen = () => {
       </View>
     </View>
   );
-  const Car = ({ car}) => (
+  const Car = ({car}) => (
     <View style={styles.carCards}>
-       <Text style={styles.carNames}>{car.name}</Text>
-      <Image source={ car.image } style={styles.carImage} />
-     
+      <Text style={styles.carNames}>{car.name}</Text>
+      <Image source={car.image} style={styles.carImage} />
+
       <View style={styles.carInfos}>
         <View style={styles.featureContainers}>
-          <Image source={AppImage.Ac} style={{width:34,height:24,resizeMode:"contain"}} />
-          <Text style={[styles.featureIcontexts]}>{car.ac ? 'AC' : 'No AC'}</Text>
+          <Image
+            source={AppImage.Ac}
+            style={{width: 34, height: 24, resizeMode: 'contain'}}
+          />
+          <Text style={[styles.featureIcontexts]}>
+            {car.ac ? 'AC' : 'No AC'}
+          </Text>
         </View>
         <View style={styles.featureContainers}>
-          <Image source={AppImage.Auto} style={{width:26,height:24,resizeMode:"contain"}} />
-          <Text  style={styles.featureIcontexts}>{car.transmission}</Text>
+          <Image
+            source={AppImage.Auto}
+            style={{width: 26, height: 24, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontexts}>{car.transmission}</Text>
         </View>
         <View style={styles.featureContainers}>
-          <Image source={AppImage.Seat} style={{width:17,height:23,resizeMode:"contain"}} />
-          <Text  style={styles.featureIcontexts}>{car.seats} s</Text>
+          <Image
+            source={AppImage.Seat}
+            style={{width: 17, height: 23, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontexts}>{car.seats} s</Text>
         </View>
       </View>
       <Text style={styles.carPrices}>{car.price}</Text>
-  
-      <TouchableOpacity style={styles.mores} onPress={()=> navigation.navigate("CarDetails")} >
+
+      <TouchableOpacity
+        style={styles.mores}
+        onPress={() => navigation.navigate('CarDetails')}>
         <Text style={styles.moreTexts}>More Details</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.enquireButtons} onPress={()=> navigation.navigate("QuotationRequest")}>
+      <TouchableOpacity
+        style={styles.enquireButtons}
+        onPress={() => navigation.navigate('QuotationRequest')}>
         <Text style={styles.enquireTexts}>Enquire Now</Text>
-        <Image source={AppImage.threerightarrow} style={{width:24,height:12,resizeMode:"contain",marginLeft:20}}></Image>
-        <Image source={AppImage.rightarrowwhiteback} style={{width:30,height:20,resizeMode:"contain",marginLeft:20}}></Image>
-  
+        <Image
+          source={AppImage.threerightarrow}
+          style={{
+            width: 24,
+            height: 12,
+            resizeMode: 'contain',
+            marginLeft: 20,
+          }}></Image>
+        <Image
+          source={AppImage.rightarrowwhiteback}
+          style={{
+            width: 30,
+            height: 20,
+            resizeMode: 'contain',
+            marginLeft: 20,
+          }}></Image>
       </TouchableOpacity>
     </View>
   );
 
   const renderLogoItem = ({item}) => (
-    <View style={styles.LogoContainer}>
-      <View>
-        <Image source={item.image} style={styles.logoimage} />
+    <View style={styles.carCard}>
+      {/* <Text style={styles.carName}>{item.name}</Text> */}
+      <Image source={item.image} style={styles.carImage} />
+      <Text
+        style={{
+          color: '#212529',
+          fontSize: 12,
+          fontFamily: AppFonts.MontserratSemiBold,
+          textAlign: 'center',
+          marginTop: 10,
+        }}>
+        Suzuki Baleno - Flexi Deals
+      </Text>
+      <View style={styles.carInfo}>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.Auto}
+            style={{width: 26, height: 24, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontext}>{item.transmission}</Text>
+        </View>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.petrol}
+            style={{width: 17, height: 23, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontext}>Petrol</Text>
+        </View>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.Door}
+            style={{width: 17, height: 23, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontext}> 4Doors</Text>
+        </View>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.Seat}
+            style={{width: 17, height: 23, resizeMode: 'contain'}}
+          />
+          <Text style={styles.featureIcontext}>{item.seats} s</Text>
+        </View>
+        <View style={styles.featureContainer}>
+          <Image
+            source={AppImage.Ac}
+            style={{width: 34, height: 24, resizeMode: 'contain'}}
+          />
+          <Text style={[styles.featureIcontext]}>
+            {item.ac ? 'AC' : 'No AC'}
+          </Text>
+        </View>
       </View>
-      <View style={{}}>
-        <Text style={styles.titlelogo}>{item.title}</Text>
+      <View style={[styles.carInfo, {alignItems: 'center'}]}>
+        <View style={styles.featureContainer}>
+          <Text
+            style={{
+              color: '#1F366C',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            Month
+          </Text>
+          <Text
+            style={{
+              color: '#212529',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            AED 1550
+          </Text>
+        </View>
+        <View
+          style={{
+            borderLeftColor: '#E7E7E9',
+            borderLeftWidth: 0.75,
+            height: 14,
+          }}
+        />
+        <View style={styles.featureContainer}>
+          <Text
+            style={{
+              color: '#1F366C',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            Week
+          </Text>
+          <Text
+            style={{
+              color: '#212529',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            AED 650
+          </Text>
+        </View>
+        <View
+          style={{
+            borderLeftColor: '#E7E7E9',
+            borderLeftWidth: 0.75,
+            height: 14,
+          }}
+        />
+        <View style={styles.featureContainer}>
+          <Text
+            style={{
+              color: '#1F366C',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            Daily
+          </Text>
+          <Text
+            style={{
+              color: '#212529',
+              fontSize: 12,
+              fontFamily: AppFonts.MontserratMedium,
+            }}>
+            AED 200
+          </Text>
+        </View>
       </View>
-      <View style={{marginVertical: 5}}>
-        <Text style={styles.textlogo}>{item.text}</Text>
-      </View>
+
+      <TouchableOpacity
+        style={[styles.enquireButton, {alignSelf: 'center'}]}
+        onPress={() => navigation.navigate('QuotationRequest')}>
+        <Text style={styles.enquireText}>Rent Now</Text>
+        <Image
+          source={AppImage.threerightarrow}
+          style={{
+            width: 24,
+            height: 12,
+            resizeMode: 'contain',
+            marginLeft: 20,
+          }}></Image>
+        <Image
+          source={AppImage.rightarrowwhiteback}
+          style={{
+            width: 30,
+            height: 20,
+            resizeMode: 'contain',
+            marginLeft: 20,
+          }}></Image>
+      </TouchableOpacity>
     </View>
   );
 
   const renderLocation = ({item}) => (
-    <TouchableOpacity 
-    onPress={()=>navigation.navigate("EmiratesweserveDetails")}
-    activeOpacity={1}
+    <TouchableOpacity
+      onPress={() => navigation.navigate('EmiratesweserveDetails')}
+      activeOpacity={1}
       style={[
         {
           flexDirection: 'row',
@@ -1735,7 +1898,7 @@ const CarBookingScreen = () => {
       id: '2',
       name: 'Toyota Fortuner',
       price: '2500 / Month (VAT Excl)',
-      image: AppImage.Blog1,
+      image: AppImage.CarImagetwo,
       ac: true,
       transmission: 'Auto',
       seats: 7,
@@ -1744,7 +1907,7 @@ const CarBookingScreen = () => {
       id: '2',
       name: 'Toyota Fortuner',
       price: '2500 / Month (VAT Excl)',
-      image: AppImage.Blog1,
+      image: AppImage.CarImagetwo,
       ac: true,
       transmission: 'Auto',
       seats: 7,
@@ -1755,15 +1918,15 @@ const CarBookingScreen = () => {
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <Image source={car.image} style={styles.carImage} />
-<View style={{marginTop:6}}>
-      <Text style={styles.Icontext}>12.01.2024</Text>
+      <View style={{marginTop: 6}}>
+        <Text style={styles.Icontext}>12.01.2024</Text>
 
-      <Text style={styles.carPrice}>
-        Electrifying Travel: The UAE's Shift to Sustainable Rental Cars
-      </Text>
+        <Text style={styles.carPrice}>
+          Electrifying Travel: The UAE's Shift to Sustainable Rental Cars
+        </Text>
       </View>
       <TouchableOpacity
-        style={[styles.more,{alignSelf:"center"}]}
+        style={[styles.more, {alignSelf: 'center'}]}
         onPress={() => navigation.navigate('DetailedBlog')}>
         <Text style={styles.moreText}> View More Details</Text>
       </TouchableOpacity>
@@ -1833,7 +1996,7 @@ const CarBookingScreen = () => {
               marginHorizontal: 11,
               marginTop: 10,
             }}>
-            <Text style={styles.heading}>Brands we work with</Text>
+            <Text style={styles.heading}>Explore our fleet</Text>
 
             <TouchableOpacity onPress={() => navigation.navigate('FaqScreen')}>
               <Text
@@ -1849,7 +2012,7 @@ const CarBookingScreen = () => {
             </TouchableOpacity>
           </View>
           <FlatList
-            data={Logo}
+            data={cars}
             renderItem={renderLogoItem}
             showsHorizontalScrollIndicator={false}
             keyExtractor={item => item.id}
@@ -1905,26 +2068,39 @@ const CarBookingScreen = () => {
               );
             }}
           />
-  {/* Our Fleet */}
-  <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal:11,marginTop:10}}>
-    <Text style={styles.heading}>Our Fleet</Text>
-   
-    <TouchableOpacity onPress={() => navigation.navigate('CarListing')}>
-    <Text style={{borderBottomWidth: 1, borderBottomColor: AppColors.blue, fontSize: 14, color: AppColors.blue, fontWeight: '600'}}>
-      View All
-    </Text>
-  </TouchableOpacity>
-  </View>
-  <FlatList
-        horizontal
-        data={Carvalue}
-         renderItem={({ item }) => <Car car={item} />}
-        // renderItem={CarItem}
-        keyExtractor={(item) => item.id}
-        style={styles.flatList}
-        showsHorizontalScrollIndicator={false}
-      
-      />
+          {/* Our Fleet */}
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              marginHorizontal: 11,
+              marginTop: 10,
+            }}>
+            <Text style={styles.heading}>Our Fleet</Text>
+
+            <TouchableOpacity onPress={() => navigation.navigate('CarListing')}>
+              <Text
+                style={{
+                  borderBottomWidth: 1,
+                  borderBottomColor: AppColors.blue,
+                  fontSize: 14,
+                  color: AppColors.blue,
+                  fontWeight: '600',
+                }}>
+                View All
+              </Text>
+            </TouchableOpacity>
+          </View>
+          <FlatList
+            horizontal
+            data={Carvalue}
+            renderItem={({item}) => <Car car={item} />}
+            // renderItem={CarItem}
+            keyExtractor={item => item.id}
+            style={styles.flatList}
+            showsHorizontalScrollIndicator={false}
+          />
 
           {/* Special Offers and View All in the same line */}
           <View
@@ -2042,7 +2218,7 @@ const CarBookingScreen = () => {
             keyExtractor={item => item.id}
             style={styles.flatList}
             showsHorizontalScrollIndicator={false}
-             ListFooterComponent={() => <View style={{padding: 5}} />}
+            ListFooterComponent={() => <View style={{padding: 5}} />}
             // ListHeaderComponent={()=><View style={{paddingLeft:10}}></View>}
             // ListFooterComponent={()=><View style={{paddingRight:10}}></View>}
           />
@@ -2493,14 +2669,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     width: width * 0.8,
 
-    marginLeft:10,
-  
-     marginVertical:10
+    marginLeft: 10,
+
+    marginVertical: 10,
   },
   carImage: {
     width: '100%',
     height: 184,
     resizeMode: 'stretch',
+    borderRadius: 12,
   },
   carName: {
     fontSize: 16,
@@ -2525,7 +2702,7 @@ const styles = StyleSheet.create({
   },
   featureContainer: {
     alignItems: 'center',
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   featureIcon: {
     width: 30,
@@ -2536,12 +2713,12 @@ const styles = StyleSheet.create({
   carCards: {
     backgroundColor: 'White',
     borderRadius: 12,
-    paddingLeft:7,
-    paddingRight:7,
-    paddingBottom:7,
+    paddingLeft: 7,
+    paddingRight: 7,
+    paddingBottom: 7,
     marginHorizontal: 5,
-    width: width * 0.80,
-    marginTop:11,
+    width: width * 0.8,
+    marginTop: 11,
     // shadowColor: '#000',
     // shadowOpacity: 0.1,
     // shadowOffset: { width: 0, height: 2 },
@@ -2550,43 +2727,42 @@ const styles = StyleSheet.create({
     // marginBottom:10,
     borderWidth: 1,
     borderColor: AppColors.Line,
-  //  justifyContent:'center',
-    alignItems:'center',
+    //  justifyContent:'center',
+    alignItems: 'center',
     // marginHorizontal:20
     // marginVertical:10
-    marginLeft:10
+    marginLeft: 10,
   },
   carImages: {
-    width: "100%",
+    width: '100%',
     height: 184,
-   resizeMode:"contain",
-  //  alignSelf:'center'
+    resizeMode: 'contain',
+    //  alignSelf:'center'
   },
   carNames: {
     fontSize: 16,
-  fontFamily:AppFonts.RubikSemiBold,
+    fontFamily: AppFonts.RubikSemiBold,
     marginVertical: 5,
-    color:"#1B3D6B",
-    textAlign:"center"
+    color: '#1B3D6B',
+    textAlign: 'center',
   },
   carPrices: {
     fontSize: 12,
     color: AppColors.Tab,
-    fontFamily:AppFonts.RubikSemiBold,
-    marginTop:3,
-    marginLeft:9,
-    marginRight:10
+    fontFamily: AppFonts.RubikSemiBold,
+    marginTop: 3,
+    marginLeft: 9,
+    marginRight: 10,
   },
   carInfos: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 10,
-    alignSelf:"center"
+    alignSelf: 'center',
   },
   featureContainers: {
     alignItems: 'center',
-    paddingHorizontal:15
-    
+    paddingHorizontal: 15,
   },
   featureIcons: {
     width: 30,
@@ -2595,58 +2771,55 @@ const styles = StyleSheet.create({
   },
   enquireButtons: {
     backgroundColor: '#1F366C',
-    height:30,
+    height: 30,
     borderRadius: 50,
     marginTop: 10,
-     alignItems:"center",
-    justifyContent:"flex-end",
-    paddingHorizontal:10,
-    flexDirection:"row",
-    alignItems:"center",
-    width:"70%"
-
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '70%',
   },
   enquireTexts: {
     color: '#fff',
     textAlign: 'center',
     fontSize: 10,
-    fontFamily:AppFonts.RubikMedium
-
+    fontFamily: AppFonts.RubikMedium,
   },
   mores: {
     backgroundColor: '#349FD8',
     borderRadius: 50,
     marginTop: 10,
-    height:30,
-    alignItems:"center",
-    justifyContent:"center",
-    width:"70%",
-    alignSelf:"center"
+    height: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '70%',
+    alignSelf: 'center',
   },
   moreTexts: {
     color: AppColors.white,
     textAlign: 'center',
     fontSize: 10,
-    fontFamily:AppFonts.RubikMedium
-
+    fontFamily: AppFonts.RubikMedium,
   },
-  featureIcontexts:{
+  featureIcontexts: {
     color: AppColors.Tab,
     fontSize: 12,
-    fontFamily:AppFonts.RubikMedium,
-    marginTop:5,
-    marginLeft:9
+    fontFamily: AppFonts.RubikMedium,
+    marginTop: 5,
+    marginLeft: 9,
   },
-  Icontext:{
-    color:'#212529',
+  Icontext: {
+    color: '#212529',
     fontSize: 12,
-    fontWeight:'500'
+    fontWeight: '500',
   },
-  carPrice:{
-    color:'#212529',
+  carPrice: {
+    color: '#212529',
     fontSize: 12,
-    fontWeight:'600'
-  }
+    fontWeight: '600',
+  },
 });
 
 export default CarBookingScreen;
