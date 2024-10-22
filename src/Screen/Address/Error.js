@@ -352,9 +352,10 @@ const Error = () => {
             source={AppImage.close}
             style={{width: 52, height: 52, resizeMode: 'contain'}}
           />
-
-          <Text style={styles.headerTitle}>WOW! Great Choice of Car</Text>
-
+<View style={{justifyContent:'center',alignItems:'center'}}>
+          <Text style={styles.headerTitle}>Opps!</Text>
+          <Text style={styles.headerTitle}>Something Went Wrong</Text>
+          </View>
           <Image
             source={AppImage.Error}
             style={{height: 215, width: '70%', resizeMode: 'stretch'}}
@@ -372,7 +373,8 @@ const Error = () => {
 
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius:20
+                borderRadius:20,
+                
               }}>
               <Text style={[styles.moreText, {fontSize: 14}]}>
               Back to booking page
@@ -815,9 +817,10 @@ const styles = StyleSheet.create({
     height: 183,
   },
   headerTitle: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: AppFonts.RubikBold,
-    color: '#1B3D6B',
+    color: '#FF0101',
+    fontWeight:'600'
   },
   headerSubtitle: {
     backgroundColor: '#1B3D6B',

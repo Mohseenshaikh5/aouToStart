@@ -1755,12 +1755,13 @@ const CarBookingScreen = () => {
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <Image source={car.image} style={styles.carImage} />
+<View style={{marginTop:6}}>
+      <Text style={styles.Icontext}>12.01.2024</Text>
 
-      <Text style={styles.featureIcontext}>12.01.2024</Text>
       <Text style={styles.carPrice}>
         Electrifying Travel: The UAE's Shift to Sustainable Rental Cars
       </Text>
-
+      </View>
       <TouchableOpacity
         style={[styles.more,{alignSelf:"center"}]}
         onPress={() => navigation.navigate('DetailedBlog')}>
@@ -2631,13 +2632,21 @@ const styles = StyleSheet.create({
   },
   featureIcontexts:{
     color: AppColors.Tab,
-    
     fontSize: 12,
     fontFamily:AppFonts.RubikMedium,
     marginTop:5,
     marginLeft:9
   },
-
+  Icontext:{
+    color:'#212529',
+    fontSize: 12,
+    fontWeight:'500'
+  },
+  carPrice:{
+    color:'#212529',
+    fontSize: 12,
+    fontWeight:'600'
+  }
 });
 
 export default CarBookingScreen;
