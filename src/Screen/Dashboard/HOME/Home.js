@@ -1898,6 +1898,36 @@ const CarBookingScreen = () => {
       id: '2',
       name: 'Toyota Fortuner',
       price: '2500 / Month (VAT Excl)',
+      image: AppImage.Blog2,
+      ac: true,
+      transmission: 'Auto',
+      seats: 7,
+    },
+    {
+      id: '2',
+      name: 'Toyota Fortuner',
+      price: '2500 / Month (VAT Excl)',
+      image: AppImage.CarImagetwo,
+      ac: true,
+      transmission: 'Auto',
+      seats: 7,
+    },
+    // Add more car objects as needed
+  ];
+  const carst = [
+    {
+      id: '1',
+      name: 'Mitsubishi Attrage',
+      price: '2100 / Month (VAT Excl)',
+      image: AppImage.Car1,
+      ac: true,
+      transmission: 'Auto',
+      seats: 5,
+    },
+    {
+      id: '2',
+      name: 'Toyota Fortuner',
+      price: '2500 / Month (VAT Excl)',
       image: AppImage.CarImagetwo,
       ac: true,
       transmission: 'Auto',
@@ -1914,7 +1944,6 @@ const CarBookingScreen = () => {
     },
     // Add more car objects as needed
   ];
-
   const CarItem = ({car}) => (
     <View style={styles.carCard}>
       <Image source={car.image} style={styles.carImage} />
@@ -2012,7 +2041,7 @@ const CarBookingScreen = () => {
             </TouchableOpacity>
           </View>
           <FlatList
-            data={cars}
+            data={carst}
             renderItem={renderLogoItem}
             showsHorizontalScrollIndicator={false}
             keyExtractor={item => item.id}
